@@ -66,19 +66,13 @@ function applyBiome(int) {
             [mobIDOf("Dandelion")]: 2
         }),
         [BIOME_TYPES.DESERT]: createTable({
-            [mobIDOf("Shiny Ladybug")]: 1,
-            [mobIDOf("Sandstorm")]: 3,
-            [mobIDOf("Scorpion")]: 6,
-            [mobIDOf("Beetle")]: 6,
-            [mobIDOf("Fire Ant Egg")]: 1,
-            [mobIDOf("Baby Fire Ant")]: 2,
-            [mobIDOf("Worker Fire Ant")]: 3,
-            [mobIDOf("Soldier Fire Ant")]: 4,
-            [mobIDOf("Pupa")]: 3,
-            [mobIDOf("Moth")]: 3,
-            [mobIDOf("Desert Centipede")]: 3,
-            [mobIDOf("Fire Ant Hole")]: 1,
-            [mobIDOf("Cactus")]: 4
+            [mobIDOf("Holy Ant Hole")]: 1,
+            [mobIDOf("Holy Soldier Ant")]: 3,
+            [mobIDOf("Holy Worker Ant")]: 6,
+            [mobIDOf("Holy Baby Ant")]: 6,
+            [mobIDOf("Demon")]: 1,
+            [mobIDOf("Angel")]: 3,
+            [mobIDOf("Hellbound")]: 3
         }),
         [BIOME_TYPES.OCEAN]: createTable({
             [mobIDOf("Jellyfish")]: 5,

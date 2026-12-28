@@ -889,7 +889,7 @@ export const mobConfigs = [
         .addDrop(petalIDOf("Holy Light"))
         .addDrop(petalIDOf("Jericho Flower")),
 
-    new MobConfig("Holy Anthole", 400, 5, 25, 0)
+    new MobConfig("Holy Ant Hole", 400, 5, 25, 0)
         .addDrop(petalIDOf("Magnet"))
         .addDrop(petalIDOf("Primrose"))
         .addDrop(petalIDOf("Dirt")),
@@ -898,7 +898,7 @@ export const mobConfigs = [
         .addDrop(petalIDOf("Flying Curse"))
         .addDrop(petalIDOf("Halo")),
 
-    new MobConfig("Demon", 100, 20, 20, 3)
+    new MobConfig("Hellbound", 100, 20, 20, 3)
         .addDrop(petalIDOf("Devil's Horn"))
         .addDrop(petalIDOf("Demon Shard"))
     
@@ -977,6 +977,21 @@ mobConfigs[mobIDOf("Termite Mound")].setAntHoleSpawns([{
     minHealthRatio: .01
 }]);
 
+mobConfigs[mobIDOf("Holy Ant Hole")].setAntHoleSpawns([{
+    index: mobIDOf("Holy Baby Ant"),
+    count: [4, 4, 4, 5, 5, 5, 6, 6, 6, 7, 7, 7]
+}, {
+    index: mobIDOf("Holy Worker Ant"),
+    count: [5, 5, 5, 6, 6, 6, 7, 7, 7, 8, 8, 8]
+}, {
+    index: mobIDOf("Holy Soldier Ant"),
+    count: [6, 6, 6, 7, 7, 7, 8, 8, 8, 9, 9, 9]
+}, {
+    index: mobIDOf("Holy Queen Ant"),
+    count: 1,
+    minHealthRatio: .01
+}]);
+
 mobConfigs[mobIDOf("Ant Egg")].setHatchables([{
     index: mobIDOf("Baby Ant"),
     time: 22.5 * 15
@@ -1038,6 +1053,10 @@ mobConfigs[mobIDOf("Termite Overmind Egg")].setHatchables({
 mobConfigs[mobIDOf("Termite Overmind")].setPoopable({
     index: mobIDOf("Termite Overmind Egg"),
     interval: 22.5 * 4
+});
+mobConfigs[mobIDOf("Holy Queen Ant")].setPoopable({
+    index: mobIDOf("Holy Soldier Ant"),
+    interval: 22.5 * 3
 });
 
 /**
