@@ -1,44 +1,236 @@
 export const tiers = [{
-    name: "Common",
-    color: "#7EEF6D"
+    name: "Ascension",
+    color: "#7EEF6D",
 }, {
-    name: "Uncommon",
-    color: "#FFE65D"
+    name: "Leviathan",
+    color: "#FFE65D",
+    gradient_3: {
+        particlecount: 3,
+        particleglowcolor: "rgba(255,230,93,0.35)",
+        particledotcolor: "rgba(255,250,210,0.95)",
+        particleshadowcolor: "rgba(90,70,0,0.35)"
+    }
 }, {
-    name: "Rare",
-    color: "#455FCF"
+    name: "Primeval",
+    color: "#455FCF",
+    gradient_3: {
+        particlecount: 3,
+        particleglowcolor: "rgba(69,95,207,0.35)",
+        particledotcolor: "rgba(210,220,255,0.95)",
+        particleshadowcolor: "rgba(10,20,75,0.4)"
+    }
 }, {
-    name: "Epic",
-    color: "#7633CB"
+    name: "Primordial",
+    color: "#7633CB",
+    gradient_3: {
+        particlecount: 3,
+        particleglowcolor: "rgba(118,51,203,0.35)",
+        particledotcolor: "rgba(225,195,255,0.95)",
+        particleshadowcolor: "rgba(35,5,75,0.4)"
+    }
 }, {
-    name: "Legendary",
-    color: "#C13328"
+    name: "Zenith",
+    color: "#C13328",
+    gradient_3: {
+        particlecount: 3,
+        particleglowcolor: "rgba(193,51,40,0.35)",
+        particledotcolor: "rgba(255,205,195,0.95)",
+        particleshadowcolor: "rgba(70,10,5,0.4)"
+    }
 }, {
-    name: "Mythic",
-    color: "#1ED2CB"
+    name: "Raven",
+    color: "#1ED2CB",
+    gradient_3: {
+        particlecount: 3,
+        particleglowcolor: "rgba(30,210,203,0.35)",
+        particledotcolor: "rgba(205,255,250,0.95)",
+        particleshadowcolor: "rgba(0,65,65,0.4)"
+    }
 }, {
-    name: "Ultra",
-    color: "#ff2b75"
-}, {
-    name: "Super",
-    color: "#2affa3"
+    name: "Exotic",
+    color: "#ff2b75",
+    gradient_3: {
+        particlecount: 3,
+        particleglowcolor: "rgba(255,43,117,0.35)",
+        particledotcolor: "rgba(255,210,230,0.95)",
+        particleshadowcolor: "rgba(80,0,30,0.4)"
+    }
 }, {
     name: "Ancient",
-    color: "#ff7b29"
+    color: "#2affa3",
+    gradient_3: {
+        particlecount: 3,
+        particleglowcolor: "rgba(42,255,163,0.35)",
+        particledotcolor: "rgba(210,255,235,0.95)",
+        particleshadowcolor: "rgba(0,75,40,0.4)"
+    }
 }, {
-    name: "Omega",
-    color: "#d966e8"
+    name: "Heavenly",
+    color: "#494849",
+    gradient_3: {
+        particlecount: 3,
+        particleglowcolor: "rgba(73,72,73,0.35)",
+        particledotcolor: "rgba(220,215,225,0.95)",
+        particleshadowcolor: "rgba(0,0,0,0.45)"
+    }
 }, {
-    name: "???",
-    color: "#333333"
+    name: "Moksha",
+    color: "#ff5500",
+    gradient_3: {
+        particlecount: 3,
+        particleglowcolor: "rgba(255,85,0,0.35)",
+        particledotcolor: "rgba(255,220,180,0.95)",
+        particleshadowcolor: "rgba(80,25,0,0.4)"
+    }
 }, {
-    name: "Unique",
-    color: "#FFFFFF"
+    name: "Divine",
+    color: "#f4a6c8",
+    gradient_3: {
+        particlecount: 3,
+        particleglowcolor: "rgba(244,166,200,0.35)",
+        particledotcolor: "rgba(255,225,239,0.95)",
+        particleshadowcolor: "rgba(80,25,50,0.35)"
+    }
+}, {
+    name: "Supreme",
+    color: "#8df5a5",
+    gradient_3: {
+        particlecount: 3,
+        particleglowcolor: "rgba(141,245,165,0.35)",
+        particledotcolor: "rgba(225,255,231,0.95)",
+        particleshadowcolor: "rgba(20,75,35,0.35)"
+    }
+}, {
+    name: "Omnipotent",
+    color: "#520380",
+    gradient_3: {
+        particlecount: 3,
+        particleglowcolor: "rgba(82,3,128,0.35)",
+        particledotcolor: "rgba(225,190,255,0.95)",
+        particleshadowcolor: "rgba(0,0,0,0.35)"
+    }
+}, {
+    name: "Archangelic",
+    color: "#f5f5f5",
+    gradient_3: {
+        particlecount: 3,
+        particleglowcolor: "rgba(245,245,245,0.35)",
+        particledotcolor: "rgba(255,255,255,0.95)",
+        particleshadowcolor: "rgba(100,100,100,0.35)"
+    }
+}, {
+    name: "Celestial",
+    color: "#00bfff",
+    gradient_3: {
+        particlecount: 3,
+        particleglowcolor: "rgba(0,191,255,0.35)",
+        particledotcolor: "rgba(210,245,255,0.95)",
+        particleshadowcolor: "rgba(0,40,80,0.35)"
+    }
+}, {
+    name: "Cultist",
+    color: "#f29a78",
+    gradient_3: {
+        particlecount: 3,
+        particleglowcolor: "rgba(242,154,120,0.35)",
+        particledotcolor: "rgba(255,225,210,0.95)",
+        particleshadowcolor: "rgba(90,35,20,0.35)"
+    }
+}, {
+    name: "Radical",
+    color: "#101b50",
+    gradient_3: {
+        particlecount: 3,
+        particleglowcolor: "rgba(16,27,80,0.4)",
+        particledotcolor: "rgba(175,195,255,0.95)",
+        particleshadowcolor: "rgba(0,0,0,0.5)"
+    }
+}, {
+    name: "Ethereal",
+    color: "#ee8cb5",
+    gradient_3: {
+        particlecount: 3,
+        particleglowcolor: "rgba(238,140,181,0.35)",
+        particledotcolor: "rgba(255,220,240,0.95)",
+        particleshadowcolor: "rgba(80,25,50,0.35)"
+    }
+}, {
+    name: "Galactic",
+    color: "#830227",
+    gradient_3: {
+        particlecount: 3,
+        particleglowcolor: "rgba(131,2,39,0.4)",
+        particledotcolor: "rgba(255,170,190,0.95)",
+        particleshadowcolor: "rgba(0,0,0,0.4)"
+    }
+}, {
+    name: "Eternal",
+    color: "#0cc151",
+    gradient_3: {
+        particlecount: 3,
+        particleglowcolor: "rgba(12,193,81,0.35)",
+        particledotcolor: "rgba(210,255,225,0.95)",
+        particleshadowcolor: "rgba(0,50,20,0.35)"
+    }
+}, {
+    name: "Artensic",
+    color: "#a98bd6",
+    gradient_3: {
+        particlecount: 3,
+        particleglowcolor: "rgba(169,139,214,0.35)",
+        particledotcolor: "rgba(230,215,255,0.95)",
+        particleshadowcolor: "rgba(45,20,70,0.4)"
+    }
+}, {
+    name: "Voidshed",
+    color: "#512078",
+    gradient_3: {
+        particlecount: 3,
+        particleglowcolor: "rgba(81,32,120,0.4)",
+        particledotcolor: "rgba(210,175,255,0.95)",
+        particleshadowcolor: "rgba(0,0,0,0.45)"
+    }
+}, {
+    name: "Fractured",
+    color: "#c49a72",
+    gradient_3: {
+        particlecount: 3,
+        particleglowcolor: "rgba(196,154,114,0.35)",
+        particledotcolor: "rgba(255,225,190,0.95)",
+        particleshadowcolor: "rgba(65,35,15,0.4)"
+    }
+}, {
+    name: "Chaos",
+    color: "#171717",
+    gradient_3: {
+        particlecount: 3,
+        particleglowcolor: "rgba(23,23,23,0.5)",
+        particledotcolor: "rgba(190,190,190,0.95)",
+        particleshadowcolor: "rgba(0,0,0,0.6)"
+    }
+}, {
+    name: "Catalyst",
+    color: "#c26608",
+    gradient_3: {
+        particlecount: 3,
+        particleglowcolor: "rgba(194,102,8,0.35)",
+        particledotcolor: "rgba(255,210,150,0.95)",
+        particleshadowcolor: "rgba(65,30,0,0.4)"
+    }
+}, {
+    name: "All-Knowing",
+    color: "#4c3848",
+    gradient_3: {
+        particlecount: 3,
+        particleglowcolor: "rgba(76,56,72,0.35)",
+        particledotcolor: "rgba(225,200,220,0.95)",
+        particleshadowcolor: "rgba(0,0,0,0.45)"
+    }
 }];
 
 export class PetalTier {
-    static HEALTH_SCALE = 3;
-    static DAMAGE_SCALE = 3;
+    static HEALTH_SCALE = 20;
+    static DAMAGE_SCALE = 20;
 
     constructor(tier, health, damage) {
         this.health = health * Math.pow(PetalTier.HEALTH_SCALE, tier);
@@ -94,9 +286,9 @@ export class PetalTier {
 }
 
 export class MobTier {
-    static HEALTH_SCALE = 3.15;
-    static DAMAGE_SCALE = 3;
-    static SIZE_SCALE = 1.235;
+    static HEALTH_SCALE = 22;
+    static DAMAGE_SCALE = 6;
+    static SIZE_SCALE = 1.201;
 
     constructor(tier, health, damage, size) {
         this.health = health * Math.pow(MobTier.HEALTH_SCALE, tier);

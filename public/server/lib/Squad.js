@@ -2,14 +2,14 @@ import state from "./state.js";
 import { CLIENT_BOUND } from "../../lib/protocol.js";
 
 export const SQUAD_CONFIG = {
-    MAX_MEMBERS: 4,
-    MAX_LEVEL_DIFFERENCE: 20,
-    LOOT_PERCENT_PER_MEMBER: 0.05,
+    MAX_MEMBERS: 6,
+    MAX_LEVEL_DIFFERENCE: 30,
+    LOOT_PERCENT_PER_MEMBER: 0.06,
     MAX_LOOT_ENTRIES: 3,
-    REQUIRE_CONTRIBUTION: false,
-    COLOR: "#5a9fdb",
-    CODE_LENGTH: 4,
-    COMMAND_COOLDOWN_MS: 250
+    REQUIRE_CONTRIBUTION: true,
+    COLOR: "#b95adb",
+    CODE_LENGTH: 5,
+    COMMAND_COOLDOWN_MS: 500
 };
 
 const CODE_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";

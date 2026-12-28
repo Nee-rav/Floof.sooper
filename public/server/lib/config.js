@@ -341,7 +341,43 @@ export const petalConfigs = [
     new PetalConfig("Pentagon Egg", 22.5 * 4, 200, 4)
         .setSize(1.8)
         .setHuddles(1)
-        .setDescription("This isn't from this world...")
+        .setDescription("This isn't from this world..."),
+     new PetalConfig("Jericho Flower", 22.5 * 1, 11.25, 12)
+        .setSize(1.2)
+        .setConstantHeal(5.5)
+        .setDescription("The rumored leaf of ressurection. A scam, though, as it only heals."),
+
+    new PetalConfig("Flying Curse", 22.5 * 1.5, 28.125, 25)
+        .setSize(1.3)
+        .setWingMovement(true)
+        .setDescription("A cursed wing that returns like a boomerang."),
+
+    new PetalConfig("Holy Corn", 22.5 * 5, 225, 4)
+        .setSize(1.6)
+        .setDescription("corn. tanky, now heavenly."),
+
+    new PetalConfig("Holy Rice", 22.5 * 0.05, 1, 0.5)
+        .setSize(6)
+        .setDescription("Impeccable recharge time. awesome shield."),
+
+    new PetalConfig("Holy Light", 22.5 * .25, 6.5, 17)
+        .setMulti([1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 7, 7], 0, true)
+        .setSize(.75)
+        .setDescription("A hollow, holy light that recharges quickly."),
+
+    new PetalConfig("Devil's Horn", 22.5 * 2.5, 3, 40)
+        .setMulti([1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2], 0, true)
+        .setSize(2.666)
+        .setDescription("A wicked horn with devastating damage."),
+    new PetalConfig("Demon Shard", 22.5 * 1, 10, 10)
+        .setSize(1.15)
+        .setHealBack([.2, .25, .3, .35, .4, .45, .5, .55, .6, .65, .7, .75])
+        .setDescription("A cursed shard that steals life from anything it strikes."),
+    new PetalConfig("Halo", 22.5 * 2, 5, 5)
+        .setHealing(15)
+        .setHuddles(1)
+        .setDescription("The Halo of an Angel. It is said to act as a source of healing.")
+
 ];
 
 export const petalIDOf = name => petalConfigs.findIndex(p => p.name === name);
@@ -831,26 +867,60 @@ export const mobConfigs = [
         })
         .addDrop(petalIDOf("Square Egg"), .1)
         .addDrop(petalIDOf("Triangle Egg"), .05)
-        .addDrop(petalIDOf("Pentagon Egg"), .01)
+        .addDrop(petalIDOf("Pentagon Egg"), .01),
+    new MobConfig("Holy Soldier Ant", 25, 5, 15, 3.5)
+        .addDrop(petalIDOf("Flying Curse"))
+        .addDrop(petalIDOf("Jericho Flower")),
+
+    new MobConfig("Holy Worker Ant", 17.5, 5, 15, 3.5)
+        .addDrop(petalIDOf("Jericho Flower"))
+        .addDrop(petalIDOf("Holy Corn"))
+        .addDrop(petalIDOf("Holy Light")),
+
+    new MobConfig("Holy Baby Ant", 12.5, 5, 15, 2)
+        .addDrop(petalIDOf("Holy Corn"))
+        .addDrop(petalIDOf("Holy Light"))
+        .addDrop(petalIDOf("Jericho Flower")),
+
+    new MobConfig("Holy Queen Ant", 150, 5, 20, 3.5)
+        .addDrop(petalIDOf("Flying Curse"))
+        .addDrop(petalIDOf("Holy Corn"))
+        .addDrop(petalIDOf("Holy Wing"))
+        .addDrop(petalIDOf("Holy Light"))
+        .addDrop(petalIDOf("Jericho Flower")),
+
+    new MobConfig("Holy Anthole", 400, 5, 25, 0)
+        .addDrop(petalIDOf("Magnet"))
+        .addDrop(petalIDOf("Primrose"))
+        .addDrop(petalIDOf("Dirt")),
+
+    new MobConfig("Angel", 150, 12, 20, 3)
+        .addDrop(petalIDOf("Flying Curse"))
+        .addDrop(petalIDOf("Halo")),
+
+    new MobConfig("Demon", 100, 20, 20, 3)
+        .addDrop(petalIDOf("Devil's Horn"))
+        .addDrop(petalIDOf("Demon Shard"))
+    
 ];
 
 // Flu: Wing, Faster, Third Eye
 
 export const mobIDOf = name => mobConfigs.findIndex(m => m.name === name);
 
-petalConfigs[petalIDOf("Beetle Egg")].setSpawnable(mobIDOf("Beetle"), [0, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10], 4);
-petalConfigs[petalIDOf("Stick")].setSpawnable(mobIDOf("Sandstorm"), [0, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10], 4);
-petalConfigs[petalIDOf("Ant Egg")].setSpawnable(mobIDOf("Soldier Ant"), [0, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10], 4);
-petalConfigs[petalIDOf("Branch")].setSpawnable(mobIDOf("Wilt") + 1, [0, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10], 5);
-petalConfigs[petalIDOf("Leech Egg")].setSpawnable(mobIDOf("Leech"), [0, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10], 3);
-petalConfigs[petalIDOf("Hornet Egg")].setSpawnable(mobIDOf("Hornet"), [0, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10], 5);
-petalConfigs[petalIDOf("Square Egg")].setSpawnable(mobIDOf("Square"), [0, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10], 2);
-petalConfigs[petalIDOf("Triangle Egg")].setSpawnable(mobIDOf("Triangle"), [0, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10], 2);
-petalConfigs[petalIDOf("Pentagon Egg")].setSpawnable(mobIDOf("Pentagon"), [0, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10], 2);
+petalConfigs[petalIDOf("Beetle Egg")].setSpawnable(mobIDOf("Beetle"), [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25], 4);
+petalConfigs[petalIDOf("Stick")].setSpawnable(mobIDOf("Sandstorm"), [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25], 4);
+petalConfigs[petalIDOf("Ant Egg")].setSpawnable(mobIDOf("Soldier Ant"), [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25], 4);
+petalConfigs[petalIDOf("Branch")].setSpawnable(mobIDOf("Wilt") + 1, [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25], 5);
+petalConfigs[petalIDOf("Leech Egg")].setSpawnable(mobIDOf("Leech"), [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25], 3);
+petalConfigs[petalIDOf("Hornet Egg")].setSpawnable(mobIDOf("Hornet"), [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25], 5);
+petalConfigs[petalIDOf("Square Egg")].setSpawnable(mobIDOf("Square"), [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25], 2);
+petalConfigs[petalIDOf("Triangle Egg")].setSpawnable(mobIDOf("Triangle"), [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25], 2);
+petalConfigs[petalIDOf("Pentagon Egg")].setSpawnable(mobIDOf("Pentagon"), [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25], 2);
 
 mobConfigs[mobIDOf("Angelic Ladybug")].setPoopable({
     index: mobIDOf("Evil Ladybug"),
-    interval: 22.5 * 6
+    interval: 22.5 * 15
 });
 
 mobConfigs[mobIDOf("Ant Hole")].setAntHoleSpawns([{
