@@ -70,7 +70,6 @@ function applyBiome(int) {
             [mobIDOf("Holy Soldier Ant")]: 3,
             [mobIDOf("Holy Worker Ant")]: 6,
             [mobIDOf("Holy Baby Ant")]: 6,
-            [mobIDOf("Demon")]: 1,
             [mobIDOf("Angel")]: 3,
             [mobIDOf("Hellbound")]: 3
         }),
