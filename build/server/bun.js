@@ -3993,9 +3993,13 @@ let ANALYTICS_DATA = await generateAnalytics();
                                 throw new Error("Invalid biome type")
                         }
                         if ("string" == typeof O) {
-                            let t = await fetch(O);
-                            N = await t.json()
-                        } else N = O
+                            let t = O.split("/").pop(),
+                                e = process.argv?.[1] ?? "",
+                                i = e.includes("build/server/") ? e.slice(0, e.indexOf("build/server/")) : process.cwd() + "/",
+                                s = Bun.file(i + "build/server/maps/" + t);
+                            N = await s.exists() ? await s.json() : await (await fetch(O)).json()
+                        } else N = O;
+                        console.log(`Map loaded: ${O} (${N.width}x${N.height}, ${N.cells.length} cells)`)
                     }
                     globalThis._MAP_CELLS = N.cells;
                     let e = new Map;
