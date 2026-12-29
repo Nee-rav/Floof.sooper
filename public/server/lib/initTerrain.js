@@ -59,12 +59,25 @@ export default async function initTerrain(type) {
                 throw new Error("Invalid biome type");
         }
 
-        if (typeof mapSrc === "string") {
-            const response = await fetch(mapSrc);
-            map = await response.json();
+               if (typeof mapSrc === "string") {
+            const mapName = mapSrc.split("/").pop();
+            const script = process.argv?.[1] ?? "";
+            const localDir = script.includes("build/server/")
+                ? script.slice(0, script.indexOf("build/server/"))
+                : process.cwd() + "/";
+
+            const localFile = Bun.file(`${localDir}build/server/maps/${mapName}`);
+
+            if (await localFile.exists()) {
+                map = await localFile.json();
+            } else {
+                map = await (await fetch(mapSrc)).json();
+            }
         } else {
             map = mapSrc;
         }
+
+        console.log(`Map loaded: ${mapSrc} (${map.width}x${map.height}, ${map.cells.length} cells)`);
     }
 
     globalThis._MAP_CELLS = map.cells;
