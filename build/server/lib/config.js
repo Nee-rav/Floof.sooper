@@ -343,40 +343,169 @@ export const petalConfigs = [
         .setHuddles(1)
         .setDescription("This isn't from this world..."),
      new PetalConfig("Jericho Flower", 22.5 * 1, 11.25, 12)
-        .setSize(1.2)
-        .setConstantHeal(5.5)
-        .setDescription("The rumored leaf of ressurection. A scam, though, as it only heals."),
+    .setSize(1.2)
+    .setConstantHeal(5.5)
+    .setDescription("The rumored leaf of ressurection. A scam, though, as it only heals.")
+    .setDrawing(new Drawing()
+        // Leaf outline
+        .addAction("beginPath")
+        .addAction("moveTo", -1.2, 0)
+        .addAction("quadraticCurveTo", -1.25, -0.45, -0.8, -0.55)
+        .addAction("quadraticCurveTo", -0.35, -1.05, 0.1, -0.65)
+        .addAction("quadraticCurveTo", 0.65, -0.75, 1.2, 0)
+        .addAction("quadraticCurveTo", 0.65, 0.75, 0.1, 0.65)
+        .addAction("quadraticCurveTo", -0.35, 1.05, -0.8, 0.55)
+        .addAction("quadraticCurveTo", -1.25, 0.45, -1.2, 0)
+        .addAction("closePath")
+        .addAction("paint", "colors.leafGreen", 0.2, 0.2)
 
-    new PetalConfig("Flying Curse", 22.5 * 1.5, 28.125, 25)
-        .setSize(1.3)
-        .setWingMovement(true)
-        .setDescription("A cursed wing that returns like a boomerang."),
+        // Central vein
+        .addAction("beginPath")
+        .addAction("moveTo", -1.05, 0)
+        .addAction("quadraticCurveTo", 0, 0.05, 0.9, 0)
+        .addAction("stroke", "#397A35", 0.07, 0.2)
 
-    new PetalConfig("Holy Corn", 22.5 * 5, 225, 4)
-        .setSize(1.6)
-        .setDescription("corn. tanky, now heavenly."),
+        // Upper side veins
+        .addAction("beginPath")
+        .addAction("moveTo", -0.55, 0)
+        .addAction("lineTo", -0.75, -0.4)
+        .addAction("moveTo", -0.05, 0)
+        .addAction("lineTo", -0.15, -0.5)
+        .addAction("moveTo", 0.45, 0)
+        .addAction("lineTo", 0.65, -0.4)
+        .addAction("stroke", "#397A35", 0.045, 0.2)
 
-    new PetalConfig("Holy Rice", 22.5 * 0.05, 1, 0.5)
-        .setSize(6)
-        .setDescription("Impeccable recharge time. awesome shield."),
+        // Lower side veins
+        .addAction("beginPath")
+        .addAction("moveTo", -0.55, 0)
+        .addAction("lineTo", -0.75, 0.4)
+        .addAction("moveTo", -0.05, 0)
+        .addAction("lineTo", -0.15, 0.5)
+        .addAction("moveTo", 0.45, 0)
+        .addAction("lineTo", 0.65, 0.4)
+        .addAction("stroke", "#397A35", 0.045, 0.2)
+    ),
 
-    new PetalConfig("Holy Light", 22.5 * .25, 6.5, 17)
-        .setMulti([1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 7, 7], 0, true)
-        .setSize(.75)
-        .setDescription("A hollow, holy light that recharges quickly."),
+new PetalConfig("Flying Curse", 22.5 * 1.5, 28.125, 25)
+    .setSize(1.3)
+    .setWingMovement(true)
+    .setDescription("A cursed wing that returns like a boomerang.")
+    .setDrawing(new Drawing()
+        .addAction("rotate", 45)
+        .addAction("beginPath")
+        .addAction("arc", 0, 0, 1, -0.63, 3.7699)
+        .addAction("quadraticCurveTo", 0, 0.6, 0.77, -0.63)
+        .addAction("closePath")
+        .addAction("paint", "#FFF1A8", 0.25, 0.25)
+    ),
 
-    new PetalConfig("Devil's Horn", 22.5 * 2.5, 3, 40)
-        .setMulti([1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2], 0, true)
-        .setSize(2.666)
-        .setDescription("A wicked horn with devastating damage."),
-    new PetalConfig("Demon Shard", 22.5 * 1, 10, 10)
-        .setSize(1.15)
-        .setHealBack([.2, .25, .3, .35, .4, .45, .5, .55, .6, .65, .7, .75])
-        .setDescription("A cursed shard that steals life from anything it strikes."),
-    new PetalConfig("Halo", 22.5 * 2, 5, 5)
-        .setHealing(15)
-        .setHuddles(1)
-        .setDescription("The Halo of an Angel. It is said to act as a source of healing.")
+new PetalConfig("Holy Corn", 22.5 * 5, 225, 4)
+    .setSize(1.6)
+    .setDescription("corn. tanky, now heavenly.")
+    .setDrawing(new Drawing()
+        .addAction("beginPath")
+        .addAction("moveTo", 0.85, 0.85)
+        .addAction("quadraticCurveTo", 1.3, 0, 0.85, -0.85)
+        .addAction("bezierCurveTo", 0.55, -1.3, -0.05, -0.95, -0.9, -0.55)
+        .addAction("quadraticCurveTo", -0.1, 0, -0.9, 0.55)
+        .addAction("bezierCurveTo", -0.05, 0.95, 0.55, 1.3, 0.85, 0.85)
+        .addAction("closePath")
+        .addAction("paint", "#FFF0A6", 0.25, 0.25)
+    ),
+
+new PetalConfig("Holy Rice", 22.5 * 0.05, 1, 0.5)
+    .setSize(6)
+    .setDescription("Impeccable recharge time. awesome shield.")
+    .setDrawing(new Drawing()
+        .addAction("rotate", 45)
+        .addAction("beginPath")
+        .addAction("moveTo", -0.7, 0.1)
+        .addAction("quadraticCurveTo", 0, -0.4, 0.7, 0.1)
+        .addAction("stroke", "#FFF0A6", 0.4, 0.8)
+    ),
+
+new PetalConfig("Holy Light", 22.5 * 0.25, 6.5, 17)
+    .setMulti([1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 7, 7], 0, true)
+    .setSize(0.75)
+    .setDescription("A hollow, holy light that recharges quickly.")
+    .setDrawing(new Drawing()
+        // Outer disc
+        .addAction("beginPath")
+        .addAction("arc", 0, 0, 0.5, 0, 6.2832)
+        .addAction("closePath")
+        .addAction("paint", "#FFECA1", 0.2, 0.2)
+
+        // Dark yellow center
+        .addAction("beginPath")
+        .addAction("arc", 0, 0, 0.25, 0, 6.2832)
+        .addAction("closePath")
+        .addAction("paint", "#B58A27", 0.15, 0.15)
+    ),
+
+new PetalConfig("Devil's Horn", 22.5 * 2.5, 3, 40)
+    .setMulti([1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2], 0, true)
+    .setSize(2.666)
+    .setDescription("A wicked horn with devastating damage.")
+    .setDrawing(new Drawing()
+        // Main horn
+        .addAction("beginPath")
+        .addAction("moveTo", -9, 10)
+        .addAction("bezierCurveTo", -13, -2, -5, -13, 13, -17)
+        .addAction("bezierCurveTo", 5, -7, 4, 3, 9, 10)
+        .addAction("closePath")
+        .addAction("paint", "#9239C9", 1.5, 0.25)
+
+        // Horn stripes
+        .addAction("beginPath")
+        .addAction("moveTo", -8, 3)
+        .addAction("lineTo", 7, -2)
+        .addAction("moveTo", -5, -5)
+        .addAction("lineTo", 10, -10)
+        .addAction("moveTo", -1, -12)
+        .addAction("lineTo", 12, -15)
+        .addAction("stroke", "#48146F", 3, 0.2)
+    ),
+
+new PetalConfig("Demon Shard", 22.5 * 1, 10, 10)
+    .setSize(1.15)
+    .setHealBack([.2, .25, .3, .35, .4, .45, .5, .55, .6, .65, .7, .75])
+    .setDescription("A cursed shard that steals life from anything it strikes.")
+    .setDrawing(new Drawing()
+        // Outer shard
+        .addAction("beginPath")
+        .addAction("moveTo", -10, -7)
+        .addAction("lineTo", 5, -11)
+        .addAction("lineTo", 11, 7)
+        .addAction("lineTo", -5, 11)
+        .addAction("closePath")
+        .addAction("paint", "#92345F", 1.5, 0.25)
+
+        // Inner highlight
+        .addAction("beginPath")
+        .addAction("moveTo", -7, -5)
+        .addAction("lineTo", 4, -8)
+        .addAction("lineTo", 7, 1)
+        .addAction("closePath")
+        .addAction("fill", "#970C46")
+    ),
+
+new PetalConfig("Halo", 22.5 * 2, 5, 5)
+    .setHealing(15)
+    .setHuddles(1)
+    .setDescription("The Halo of an Angel. It is said to act as a source of healing.")
+    .setDrawing(new Drawing()
+        // Outer ring
+        .addAction("beginPath")
+        .addAction("arc", 0, 0, 0.65, 0, 6.2832)
+        .addAction("closePath")
+        .addAction("paint", "#FFD84D", 0.2, 0.2)
+
+        // Inner circle
+        .addAction("beginPath")
+        .addAction("arc", 0, 0, 0.38, 0, 6.2832)
+        .addAction("closePath")
+        .addAction("paint", "#B58A27", 0.15, 0.15)
+    ),
 
 ];
 
@@ -868,40 +997,252 @@ export const mobConfigs = [
         .addDrop(petalIDOf("Square Egg"), .1)
         .addDrop(petalIDOf("Triangle Egg"), .05)
         .addDrop(petalIDOf("Pentagon Egg"), .01),
-    new MobConfig("Holy Soldier Ant", 25, 5, 15, 3.5)
-        .addDrop(petalIDOf("Flying Curse"))
-        .addDrop(petalIDOf("Jericho Flower")),
+    // ==========================================
+// ANGEL
+// ==========================================
 
-    new MobConfig("Holy Worker Ant", 17.5, 5, 15, 3.5)
-        .addDrop(petalIDOf("Jericho Flower"))
-        .addDrop(petalIDOf("Holy Corn"))
-        .addDrop(petalIDOf("Holy Light")),
+new MobConfig("Angel", 150, 12, 20, 3)
+    .addDrop(petalIDOf("Flying Curse"))
+    .addDrop(petalIDOf("Holy Light"))
+    .addDrop(petalIDOf("Halo"))
+    .setDrawing(
+        new Drawing()
 
-    new MobConfig("Holy Baby Ant", 12.5, 5, 15, 2)
-        .addDrop(petalIDOf("Holy Corn"))
-        .addDrop(petalIDOf("Holy Light"))
-        .addDrop(petalIDOf("Jericho Flower")),
+            // LEFT WING
+            .addAction("beginPath")
+            .addAction("moveTo", -0.85, -0.28)
+            .addAction("bezierCurveTo", -1.15, -0.95, -2.15, -1.2, -2.35, -0.85)
+            .addAction("bezierCurveTo", -2.55, -0.5, -2.25, -0.3, -2.1, -0.25)
+            .addAction("bezierCurveTo", -2.55, -0.05, -2.4, 0.4, -2.05, 0.45)
+            .addAction("bezierCurveTo", -1.8, 0.5, -1.6, 0.3, -1.5, 0.2)
+            .addAction("bezierCurveTo", -1.65, 0.65, -1.3, 0.85, -1.1, 0.75)
+            .addAction("bezierCurveTo", -0.85, 0.65, -0.75, 0.4, -0.7, 0.3)
+            .addAction("closePath")
+            .addAction("paint", "#FFCA35", 0.12, 0.12)
 
-    new MobConfig("Holy Queen Ant", 150, 5, 20, 3.5)
-        .addDrop(petalIDOf("Flying Curse"))
-        .addDrop(petalIDOf("Holy Corn"))
-        .addDrop(petalIDOf("Holy Wing"))
-        .addDrop(petalIDOf("Holy Light"))
-        .addDrop(petalIDOf("Jericho Flower")),
+            // RIGHT WING
+            .addAction("beginPath")
+            .addAction("moveTo", 0.85, -0.28)
+            .addAction("bezierCurveTo", 1.15, -0.95, 2.15, -1.2, 2.35, -0.85)
+            .addAction("bezierCurveTo", 2.55, -0.5, 2.25, -0.3, 2.1, -0.25)
+            .addAction("bezierCurveTo", 2.55, -0.05, 2.4, 0.4, 2.05, 0.45)
+            .addAction("bezierCurveTo", 1.8, 0.5, 1.6, 0.3, 1.5, 0.2)
+            .addAction("bezierCurveTo", 1.65, 0.65, 1.3, 0.85, 1.1, 0.75)
+            .addAction("bezierCurveTo", 0.85, 0.65, 0.75, 0.4, 0.7, 0.3)
+            .addAction("closePath")
+            .addAction("paint", "#FFCA35", 0.12, 0.12)
 
-    new MobConfig("Holy Ant Hole", 400, 5, 25, 0)
-        .addDrop(petalIDOf("Magnet"))
-        .addDrop(petalIDOf("Primrose"))
-        .addDrop(petalIDOf("Dirt")),
+            // HALO
+            .addAction("beginPath")
+            .addAction("ellipse", 0, -1.35, 0.48, 0.17, 0)
+            .addAction("paint", "#FFCA35", 0.1, 0.1)
 
-    new MobConfig("Angel", 150, 12, 20, 3)
-        .addDrop(petalIDOf("Flying Curse"))
-        .addDrop(petalIDOf("Halo")),
+            // BODY
+            .addAction("beginPath")
+            .addAction("circle", 0, 0, 1)
+            .addAction("paint", "#FFFBEA", 0.12, 0.12)
+    ),
 
-    new MobConfig("Hellbound", 100, 20, 20, 3)
-        .addDrop(petalIDOf("Devil's Horn"))
-        .addDrop(petalIDOf("Demon Shard"))
-    
+
+// ==========================================
+// HELLBOUND
+// ==========================================
+
+new MobConfig("Hellbound", 100, 20, 20, 3)
+    .addDrop(petalIDOf("Flying Curse"))
+    .addDrop(petalIDOf("Devil's Horn"))
+    .addDrop(petalIDOf("Demon Shard"))
+    .setDrawing(
+        new Drawing()
+
+            // LEFT BAT WING
+            .addAction("beginPath")
+            .addAction("moveTo", -0.65, -0.25)
+            .addAction("lineTo", -1.05, -0.65)
+            .addAction("lineTo", -1.05, -1.35)
+            .addAction("lineTo", -1.48, -0.95)
+            .addAction("lineTo", -1.85, -1.25)
+            .addAction("lineTo", -1.78, -0.55)
+            .addAction("lineTo", -2.15, -0.65)
+            .addAction("lineTo", -1.85, 0.05)
+            .addAction("lineTo", -1.45, 0.55)
+            .addAction("lineTo", -0.75, 0.45)
+            .addAction("closePath")
+            .addAction("paint", "#70269F", 0.14, 0.14)
+
+            // RIGHT BAT WING
+            .addAction("beginPath")
+            .addAction("moveTo", 0.65, -0.25)
+            .addAction("lineTo", 1.05, -0.65)
+            .addAction("lineTo", 1.05, -1.35)
+            .addAction("lineTo", 1.48, -0.95)
+            .addAction("lineTo", 1.85, -1.25)
+            .addAction("lineTo", 1.78, -0.55)
+            .addAction("lineTo", 2.15, -0.65)
+            .addAction("lineTo", 1.85, 0.05)
+            .addAction("lineTo", 1.45, 0.55)
+            .addAction("lineTo", 0.75, 0.45)
+            .addAction("closePath")
+            .addAction("paint", "#70269F", 0.14, 0.14)
+
+            // LEFT HORN
+            .addAction("beginPath")
+            .addAction("moveTo", -0.35, -0.75)
+            .addAction("bezierCurveTo", -0.65, -1.05, -0.85, -1.55, -0.55, -1.85)
+            .addAction("bezierCurveTo", -0.6, -1.35, -0.15, -1.2, -0.1, -0.85)
+            .addAction("closePath")
+            .addAction("paint", "#B66AE0", 0.13, 0.13)
+
+            // RIGHT HORN
+            .addAction("beginPath")
+            .addAction("moveTo", 0.35, -0.75)
+            .addAction("bezierCurveTo", 0.65, -1.05, 0.85, -1.55, 0.55, -1.85)
+            .addAction("bezierCurveTo", 0.6, -1.35, 0.15, -1.2, 0.1, -0.85)
+            .addAction("closePath")
+            .addAction("paint", "#B66AE0", 0.13, 0.13)
+
+            // BODY
+            .addAction("beginPath")
+            .addAction("circle", 0, 0, 1)
+            .addAction("paint", "#963DCE", 0.14, 0.14)
+    ),
+
+
+// ==========================================
+// HOLY SOLDIER ANT
+// ==========================================
+
+new MobConfig("Holy Soldier Ant", 20, 5, 15, 3.25)
+    .addDrop(petalIDOf("Flying Curse"))
+    .addDrop(petalIDOf("Jericho Flower"))
+    .setDrawing(
+        new Drawing()
+
+            // ABDOMEN
+            .addAction("beginPath")
+            .addAction("circle", -1.1, 0, 0.667)
+            .addAction("paint", "#FFF0CC", 0.4, 0.4)
+
+            // WINGS
+            .addAction("beginPath")
+            .addAction("ellipse", -0.667, -0.45, 0.85, 0.3, -0.35)
+            .addAction("paint", "#FFD34E", 0.12, 0.12)
+
+            .addAction("beginPath")
+            .addAction("ellipse", -0.667, 0.45, 0.85, 0.3, 0.35)
+            .addAction("paint", "#FFD34E", 0.12, 0.12)
+
+            // HEAD
+            .addAction("beginPath")
+            .addAction("circle", 0, 0, 1)
+            .addAction("paint", "#FFF0CC", 0.4, 0.4)
+    ),
+
+
+// ==========================================
+// HOLY WORKER ANT
+// ==========================================
+
+new MobConfig("Holy Worker Ant", 15, 5, 15, 3.25)
+    .addDrop(petalIDOf("Jericho Flower"))
+    .addDrop(petalIDOf("Holy Corn"))
+    .addDrop(petalIDOf("Holy Light"))
+    .setDrawing(
+        new Drawing()
+
+            // ABDOMEN
+            .addAction("beginPath")
+            .addAction("circle", -1.1, 0, 0.667)
+            .addAction("paint", "#FFF0CC", 0.4, 0.4)
+
+            // HEAD
+            .addAction("beginPath")
+            .addAction("circle", 0, 0, 1)
+            .addAction("paint", "#FFF0CC", 0.4, 0.4)
+    ),
+
+
+// ==========================================
+// HOLY BABY ANT
+// ==========================================
+
+new MobConfig("Holy Baby Ant", 10, 5, 10, 2)
+    .addDrop(petalIDOf("Jericho Flower"))
+    .addDrop(petalIDOf("Holy Rice"))
+    .addDrop(petalIDOf("Holy Light"))
+    .setDrawing(
+        new Drawing()
+
+            .addAction("beginPath")
+            .addAction("circle", 0, 0, 1)
+            .addAction("paint", "#FFF0CC", 0.4, 0.4)
+    ),
+
+
+// ==========================================
+// HOLY QUEEN ANT
+// ==========================================
+
+new MobConfig("Holy Queen Ant", 150, 5, 20, 3.5)
+    .addDrop(petalIDOf("Flying Curse"))
+    .addDrop(petalIDOf("Jericho Flower"))
+    .addDrop(petalIDOf("Holy Corn"))
+    .addDrop(petalIDOf("Holy Light"))
+    .addDrop(petalIDOf("Magnet"))
+    .setDrawing(
+        new Drawing()
+
+            // LARGE ABDOMEN
+            .addAction("beginPath")
+            .addAction("circle", -2, 0, 1.3)
+            .addAction("paint", "#FFF0CC", 0.4, 0.4)
+
+            // SECOND ABDOMEN
+            .addAction("beginPath")
+            .addAction("circle", -1.1, 0, 1.15)
+            .addAction("paint", "#FFF0CC", 0.4, 0.4)
+
+            // WINGS
+            .addAction("beginPath")
+            .addAction("ellipse", -0.667, -0.45, 0.85, 0.3, -0.35)
+            .addAction("paint", "#FFD34E", 0.12, 0.12)
+
+            .addAction("beginPath")
+            .addAction("ellipse", -0.667, 0.45, 0.85, 0.3, 0.35)
+            .addAction("paint", "#FFD34E", 0.12, 0.12)
+
+            // HEAD
+            .addAction("beginPath")
+            .addAction("circle", 0, 0, 1)
+            .addAction("paint", "#FFF0CC", 0.4, 0.4)
+    ),
+
+
+// ==========================================
+// HOLY ANT HOLE
+// ==========================================
+
+new MobConfig("Holy Ant Hole", 400, 5, 25, 0)
+    .addDrop(petalIDOf("Dirt"))
+    .addDrop(petalIDOf("Magnet"))
+    .setDrawing(
+        new Drawing()
+
+            // OUTER CIRCLE - LIGHTEST
+            .addAction("beginPath")
+            .addAction("circle", 0, 0, 1)
+            .addAction("paint", "#FFF0CC", 0.15, 0.15)
+
+            // MIDDLE CIRCLE
+            .addAction("beginPath")
+            .addAction("circle", 0, 0, 0.667)
+            .addAction("paint", "#FFD34E", 0.15, 0.15)
+
+            // INNER CIRCLE - DARKEST
+            .addAction("beginPath")
+            .addAction("circle", 0, 0, 0.333)
+            .addAction("paint", "#D99A16", 0.15, 0.15)
+    ),
 ];
 
 // Flu: Wing, Faster, Third Eye
