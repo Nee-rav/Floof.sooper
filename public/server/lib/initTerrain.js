@@ -1,23 +1,29 @@
-import { BIOME_TYPES, ENTITY_TYPES, SIDE_FLAGS } from "../../lib/protocol.js";
-import { Terrain } from "./Entity.js";
+import { BIOME_TYPES, ENTITY_TYPES, GAMEMODES, SIDE_FLAGS } from "../../lib/protocol.js";
+import { Terrain, Mob } from "./Entity.js";
 import state from "./state.js";
 import { isHalloween } from "../../lib/util.js";
 import MazeGenerator from "./MazeGenerator.js";
 import Pathfinder from "./Pathfinder.js";
-
+import { mobConfigs } from "./config.js";
+/*
+const oracleConfig = mobConfigs.find(config => config.name === "Oracle");
+const assemblerConfig = mobConfigs.find(config => config.name === "Assembler");
+*/
 const MAP_TYPES = {
-    standard: "/server/maps/carbonmaze.json",
-    antHell: "/server/maps/carbonmaze.json",
-    desert: "/server/maps/carbonmaze.json",
-    pvp: "/server/maps/carbonmaze.json",
-    ocean: "/server/maps/carbonmaze.json",
-    hell: "/server/maps/carbonmaze.json",
-    sewers: "/server/maps/carbonmaze.json",
-    darkForest: "/server/maps/carbonmaze.json",
-    allMobs: "/server/maps/carbonmaze.json",
-    sleepyMaze: "/server/maps/carbonmaze.json",
-    sleepyMazeOmega: "/server/maps/carbonmaze.json",
-    crypt: "/server/maps/carbonmaze.json"
+    standard: "/server/maps/standard.json",
+    antHell: "/server/maps/antHell.json",
+    desert: "/server/maps/desert.json",
+    pvp: "/server/maps/pvp.json",
+    ocean: "/server/maps/ocean.json",
+    hell: "/server/maps/hell.json",
+    sewers: "/server/maps/sewers.json",
+    darkForest: "/server/maps/darkForest.json",
+    allMobs: "/server/maps/allMobs.json",
+    sleepyMaze: "/server/maps/sleepyMaze.json",
+    sleepyMazeOmega: "/server/maps/sleepyMazeOmega.json",
+    aMaze: "/server/maps/aMaze.json",
+    tundra: "/server/maps/tundra.json",
+    crypt: "/server/maps/crypt_map.json"
 };
 
 let mapSrc = MAP_TYPES.standard,
@@ -52,14 +58,21 @@ export default async function initTerrain(type) {
             case BIOME_TYPES.DARK_FOREST:
                 mapSrc = MAP_TYPES.darkForest;
                 break;
+            case BIOME_TYPES.TUNDRA:
+                mapSrc = MAP_TYPES.tundra;
+                break;
             case BIOME_TYPES.CRYPT:
                 mapSrc = MAP_TYPES.crypt;
                 break;
             default:
                 throw new Error("Invalid biome type");
         }
-
-               if (typeof mapSrc === "string") {
+/*
+        if (state.gamemode === GAMEMODES.MAZE && type === BIOME_TYPES.DESERT) {
+            mapSrc = MAP_TYPES.aMaze;
+        }
+*/
+        if (typeof mapSrc === "string") {
             const mapName = mapSrc.split("/").pop();
             const script = process.argv?.[1] ?? "";
             const localDir = script.includes("build/server/")
@@ -92,6 +105,21 @@ export default async function initTerrain(type) {
     }
 
     state.mapCellLookup = cellLookup;
+
+    // Flat solid grid used by line-of-sight checks. type 0 is a wall, every
+    // other cell is walkable. Building it once keeps hasLineOfSight O(cells
+    // crossed) instead of a Map lookup per step.
+    const solid = new Uint8Array(map.width * map.height);
+
+    for (let i = 0; i < map.cells.length; i++) {
+        const c = map.cells[i];
+
+        if (c.type === 0) {
+            solid[c.y * map.width + c.x] = 1;
+        }
+    }
+
+    state.mapSolid = solid;
 
     const generator = {
         width: map.width,
@@ -138,18 +166,37 @@ export default async function initTerrain(type) {
                     flags |= SIDE_FLAGS.LEFT;
                 }
 
-                const object = new Terrain({
-                    x: (i - state.terrainGridWidth / 2 + .5) * size * 2,
-                    y: (j - state.terrainGridWidth / 2 + .5) * size * 2
-                }, size, flags);
+                const blockType = generator.get(i, j).blockType ?? 0;
+
+                const object = new Terrain(
+                    state,
+                    {
+                        x: (i - state.terrainGridWidth / 2 + .5) * size * 2,
+                        y: (j - state.terrainGridHeight / 2 + .5) * size * 2
+                    },
+                    size,
+                    flags,
+                    blockType
+                );
 
                 object.gridX = i;
                 object.gridY = j;
+
+                // Allow mobs to spawn on non-collidable terrain
+                if (blockType === 1 || blockType === 4) {
+                    spawns[ENTITY_TYPES.MOB].push({
+                        x: ((i + .5) / state.terrainGridWidth) - .5,
+                        y: ((j + .5) / state.terrainGridHeight) - .5,
+                        rarity: Math.round((generator.get(i, j).score ?? 0) * generator.maxRarity)
+                    });
+                }
             } else {
                 const spawn = {
-                    x: (i / state.terrainGridWidth) - .5,
-                    y: (j / state.terrainGridHeight) - .5,
-                    rarity: Math.round(generator.get(i, j).score * generator.maxRarity)
+                    x: ((i + .5) / state.terrainGridWidth) - .5,
+                    y: ((j + .5) / state.terrainGridHeight) - .5,
+                    // spawn cells may be unscored (type 1/2): default to 0 instead of NaN,
+                    // otherwise a NaN rarity poisons spawn-picking near those cells.
+                    rarity: Math.round((generator.get(i, j).score ?? 0) * generator.maxRarity)
                 };
 
                 spawns[ENTITY_TYPES[generator.get(i, j).type === 1 || generator.get(i, j).type === 2 ? "PLAYER" : "MOB"]].push(spawn);
@@ -157,7 +204,125 @@ export default async function initTerrain(type) {
             }
         }
     }
+/*
+    if (
+        state.gamemode === GAMEMODES.MAZE &&
+        state.biome === BIOME_TYPES.TUNDRA
+    ) {
+        const oracleCell = generator.get(218, 112);
 
+        if (!oracleCell) {
+            console.log("[Oracle] ERROR: Cell does not exist");
+        } else if (!oracleConfig) {
+            console.log("[Oracle] ERROR: Oracle config is undefined");
+        } else {
+            const oraclePosition = {
+                x: (218 - state.terrainGridWidth / 2 + 0.5) * size * 2,
+                y: (112 - state.terrainGridHeight / 2 + 0.5) * size * 2
+            };
+
+            const createOracle = () => {
+                const oracle = new Mob(oraclePosition);
+                oracle._invencibility = true;
+                oracle.define(oracleConfig, 0);
+                oracle.team = 0;
+                oracle.pushability = 0;
+                oracle.size *= 3;
+
+                // Recreate the Oracle whenever this one somehow dies (/killall)
+                oracle.deathEvent = createOracle;
+
+                return oracle;
+            };
+
+            createOracle();
+        }
+    }
+
+    if (
+        state.gamemode === GAMEMODES.MAZE &&
+        state.biome === BIOME_TYPES.DESERT
+    ) {
+        // Top-middle, then clockwise around the outer formations.
+        // Coordinates represent the top-left cell of each 2x2 formation.
+        const assemblerLocations = [
+            { x: 53, y: 142, rarity: 0 },  // Top middle
+            { x: 38, y: 148, rarity: 1 },  // Top left
+            { x: 68, y: 148, rarity: 2 },  // Top right
+            { x: 24, y: 161, rarity: 3 },  // Left upper
+            { x: 82, y: 161, rarity: 4 },  // Right upper
+            { x: 24, y: 180, rarity: 5 },  // Left lower
+            { x: 82, y: 180, rarity: 6 },  // Right lower
+            { x: 38, y: 193, rarity: 7 },  // Bottom left
+            { x: 69, y: 193, rarity: 8 },  // Bottom right
+            { x: 53, y: 198, rarity: 9 },  // Bottom middle
+            { x: 53, y: 170, rarity: 10 }  // Center
+        ];
+
+        if (!assemblerConfig) {
+            console.log("[Assembler] ERROR: Assembler config is undefined");
+        } else {
+            for (const location of assemblerLocations) {
+                const { x, y, rarity } = location;
+
+                // Verify all four cells belong to this 2x2 formation.
+                const valid = [
+                    generator.get(x, y),
+                    generator.get(x + 1, y),
+                    generator.get(x, y + 1),
+                    generator.get(x + 1, y + 1)
+                ].every(cell => cell?.blockType === 6);
+
+                if (!valid) {
+                    console.log(`[Assembler] ERROR: Invalid 2x2 formation at (${x}, ${y})`);
+                    continue;
+                }
+
+                // Exact center of the 2x2 formation.
+                const position = {
+                    x: (x + 1 - state.terrainGridWidth / 2) * size * 2,
+                    y: (y + 1 - state.terrainGridHeight / 2) * size * 2
+                };
+
+                const createAssembler = () => {
+                    const assembler = new Mob(position);
+                    assembler._invencibility = true;
+                    assembler.define(assemblerConfig, rarity);
+                    assembler.team = 0;
+                    assembler.pushability = 0;
+                    assembler.size *= 5;
+
+                    // Recreate the Assembler whenever it somehow dies (/killall)
+                    assembler.deathEvent = createAssembler;
+
+                    return assembler;
+                };
+
+                createAssembler();
+            }
+
+            // Refresh all Assemblers every hour with fresh recipes
+            setInterval(() => {
+                for (const assembler of [...state.entities.values()]) {
+                    if (
+                        assembler.type !== ENTITY_TYPES.MOB ||
+                        assembler.config?.name !== "Assembler" ||
+                        assembler.rarity < 0
+                    ) continue;
+
+                    assembler.adminKilled = true;
+                    assembler.destroy();
+                }
+
+                state.clients.forEach(client => {
+                    if (client?.verified) {
+                        client.systemMessage("All Assemblers have been refreshed.", "#aed8ff");
+                    }
+                });
+            }, 60 * 60 * 1000);
+        }
+    }
+*/
     state.mapSpawns = spawns;
     state.mapData = map;
 
