@@ -3,7 +3,6 @@ import { ctx as _ctx, drawWrappedText, mixColors, roundedRectangle, text } from 
 import { formatLargeNumber, colors, options } from "./util.js";
 import { Drawing, PetalConfig } from "./protocol.js";
 import { formatAmount } from "./inventory.js";
-import { HotModuleReplacementPlugin } from "webpack";
 
 const TAU = Math.PI * 2;
 

@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <title>floof</title>
+        <link rel="icon" href="./assets/favicon.ico" type="image/x-icon" />
+        <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@700&display=swap" rel="stylesheet" />
+        <style>
+            * {
+                font-family: "Ubuntu", sans-serif;
+                font-weight: bold;
+                transition: all 0.25s ease-in-out;
+
+                -webkit-user-select: none;
+                -ms-user-select: none;
+                user-select: none;
+                -webkit-overflow-scrolling: touch;
+            }
+
+            ::-webkit-scrollbar {
+                width: 6px;
+                height: 0;
+            }
+
+            ::-webkit-scrollbar-track {
+                border-radius: 3px;
+                background: rgba(0, 0, 0, 0.15);
+            }
+
+            ::-webkit-scrollbar-thumb {
+                border-radius: 3px;
+                background: rgba(0, 0, 0, 0.3);
+            }
+
+            html,
+            body,
+            canvas {
+                margin: 0;
+                padding: 0;
+                width: 100%;
+                height: 100%;
+                overflow: hidden;
+                display: block;
+            }
+
+            .preMenu {
+                position: absolute;
+                top: -50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                background-color: rgba(0, 0, 0, 0.2);
+                padding: 1vmin;
+                border-radius: 1vmin;
+                color: white;
+                text-align: center;
+            }
+
+            .preMenu.active {
+                top: 50%;
+            }
+
+            .preMenu button {
+                padding: 1vmin;
+                margin: 1vmin 0;
+                background-color: rgba(0, 0, 0, 0.2);
+                border: none;
+                border-radius: 1vmin;
+                color: white;
+                cursor: pointer;
+            }
+
+            .preMenu button:hover {
+                background-color: rgba(0, 0, 0, 0.4);
+            }
+
+            .preMenu button:active {
+                background-color: rgba(0, 0, 0, 0.6);
+            }
+
+            .preMenu input[type="text"] {
+                padding: 1vmin;
+                margin: 1vmin 0;
+                background-color: rgba(255, 255, 255, 0.8);
+                border: none;
+                border-radius: 1vmin;
+                color: rgba(128, 128, 128, 1);
+                text-align: center;
+                font-size: 1.5vmin;
+            }
+
+            .preMenu input[type="text"]:focus {
+                outline: none;
+                background-color: rgba(255, 255, 255, 1);
+            }
+
+            #lobbiesDisplay div {
+                padding: 1vmin;
+                margin: 1vmin 0;
+                background-color: rgba(0, 0, 0, 0.2);
+                border: none;
+                border-radius: 1vmin;
+                color: white;
+                cursor: pointer;
+            }
+
+            #lobbiesDisplay div:hover {
+                background-color: rgba(0, 0, 0, 0.4);
+            }
+
+            @keyframes shakeAnimation {
+                0% {
+                    transform: translateX(0);
+                }
+
+                25% {
+                    transform: translateX(0.5vmin);
+                }
+
+                50% {
+                    transform: translateX(-0.5vmin);
+                }
+
+                75% {
+                    transform: translateX(0.5vmin);
+                }
+
+                100% {
+                    transform: translateX(0);
+                }
+            }
+
+            .shake {
+                animation: shakeAnimation 0.25s infinite;
+            }
+
+            select {
+                margin: 1vmin 0;
+                background-color: rgba(255, 255, 255, 0.8);
+                border: none;
+                border-radius: 1vmin;
+                color: rgba(128, 128, 128, 1);
+                text-align: center;
+                font-size: 1.5vmin;
+                vertical-align: middle;
+            }
+
+            select:focus {
+                outline: none;
+                background-color: rgba(255, 255, 255, 1);
+            }
+
+            label {
+                margin: 8px 0;
+                color: white;
+                vertical-align: middle;
+            }
+
+            input[type="checkbox"] {
+                width: 10px;
+                height: 10px;
+                accent-color: rgba(85, 200, 119, 1);
+                color: white;
+                vertical-align: middle;
+            }
+
+            #menuContainer {
+                position: fixed;
+                top: 5px;
+                left: 5px;
+            }
+
+            #menuContainer.active {
+                left: 5px;
+            }
+
+            #buttonsContainer {
+                position: fixed;
+                bottom: 5px;
+                left: 5px;
+                z-index: 1;
+            }
+
+            #buttonsContainer.active {
+                left: 5px;
+            }
+
+            #topButtons {
+                background-color: rgba(0, 0, 0, 0.15);
+                border-radius: 5px;
+                padding: 5px;
+            }
+
+            #topButtons button {
+                width: 40px;
+                height: 40px;
+                border-radius: 8px;
+                border: 4px solid black;
+            }
+
+            #topButtons button img {
+                width: 100%;
+                height: 100%;
+                align-self: center;
+            }
+
+            #topButtons button:hover {
+                filter: brightness(0.9);
+            }
+
+            #topButtons button:active {
+                filter: brightness(0.8);
+            }
+
+            #topButtons button img.alert {
+                width: 20px;
+                height: 20px;
+            }
+
+      #bottomButtons {
+        display: flex;
+        flex-direction: column-reverse;
+        align-items: center;
+        gap: 5px;
+        background-color: rgba(0, 0, 0, 0.15);
+        border-radius: 5px;
+        padding: 5px;
+      }
+
+            #bottomButtons button {
+                width: 40px;
+                height: 40px;
+                border-radius: 8px;
+                border: 4px solid black;
+            }
+
+            #bottomButtons button:hover {
+                filter: brightness(0.9);
+            }
+
+            #bottomButtons button:active {
+                filter: brightness(0.8);
+            }
+
+            #bottomButtons button img.alert {
+                width: 20px;
+                height: 20px;
+            }
+
+            #menus .menu {
+                position: fixed;
+                top: 60px;
+                left: -700px;
+                border-radius: 5px;
+                width: 300px;
+                height: 380px;
+                border: 5px solid black;
+                overflow-y: auto;
+                padding: 10px;
+                font-size: 15px;
+                scrollbar-width: none;
+            }
+
+            #menus .menu::-webkit-scrollbar {
+                display: none;
+            }
+
+            #menus .menu.active {
+                left: 5px;
+                top: 60px;
+            }
+
+            #menus .menu h2 {
+                margin-top: 0;
+                font-size: 25px;
+            }
+
+            #menus .menu label {
+                display: inline-block;
+                vertical-align: middle;
+            }
+
+            #menus .menu input[type="checkbox"] {
+                width: 20px;
+                height: 20px;
+                vertical-align: middle;
+                accent-color: #efefef;
+            }
+
+            #menus .menu button {
+                width: 100%;
+                padding: 10px;
+                background-color: #88c8ba;
+                border-radius: 10px;
+                border: 10px solid #6ca094;
+                margin-top: 10px;
+            }
+
+            #menus .menu button:hover {
+                filter: brightness(0.9);
+            }
+
+            #menus .menu button:active {
+                filter: brightness(0.8);
+            }
+
+            #menus2 .menu {
+                position: fixed;
+                bottom: -500px;
+                left: 60px;
+                border-radius: 5px;
+                width: 300px;
+                height: 350px;
+                border: 4px solid black;
+                overflow-y: auto;
+                padding: 10px;
+                font-size: 15px;
+                scrollbar-width: none;
+            }
+
+            #menus2 .menu::-webkit-scrollbar {
+                display: none;
+            }
+
+            #menus2 .menu.active {
+                left: 60px;
+                bottom: 5px;
+            }
+
+            #menus2 .menu h2 {
+                margin-top: 0;
+                font-size: 3vmin;
+            }
+
+            #menus2 .menu label {
+                display: inline-block;
+                vertical-align: middle;
+            }
+
+            #menus2 .menu input[type="checkbox"] {
+                width: 10px;
+                height: 10px;
+                vertical-align: middle;
+                accent-color: #efefef;
+            }
+
+            #menus2 .menu button {
+                width: 100%;
+                padding: 1vmin;
+                background-color: #88c8ba;
+                border-radius: 0.5vmin;
+                border: 0.5vmin solid #6ca094;
+                margin-top: 1vmin;
+            }
+
+            #menus2 .menu button:hover {
+                filter: brightness(0.9);
+            }
+
+            #menus2 .menu button:active {
+                filter: brightness(0.8);
+            }
+
+            #menus2 #galleryMenuPanel {
+                left: 60px;
+                bottom: -500px;
+                width: 645px;
+            }
+
+            #menus2 #galleryMenuPanel.active {
+                left: 60px;
+                bottom: 5px;
+            }
+
+            button {
+                outline: none;
+            }
+            button:focus {
+                outline: none;
+            }
+
+            #menus .menu.settings {
+                width: 334px;
+                height: 292px;
+                padding: 0;
+                border: 6px solid #8a8a8a;
+                border-radius: 4px;
+                background-color: #8a8a8a;
+                overflow: hidden;
+                display: flex;
+                flex-direction: column;
+                font-size: 14px;
+            }
+
+            #menus .menu.settings h2,
+            #menus .menu.settings .tab,
+            #menus .menu.settings label {
+                color: #ffffff;
+                text-shadow: -1px -1px 0 #000, 0 -1px 0 #000, 1px -1px 0 #000, -1px 0 0 #000, 1px 0 0 #000, -1px 1px 0 #000, 0 1px 0 #000, 1px 1px 0 #000;
+            }
+
+            #menus .menu.settings .settings-header {
+                position: relative;
+                flex: none;
+                height: 38px;
+                background-color: #aaaaaa;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            #menus .menu.settings h2 {
+                margin: 0;
+                font-size: 20px;
+            }
+
+            #menus .menu.settings .settings-close {
+                position: absolute;
+                top: 7px;
+                right: 6px;
+                width: 22px;
+                height: 22px;
+                box-sizing: border-box;
+                border: 3px solid #974545;
+                border-radius: 4px;
+                background-color: #bb5555;
+                cursor: pointer;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            #menus .menu.settings .settings-close svg {
+                width: 14px;
+                height: 14px;
+            }
+
+            #menus .menu.settings .settings-close:hover {
+                filter: brightness(1.1);
+            }
+
+            #menus .menu.settings .settings-close:active {
+                filter: brightness(0.9);
+            }
+
+            #menus .menu.settings .settings-tabs {
+                flex: none;
+                display: flex;
+                gap: 5px;
+                padding: 7px 13px 5px;
+                background-color: #8a8a8a;
+            }
+
+            #menus .menu.settings .tab {
+                flex: 1;
+                text-align: center;
+                padding: 2px 0;
+                box-sizing: border-box;
+                border: 3px solid #707070;
+                border-radius: 8px;
+                background-color: #7c7c7c;
+                cursor: pointer;
+            }
+
+            #menus .menu.settings .tab:hover {
+                filter: brightness(1.12);
+            }
+
+            #menus .menu.settings .tab.active {
+                background-color: #6e6e6e;
+                border-color: #646464;
+            }
+
+            #menus .menu.settings .settings-body {
+                flex: 1;
+                min-height: 0;
+                overflow-y: auto;
+                padding: 14px 8px 0 27px;
+                background-color: #aaaaaa;
+            }
+
+            #menus .menu.settings .tab-page {
+                display: none;
+            }
+
+            #menus .menu.settings .tab-page.active {
+                display: block;
+            }
+
+            #menus .menu.settings .setting-row {
+                display: flex;
+                align-items: center;
+                gap: 9px;
+                margin: 0 0 12px;
+            }
+
+            #menus .menu.settings label {
+                display: block;
+                margin: 0;
+                cursor: pointer;
+            }
+
+            #menus .menu.settings input[type="checkbox"] {
+                -webkit-appearance: none;
+                appearance: none;
+                flex: none;
+                width: 20px;
+                height: 20px;
+                margin: 0;
+                box-sizing: border-box;
+                border: 3px solid #333333;
+                border-radius: 2px;
+                background-color: #666666;
+                cursor: pointer;
+            }
+
+            #menus .menu.settings input[type="checkbox"]:checked {
+                background-color: #dddddd;
+            }
+
+            #menus .menu.settings input[type="checkbox"]:hover {
+                filter: brightness(0.93);
+            }
+
+            #menus .menu.settings input[type="number"] {
+                width: 56px;
+                padding: 2px 4px;
+                box-sizing: border-box;
+                border: 3px solid #333333;
+                border-radius: 3px;
+                background-color: #dddddd;
+                color: #333333;
+                font-size: 13px;
+                outline: none;
+            }
+
+            #menus .menu.settings a {
+                color: #ffffff;
+            }
+
+            #menuContainer:has(.menu.settings.active) #closeButton {
+                top: -100px;
+            }
+
+            #closeButton.inactive {
+                position: fixed;
+                top: -100px;
+            }
+
+            #closeButton {
+                position: fixed;
+                left: 192.5px;
+                top: 10px;
+            }
+
+            #accountTopPart {
+                width: calc(100% - 1.5vmin);
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: 0vmin 0vmin 0vmin 1.5vmin;
+                margin-bottom: 1.5vmin;
+            }
+
+            #accountDiscord {
+                padding: 1vmin;
+                background-color: rgba(0, 0, 0, 0.15);
+                border-radius: 1vmin;
+            }
+
+            #accountDiscord img {
+                width: 4vmin;
+                height: 4vmin;
+                vertical-align: middle;
+                border-radius: 50%;
+                margin-right: 2vmin;
+            }
+
+            #accountDiscord a {
+                color: #555555;
+                text-decoration: wavy;
+            }
+
+            #accountDiscord a:hover {
+                color: #777777;
+            }
+
+            #accountDiscord a:active {
+                color: #999999;
+            }
+
+            #accountDiscord a:visited {
+                color: #555555;
+            }
+
+            .alert {
+                position: absolute;
+                top: 100%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+            }
+
+            #chatInput {
+                display: none;
+                position: fixed;
+                bottom: 12px;
+                left: 60px;
+                border-radius: 5px;
+                border: none;
+                background-color: rgba(0, 0, 0, 0.4);
+                color: black;
+                line-height: 1;
+                padding: 0;
+                margin: 0;
+                resize: none;
+            }
+
+            #chatInput:focus {
+                outline: none;
+            }
+        </style>
+    </head>
+    <body oncontextmenu="return false;">
+        <canvas></canvas>
+
+        <div id="menuContainer">
+            <div id="topButtons">
+                <button id="optionsMenu" tabindex="-1"></button>
+                <button id="accountMenu" tabindex="-1"></button>
+                <button id="changelogMenu" tabindex="-1" style="position: relative"></button>
+                <button id="discordButton" tabindex="-1"></button>
+
+                <button id="closeButton" class="inactive"></button>
+            </div>
+
+            <div id="menus">
+                <div class="menu settings" id="optionsMenu">
+                    <div class="settings-header">
+                        <h2>Settings</h2>
+                        <div class="settings-close" id="settingsClose" role="button" aria-label="Close settings">
+                            <svg viewBox="0 0 14 14" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round">
+                                <path d="M2 2 L12 12 M12 2 L2 12" />
+                            </svg>
+                        </div>
+                    </div>
+
+                    <div class="settings-tabs">
+                        <div class="tab active" data-tab="game" role="button">Game</div>
+                        <div class="tab" data-tab="graphics" role="button">Graphics</div>
+                        <div class="tab" data-tab="controls" role="button">Controls</div>
+                        <div class="tab" data-tab="credits" role="button">Credits</div>
+                    </div>
+
+                    <div class="settings-body">
+                        <div class="tab-page active" data-page="game">
+                            <div class="setting-row">
+                                <input type="checkbox" id="show-damage-numbers" name="show-damage-numbers" value="show-damage-numbers" checked />
+                                <label for="show-damage-numbers">Show damage numbers</label>
+                            </div>
+                            <div class="setting-row">
+                                <input type="checkbox" id="hide-entity-ui" name="hide-entity-ui" value="hide-entity-ui" />
+                                <label for="hide-entity-ui">Hide entity UI</label>
+                            </div>
+                            <div class="setting-row">
+                                <input type="checkbox" id="show-debug" name="show-debug" value="show-debug" />
+                                <label for="show-debug">Show debug info</label>
+                            </div>
+                            <div class="setting-row">
+                                <input type="checkbox" id="show-hitboxes" name="show-hitboxes" value="show-hitboxes" />
+                                <label for="show-hitboxes">Show hitboxes</label>
+                            </div>
+                        </div>
+
+                        <div class="tab-page" data-page="graphics">
+                            <div class="setting-row">
+                                <input type="checkbox" id="extra-graphics" name="extra-graphics" value="extra-graphics" />
+                                <label for="extra-graphics">Fancy graphics</label>
+                            </div>
+                            <div class="setting-row">
+                                <input type="checkbox" id="disable-gradients" name="disable-gradients" value="disable-gradients" />
+                                <label for="disable-gradients">Disable gradients</label>
+                            </div>
+                            <div class="setting-row">
+                                <label for="minimum-gradient-rarity">Minimum gradient rarity</label>
+                                <input type="number" id="minimum-gradient-rarity" name="minimum-gradient-rarity" min="0" step="1" value="0" />
+                            </div>
+                            <div class="setting-row">
+                                <input type="checkbox" id="hide-grid" name="hide-grid" value="hide-grid" />
+                                <label for="hide-grid">Hide grid</label>
+                            </div>
+                            <div class="setting-row">
+                                <input type="checkbox" id="disable-tiled-background" name="disable-tiled-background" value="disable-tiled-background" />
+                                <label for="disable-tiled-background">Disable tiled background</label>
+                            </div>
+                            <div class="setting-row">
+                                <input type="checkbox" id="rigid-interpolation" name="rigid-interpolation" value="rigid-interpolation" />
+                                <label for="rigid-interpolation">Rigid interpolation</label>
+                            </div>
+                            <div class="setting-row">
+                                <input type="checkbox" id="cache-mob-assets" name="cache-mob-assets" value="cache-mob-assets" />
+                                <label for="cache-mob-assets">Cache mob assets</label>
+                            </div>
+                            <div class="setting-row">
+                                <input type="checkbox" id="cache-petal-assets" name="cache-petal-assets" value="cache-petal-assets" />
+                                <label for="cache-petal-assets">Cache petal assets</label>
+                            </div>
+                        </div>
+
+                        <div class="tab-page" data-page="controls">
+                            <div class="setting-row">
+                                <input type="checkbox" id="mouse-movement" name="mouse-movement" value="mouse-movement" />
+                                <label for="mouse-movement">Mouse movement</label>
+                            </div>
+                        </div>
+
+                        <div class="tab-page" data-page="credits">
+                            <a href="https://discord.gg/floof-1068705909607501914" target="_blank" rel="noopener">Discord</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu" id="accountMenu" style="height: 38vmin">
+                    <!-- Logged In -->
+                    <div id="accountLoggedIn" style="display: none; padding: 2vmin; text-align: center">
+                        <img id="accountAvatar" src="" width="128" height="128" style="border-radius: 50%; margin-bottom: 1.5vmin; image-rendering: -webkit-optimize-contrast" />
+                        <div id="accountUsernameDisplay" style="font-size: 3.2vmin; font-weight: bold; margin-bottom: 2.5vmin; white-space: nowrap">Loading...</div>
+                        <button id="logoutButton" style="background: #ed4245; color: white; border: none; padding: 1.4vmin 4vmin; border-radius: 2px solid #c13537; border-radius: 1vmin; font-weight: bold; font-size: 2.2vmin; cursor: pointer; width: 80%">Log Out</button>
+                    </div>
+
+                    <!-- Logged Out -->
+                    <div id="accountLoggedOut" style="text-align: center; padding: 4vmin 2vmin">
+                        <a id="discordLoginBtn" style=" display: inline-flex; align-items: center; justify-content: center; gap: 14px; padding: 1.6vmin 4vmin; background: #5865f2; color: white; border-radius: 1.2vmin; text-decoration: none; font-weight: bold; font-size: 2.2vmin; box-shadow: 0 6px 16px rgba(88, 101, 242, 0.4);">
+                            <img src="/assets/Discord-Symbol-Black.png" width="32" height="32" style="object-fit: contain" />
+                            <span>Log in with Discord</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="menu" id="changelogMenu" style="width: 42vmin">
+                    <h2>Changelogs:</h2>
+                </div>
+            </div>
+        </div>
+
+        <div id="buttonsContainer">
+            <div id="bottomButtons">
+                <button id="inventory" tabindex="-1"></button>
+            </div>
+
+            <div id="menus2">
+                <div class="menu" id="inventory">
+                    <span>Your inventory is empty :(</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="preMenu active" id="mainMenu">
+            <h1>floof beta</h1>
+            <button data-switchmenu="createLobby" tabindex="-1">Create Lobby</button>
+            <button data-switchmenu="findLobbies" tabindex="-1">Find Lobbies</button>
+        </div>
+
+        <div class="preMenu" id="createLobby">
+            <h1>Create Lobby</h1>
+            <input type="text" placeholder="Lobby Name" id="lobbyName" />
+            <button id="createLobbyButton" tabindex="-1">Create</button>
+            <button data-switchmenu="mainMenu" tabindex="-1">Back</button><br />
+            <label for="gamemodeSelect">Gamemode</label>
+            <select id="gamemodeSelect">
+                <option value="ffa" selected>FFA</option>
+                <option value="tdm">TDM</option>
+                <option value="waves">Waves</option>
+                <option value="line">Line</option>
+                <option value="maze">Maze</option>
+            </select>
+            <label for="biomeSelect">Biome</label>
+            <select id="biomeSelect">
+                <option value="default" selected>All Mobs</option>
+                <option value="garden">Garden</option>
+                <option value="desert">Desert</option>
+                <option value="ocean">Ocean</option>
+                <option value="antHell">Ant Hell</option>
+                <option value="sewers">Sewers</option>
+                <option value="hell">Hell</option>
+                <option value="dark_forest">Dark Forest</option></select
+            ><br />
+            <label for="enableMods">Enable Mods</label>
+            <input type="checkbox" id="enableMods" style="margin-left: 4px; margin-right: 16px;"/>
+            <label for="enableCrafting">Enable Crafting</label>
+            <input type="checkbox" id="enableCrafting" /><br />
+            <label for="privateLobby">Private</label>
+            <input type="checkbox" id="privateLobby" />
+        </div>
+
+        <div class="preMenu" id="findLobbies">
+            <h1>Find Lobbies</h1>
+            <button data-switchmenu="mainMenu" tabindex="-1">Back</button>
+            <button id="refreshLobbies" tabindex="-1">Refresh</button>
+            <div id="lobbiesDisplay"></div>
+        </div>
+
+        <div class="preMenu" id="usernameInput">
+            <h1>Enter Username</h1>
+            <input type="text" placeholder="Username" id="usernameInputInput" />
+            <button id="usernameButton" tabindex="-1">Enter</button>
+        </div>
+
+        <input type="text" maxlength="128" id="chatInput" placeholder="Enter to chat; Esc to close" />
+    </body>
+</html>
