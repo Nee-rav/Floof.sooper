@@ -347,6 +347,18 @@ export const petalConfigs = [
     .setConstantHeal(5.5)
     .setDescription("The rumored leaf of ressurection. A scam, though, as it only heals.")
     .setDrawing(new Drawing()
+        // Leaf fill
+        .addAction("beginPath")
+        .addAction("moveTo", -1.2, 0)
+        .addAction("quadraticCurveTo", -1.25, -0.45, -0.8, -0.55)
+        .addAction("quadraticCurveTo", -0.35, -1.05, 0.1, -0.65)
+        .addAction("quadraticCurveTo", 0.65, -0.75, 1.2, 0)
+        .addAction("quadraticCurveTo", 0.65, 0.75, 0.1, 0.65)
+        .addAction("quadraticCurveTo", -0.35, 1.05, -0.8, 0.55)
+        .addAction("quadraticCurveTo", -1.25, 0.45, -1.2, 0)
+        .addAction("closePath")
+        .addAction("fill", "#55B94A")
+
         // Leaf outline
         .addAction("beginPath")
         .addAction("moveTo", -1.2, 0)
@@ -357,15 +369,15 @@ export const petalConfigs = [
         .addAction("quadraticCurveTo", -0.35, 1.05, -0.8, 0.55)
         .addAction("quadraticCurveTo", -1.25, 0.45, -1.2, 0)
         .addAction("closePath")
-        .addAction("paint", "colors.leafGreen", 0.2, 0.2)
+        .addAction("stroke", "#286B25", 0.12, 0)
 
         // Central vein
         .addAction("beginPath")
         .addAction("moveTo", -1.05, 0)
         .addAction("quadraticCurveTo", 0, 0.05, 0.9, 0)
-        .addAction("stroke", "#1a7915", 0.07, 0.05)
+        .addAction("stroke", "#1A7915", 0.07, 0)
 
-        // Upper side veins
+        // Upper veins
         .addAction("beginPath")
         .addAction("moveTo", -0.55, 0)
         .addAction("lineTo", -0.75, -0.4)
@@ -373,9 +385,9 @@ export const petalConfigs = [
         .addAction("lineTo", -0.15, -0.5)
         .addAction("moveTo", 0.45, 0)
         .addAction("lineTo", 0.65, -0.4)
-        .addAction("stroke", "#51d54a", 0.045, 0.05)
+        .addAction("stroke", "#51D54A", 0.045, 0)
 
-        // Lower side veins
+        // Lower veins
         .addAction("beginPath")
         .addAction("moveTo", -0.55, 0)
         .addAction("lineTo", -0.75, 0.4)
@@ -383,8 +395,9 @@ export const petalConfigs = [
         .addAction("lineTo", -0.15, 0.5)
         .addAction("moveTo", 0.45, 0)
         .addAction("lineTo", 0.65, 0.4)
-        .addAction("stroke", "#51d54a", 0.045, 0.05)
+        .addAction("stroke", "#51D54A", 0.045, 0)
     ),
+
 
 new PetalConfig("Flying Curse", 22.5 * 1.5, 28.125, 25)
     .setSize(1.3)
@@ -445,25 +458,36 @@ new PetalConfig("Holy Light", 22.5 * 0.25, 6.5, 17)
 new PetalConfig("Devil's Horn", 22.5 * 2.5, 3, 40)
     .setMulti([1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2], 0, true)
     .setSize(1.5)
-    .setDescription("A wicked horn with devastating damage.")
+    .setDescription("A wicked hellish horn with a razor-sharp tip.")
     .setDrawing(new Drawing()
-        // Main horn — 20% scale
+        // Main claw
         .addAction("beginPath")
-        .addAction("moveTo", -1.8, 2)
-        .addAction("bezierCurveTo", -2.6, -0.4, -1, -2.6, 2.6, -3.4)
-        .addAction("bezierCurveTo", 1, -1.4, 0.8, 0.6, 1.8, 2)
+        .addAction("moveTo", -2, 1.8)
+        .addAction("bezierCurveTo", -2.5, 0.5, -1.8, -1.2, -0.5, -1.5)
+        .addAction("bezierCurveTo", 0.5, -1.7, 1.2, -2.8, 0.8, -3.4)
+        .addAction("bezierCurveTo", 2.5, -2.8, 2.4, -0.5, 1, 0.5)
+        .addAction("bezierCurveTo", 0.2, 1.2, -0.5, 1.8, -2, 1.8)
         .addAction("closePath")
-        .addAction("paint", "#9239C9", 0.3, 0.25)
+        .addAction("fill", "#9239C9")
 
-        // Horn stripes
+        // Outer outline
         .addAction("beginPath")
-        .addAction("moveTo", -1.6, 0.6)
-        .addAction("lineTo", 1.4, -0.4)
-        .addAction("moveTo", -1, -1)
-        .addAction("lineTo", 2, -2)
-        .addAction("moveTo", -0.2, -2.4)
-        .addAction("lineTo", 2.4, -3)
-        .addAction("stroke", "#48146F", 0.6, 0.2)
+        .addAction("moveTo", -2, 1.8)
+        .addAction("bezierCurveTo", -2.5, 0.5, -1.8, -1.2, -0.5, -1.5)
+        .addAction("bezierCurveTo", 0.5, -1.7, 1.2, -2.8, 0.8, -3.4)
+        .addAction("bezierCurveTo", 2.5, -2.8, 2.4, -0.5, 1, 0.5)
+        .addAction("bezierCurveTo", 0.2, 1.2, -0.5, 1.8, -2, 1.8)
+        .addAction("closePath")
+        .addAction("stroke", "#48146F", 0.3, 0)
+
+        // Crimson inner detail
+        .addAction("beginPath")
+        .addAction("moveTo", -1.5, 1)
+        .addAction("quadraticCurveTo", -1.2, -0.5, 0.2, -0.8)
+        .addAction("quadraticCurveTo", 0.8, -1.2, 1.2, -2)
+        .addAction("quadraticCurveTo", 1.1, -0.3, -0.2, 0.8)
+        .addAction("closePath")
+        .addAction("fill", "#C52D50")
     ),
 
 new PetalConfig("Demon Shard", 22.5 * 1, 10, 10)
@@ -1020,6 +1044,7 @@ export const mobConfigs = [
 // ==========================================
 
 new MobConfig("Angel", 150, 12, 20, 3)
+    .setNeutral(1)
     .addDrop(petalIDOf("Flying Curse"))
     .addDrop(petalIDOf("Holy Light"))
     .addDrop(petalIDOf("Halo"))
@@ -1067,6 +1092,7 @@ new MobConfig("Angel", 150, 12, 20, 3)
 // ==========================================
 
 new MobConfig("Hellbound", 100, 20, 20, 3)
+    .setAggressive(1)
     .addDrop(petalIDOf("Flying Curse"))
     .addDrop(petalIDOf("Devil's Horn"))
     .addDrop(petalIDOf("Demon Shard"))
@@ -1131,6 +1157,7 @@ new MobConfig("Hellbound", 100, 20, 20, 3)
 // ==========================================
 
 new MobConfig("Holy Soldier Ant", 20, 5, 15, 3.25)
+    .setAggressive(1)
     .addDrop(petalIDOf("Flying Curse"))
     .addDrop(petalIDOf("Jericho Flower"))
     .setDrawing(
@@ -1176,6 +1203,7 @@ new MobConfig("Holy Soldier Ant", 20, 5, 15, 3.25)
 // ==========================================
 
 new MobConfig("Holy Worker Ant", 15, 5, 15, 3.25)
+    .setNeutral
     .addDrop(petalIDOf("Jericho Flower"))
     .addDrop(petalIDOf("Holy Corn"))
     .addDrop(petalIDOf("Holy Light"))
@@ -1244,6 +1272,7 @@ new MobConfig("Holy Baby Ant", 10, 5, 10, 2)
 // ==========================================
 
 new MobConfig("Holy Queen Ant", 150, 5, 20, 3.5)
+    .setAggressive(1)
     .addDrop(petalIDOf("Flying Curse"))
     .addDrop(petalIDOf("Jericho Flower"))
     .addDrop(petalIDOf("Holy Corn"))
@@ -1297,6 +1326,7 @@ new MobConfig("Holy Queen Ant", 150, 5, 20, 3.5)
 // ==========================================
 
 new MobConfig("Holy Ant Hole", 400, 5, 25, 0)
+    .setPushability(0)
     .addDrop(petalIDOf("Dirt"))
     .addDrop(petalIDOf("Magnet"))
     .setDrawing(
