@@ -6,18 +6,18 @@ import MazeGenerator from "./MazeGenerator.js";
 import Pathfinder from "./Pathfinder.js";
 
 const MAP_TYPES = {
-    standard: "/server/maps/standard.json",
-    antHell: "/server/maps/antHell.json",
-    desert: "/server/maps/desert.json",
-    pvp: "/server/maps/pvp.json",
-    ocean: "/server/maps/ocean.json",
-    hell: "/server/maps/hell.json",
-    sewers: "/server/maps/sewers.json",
-    darkForest: "/server/maps/darkForest.json",
-    allMobs: "/server/maps/allMobs.json",
-    sleepyMaze: "/server/maps/sleepyMaze.json",
-    sleepyMazeOmega: "/server/maps/sleepyMazeOmega.json",
-    crypt: "/server/maps/crypt_map.json"
+    standard: "/server/maps/carbonmaze.json",
+    antHell: "/server/maps/carbonmaze.json",
+    desert: "/server/maps/carbonmaze.json",
+    pvp: "/server/maps/carbonmaze.json",
+    ocean: "/server/maps/carbonmaze.json",
+    hell: "/server/maps/carbonmaze.json",
+    sewers: "/server/maps/carbonmaze.json",
+    darkForest: "/server/maps/carbonmaze.json",
+    allMobs: "/server/maps/carbonmaze.json",
+    sleepyMaze: "/server/maps/carbonmaze.json",
+    sleepyMazeOmega: "/server/maps/carbonmaze.json",
+    crypt: "/server/maps/carbonmaze.json"
 };
 
 let mapSrc = MAP_TYPES.standard,
