@@ -2773,7 +2773,7 @@ let ANALYTICS_DATA = await generateAnalytics();
             },
             830(t, e, i) {
                 i.d(e, {
-                    A: () => q
+                    A: () => Y
                 });
                 var s = i(110),
                     a = i(111),
@@ -3952,10 +3952,10 @@ let ANALYTICS_DATA = await generateAnalytics();
                         }), e
                     }
                 }
-                let O = "/server/maps/carbonmaze.json",
-                    N = [];
-                async function G(t) {
-                    if (o.Iv && t === s.VC.HALLOWEEN || 1 < Math.random()) N = (i => {
+                let N = "/server/maps/standard.json",
+                    G = [];
+                async function W(t) {
+                    if (o.Iv && t === s.VC.HALLOWEEN || 1 < Math.random()) G = (i => {
                         var s = new C(56, 56);
                         if (s.spacing = 4, s.gridChance = 1, s.toPlaceAmount = .425, s.maxNeighbors = 4, s.maxDiagonalNeighbors = 2, s.removeSingles = !0, s.removeBlocks = !1, s.generate(), i) {
                             for (let i = 0; i < 56; i++) s.set(i, 0, 1), s.set(i, 55, 1);
@@ -3979,88 +3979,117 @@ let ANALYTICS_DATA = await generateAnalytics();
                     else {
                         switch (t) {
                             case s.VC.DEFAULT:
+                                N = "/server/maps/sleepyMazeOmega.json";
+                                break;
                             case s.VC.GARDEN:
+                                N = "/server/maps/sleepyMaze.json";
+                                break;
                             case s.VC.DESERT:
+                                N = "/server/maps/desert.json";
+                                break;
                             case s.VC.OCEAN:
+                                N = "/server/maps/ocean.json";
+                                break;
                             case s.VC.ANT_HELL:
+                                N = "/server/maps/antHell.json";
+                                break;
                             case s.VC.HELL:
+                                N = "/server/maps/hell.json";
+                                break;
                             case s.VC.SEWERS:
+                                N = "/server/maps/sewers.json";
+                                break;
                             case s.VC.DARK_FOREST:
+                                N = "/server/maps/darkForest.json";
+                                break;
+                            case s.VC.TUNDRA:
+                                N = "/server/maps/tundra.json";
+                                break;
                             case s.VC.CRYPT:
-                                O = "/server/maps/carbonmaze.json";
+                                N = "/server/maps/crypt_map.json";
                                 break;
                             default:
                                 throw new Error("Invalid biome type")
                         }
-                        if ("string" == typeof O) {
-                            let t = O.split("/").pop(),
+                        if ("string" == typeof N) {
+                            let t = N.split("/").pop(),
                                 e = process.argv?.[1] ?? "",
                                 i = e.includes("build/server/") ? e.slice(0, e.indexOf("build/server/")) : process.cwd() + "/",
                                 s = Bun.file(i + "build/server/maps/" + t);
-                            N = await s.exists() ? await s.json() : await (await fetch(O)).json()
-                        } else N = O;
-                        console.log(`Map loaded: ${O} (${N.width}x${N.height}, ${N.cells.length} cells)`)
+                            G = await s.exists() ? await s.json() : await (await fetch(N)).json()
+                        } else G = N;
+                        console.log(`Map loaded: ${N} (${G.width}x${G.height}, ${G.cells.length} cells)`)
                     }
-                    globalThis._MAP_CELLS = N.cells;
+                    globalThis._MAP_CELLS = G.cells;
                     let e = new Map;
-                    for (let t = 0; t < N.cells.length; t++) {
-                        let i = N.cells[t];
-                        e.set(i.y * N.width + i.x, i)
+                    for (let t = 0; t < G.cells.length; t++) {
+                        let i = G.cells[t];
+                        e.set(i.y * G.width + i.x, i)
                     }
                     a.A.mapCellLookup = e;
-                    let i = {
-                        width: N.width,
-                        height: N.height,
-                        mobSpawners: N.mobSpawners,
-                        maxRarity: N.maxRarity,
-                        cells: N.cells,
-                        get: (t, i) => e.get(i * N.width + t) ?? null
-                    };
-                    a.A.terrainGridWidth = i.width, a.A.terrainGridHeight = i.height;
-                    var r = a.A.width / a.A.terrainGridWidth / 2,
-                        h = {
+                    let i = new Uint8Array(G.width * G.height);
+                    for (let t = 0; t < G.cells.length; t++) {
+                        let e = G.cells[t];
+                        0 === e.type && (i[e.y * G.width + e.x] = 1)
+                    }
+                    a.A.mapSolid = i;
+                    var r = {
+                            width: G.width,
+                            height: G.height,
+                            mobSpawners: G.mobSpawners,
+                            maxRarity: G.maxRarity,
+                            cells: G.cells,
+                            get: (t, i) => e.get(i * G.width + t) ?? null
+                        },
+                        h = (a.A.terrainGridWidth = r.width, a.A.terrainGridHeight = r.height, a.A.width / a.A.terrainGridWidth / 2),
+                        l = {
                             [s.wv.PLAYER]: [],
                             [s.wv.MOB]: []
                         };
-                    for (let t = 0; t < i.width; t++)
-                        for (let e = 0; e < i.height; e++)
-                            if (0 === i.get(t, e).type) {
-                                let o = e <= 0 || 0 === i.get(t, e - 1).type,
-                                    h = t >= i.width - 1 || 0 === i.get(t + 1, e).type,
-                                    l = e >= i.height - 1 || 0 === i.get(t, e + 1).type,
-                                    d = t <= 0 || 0 === i.get(t - 1, e).type,
-                                    c = 0;
-                                o || (c |= s.E4.TOP), h || (c |= s.E4.RIGHT), l || (c |= s.E4.BOTTOM), d || (c |= s.E4.LEFT);
-                                var g = new n.M_({
-                                    x: (t - a.A.terrainGridWidth / 2 + .5) * r * 2,
-                                    y: (e - a.A.terrainGridWidth / 2 + .5) * r * 2
-                                }, r, c);
-                                g.gridX = t, g.gridY = e
+                    for (let t = 0; t < r.width; t++)
+                        for (let e = 0; e < r.height; e++)
+                            if (0 === r.get(t, e).type) {
+                                let i = e <= 0 || 0 === r.get(t, e - 1).type,
+                                    o = t >= r.width - 1 || 0 === r.get(t + 1, e).type,
+                                    d = e >= r.height - 1 || 0 === r.get(t, e + 1).type,
+                                    c = t <= 0 || 0 === r.get(t - 1, e).type,
+                                    g = 0;
+                                i || (g |= s.E4.TOP), o || (g |= s.E4.RIGHT), d || (g |= s.E4.BOTTOM), c || (g |= s.E4.LEFT);
+                                var p = r.get(t, e).blockType ?? 0,
+                                    u = new n.M_(a.A, {
+                                        x: (t - a.A.terrainGridWidth / 2 + .5) * h * 2,
+                                        y: (e - a.A.terrainGridHeight / 2 + .5) * h * 2
+                                    }, h, g, p);
+                                u.gridX = t, u.gridY = e, 1 !== p && 4 !== p || l[s.wv.MOB].push({
+                                    x: (t + .5) / a.A.terrainGridWidth - .5,
+                                    y: (e + .5) / a.A.terrainGridHeight - .5,
+                                    rarity: Math.round((r.get(t, e).score ?? 0) * r.maxRarity)
+                                })
                             } else {
-                                let n = {
-                                    x: t / a.A.terrainGridWidth - .5,
-                                    y: e / a.A.terrainGridHeight - .5,
-                                    rarity: Math.round(i.get(t, e).score * i.maxRarity)
+                                let i = {
+                                    x: (t + .5) / a.A.terrainGridWidth - .5,
+                                    y: (e + .5) / a.A.terrainGridHeight - .5,
+                                    rarity: Math.round((r.get(t, e).score ?? 0) * r.maxRarity)
                                 };
-                                h[s.wv[1 === i.get(t, e).type || 2 === i.get(t, e).type ? "PLAYER" : "MOB"]].push(n), a.A.maxMapDistFromSpawn = Math.max(a.A.maxMapDistFromSpawn, n.dist)
-                            } a.A.mapSpawns = h, a.A.mapData = N, a.A.updateTerrain()
+                                l[s.wv[1 === r.get(t, e).type || 2 === r.get(t, e).type ? "PLAYER" : "MOB"]].push(i), a.A.maxMapDistFromSpawn = Math.max(a.A.maxMapDistFromSpawn, i.dist)
+                            } a.A.mapSpawns = l, a.A.mapData = G, a.A.updateTerrain()
                 }
 
-                function W(t) {
+                function j(t) {
                     var i, e = [];
                     for (i in t)
                         for (let s = 0; s < t[i]; s++) e.push(+i);
                     return e
                 }
                 globalThis.environmentName ??= "browser";
-                class q {
+                class Y {
                     static encoder = new TextEncoder;
                     static decoder = new TextDecoder;
                     static isSandbox = "node" !== globalThis.environmentName && "bun" !== globalThis.environmentName && void 0 !== location && "localhost" !== location.hostname;
                     static u16ToU8 = t => [255 & t, t >> 8];
                     static u8ToU16 = (t, e = 0) => t[e] | t[e + 1] << 8;
-                    static getText = (t, e, i) => q.decoder.decode(t.slice(e, e + i));
-                    static setText = t => q.encoder.encode(t);
+                    static getText = (t, e, i) => Y.decoder.decode(t.slice(e, e + i));
+                    static setText = t => Y.encoder.encode(t);
                     addClient(t, e, i) {
                         let s = !1;
                         if (!i)
@@ -4084,7 +4113,7 @@ let ANALYTICS_DATA = await generateAnalytics();
                                 if (null == s.hg[t]) throw new Error("Invalid biome");
                                 a.A.biome = t;
                                 var e = {
-                                    [s.VC.GARDEN]: W({
+                                    [s.VC.GARDEN]: j({
                                         [r.hs("Ladybug")]: 5,
                                         [r.hs("Bee")]: 5,
                                         [r.hs("Bumblebee")]: 2,
@@ -4100,7 +4129,7 @@ let ANALYTICS_DATA = await generateAnalytics();
                                         [r.hs("Ant Hole")]: 1,
                                         [r.hs("Dandelion")]: 2
                                     }),
-                                    [s.VC.DESERT]: W({
+                                    [s.VC.DESERT]: j({
                                         [r.hs("Holy Ant Hole")]: 1,
                                         [r.hs("Holy Soldier Ant")]: 3,
                                         [r.hs("Holy Worker Ant")]: 6,
@@ -4109,7 +4138,7 @@ let ANALYTICS_DATA = await generateAnalytics();
                                         [r.hs("Angel")]: 3,
                                         [r.hs("Hellbound")]: 3
                                     }),
-                                    [s.VC.OCEAN]: W({
+                                    [s.VC.OCEAN]: j({
                                         [r.hs("Jellyfish")]: 5,
                                         [r.hs("Sponge")]: 5,
                                         [r.hs("Bubble")]: 4,
@@ -4118,7 +4147,7 @@ let ANALYTICS_DATA = await generateAnalytics();
                                         [r.hs("Leech")]: 3,
                                         [r.hs("Crab")]: 2.5
                                     }),
-                                    [s.VC.SEWERS]: W({
+                                    [s.VC.SEWERS]: j({
                                         [r.hs("Fly")]: 5,
                                         [r.hs("Moth")]: 4,
                                         [r.hs("Firefly")]: 4,
@@ -4129,7 +4158,7 @@ let ANALYTICS_DATA = await generateAnalytics();
                                         [r.hs("Evil Ladybug")]: 2,
                                         [r.hs("Evil Centipede")]: 1
                                     }),
-                                    [s.VC.ANT_HELL]: W({
+                                    [s.VC.ANT_HELL]: j({
                                         [r.hs("Baby Ant")]: 5,
                                         [r.hs("Worker Ant")]: 5,
                                         [r.hs("Soldier Ant")]: 5,
@@ -4146,7 +4175,7 @@ let ANALYTICS_DATA = await generateAnalytics();
                                         [r.hs("Termite Overmind")]: 1,
                                         [r.hs("Termite Egg")]: 2
                                     }),
-                                    [s.VC.HELL]: W({
+                                    [s.VC.HELL]: j({
                                         [r.hs("Hell Beetle")]: 25,
                                         [r.hs("Hell Spider")]: 25,
                                         [r.hs("Hell Yellowjacket")]: 20,
@@ -4154,7 +4183,7 @@ let ANALYTICS_DATA = await generateAnalytics();
                                         [r.hs("Demon")]: 2,
                                         [r.hs("Angelic Ladybug")]: 1
                                     }),
-                                    [s.VC.HALLOWEEN]: W({
+                                    [s.VC.HALLOWEEN]: j({
                                         [r.hs("Hell Beetle")]: 5,
                                         [r.hs("Hell Spider")]: 5,
                                         [r.hs("Hell Yellowjacket")]: 5,
@@ -4167,7 +4196,7 @@ let ANALYTICS_DATA = await generateAnalytics();
                                         [r.hs("Demon")]: 2,
                                         [r.hs("Termite Mound")]: 1
                                     }),
-                                    [s.VC.DARK_FOREST]: W({
+                                    [s.VC.DARK_FOREST]: j({
                                         [r.hs("Evil Centipede")]: 2,
                                         [r.hs("Evil Ladybug")]: 12.5,
                                         [r.hs("Termite Mound")]: 2,
@@ -4187,15 +4216,15 @@ let ANALYTICS_DATA = await generateAnalytics();
                                     if (e.some(t => t < 0)) throw new Error("Invalid mob table for " + s.hg[t].name);
                                     a.A.mobTable = e
                                 }
-                            })(t[4]), q.isSandbox && "maze" === t[1] && (t[1] = "ffa", console.warn("Maze is not supported in sandbox")), t[1]) {
+                            })(t[4]), Y.isSandbox && "maze" === t[1] && (t[1] = "ffa", console.warn("Maze is not supported in sandbox")), t[1]) {
                             case "maze":
-                                a.A.isTDM = !0, a.A.width = a.A.height = 12288, a.A.gamemode = s.LX.MAZE, a.A.mobsExpire = !0, a.A.teamCount = 0, a.A.announceRarity = 10, await G(a.A.biome);
+                                a.A.isTDM = !0, a.A.width = a.A.height = 12288, a.A.gamemode = s.LX.MAZE, a.A.mobsExpire = !0, a.A.teamCount = 0, a.A.announceRarity = 10, await W(a.A.biome);
                                 break;
                             case "ffa":
                                 a.A.isTDM = !1, a.A.gamemode = s.LX.FFA;
                                 break;
                             case "mmo":
-                                a.A.isTDM = !1, a.A.gamemode = s.LX.MMO, a.A.biome = s.VC.CRYPT, a.A.mobsExpire = !0, await G(a.A.biome);
+                                a.A.isTDM = !1, a.A.gamemode = s.LX.MMO, a.A.biome = s.VC.CRYPT, a.A.mobsExpire = !0, await W(a.A.biome);
                                 break;
                             case "tdm":
                                 a.A.isTDM = !0, a.A.gamemode = s.LX.TDM;
