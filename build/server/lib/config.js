@@ -363,7 +363,7 @@ export const petalConfigs = [
         .addAction("beginPath")
         .addAction("moveTo", -1.05, 0)
         .addAction("quadraticCurveTo", 0, 0.05, 0.9, 0)
-        .addAction("stroke", "#397A35", 0.07, 0.2)
+        .addAction("stroke", "#1a7915", 0.07, 0.05)
 
         // Upper side veins
         .addAction("beginPath")
@@ -373,7 +373,7 @@ export const petalConfigs = [
         .addAction("lineTo", -0.15, -0.5)
         .addAction("moveTo", 0.45, 0)
         .addAction("lineTo", 0.65, -0.4)
-        .addAction("stroke", "#397A35", 0.045, 0.2)
+        .addAction("stroke", "#51d54a", 0.045, 0.05)
 
         // Lower side veins
         .addAction("beginPath")
@@ -383,7 +383,7 @@ export const petalConfigs = [
         .addAction("lineTo", -0.15, 0.5)
         .addAction("moveTo", 0.45, 0)
         .addAction("lineTo", 0.65, 0.4)
-        .addAction("stroke", "#397A35", 0.045, 0.2)
+        .addAction("stroke", "#51d54a", 0.045, 0.05)
     ),
 
 new PetalConfig("Flying Curse", 22.5 * 1.5, 28.125, 25)
@@ -421,7 +421,7 @@ new PetalConfig("Holy Rice", 22.5 * 0.05, 1, 0.5)
         .addAction("beginPath")
         .addAction("moveTo", -0.7, 0.1)
         .addAction("quadraticCurveTo", 0, -0.4, 0.7, 0.1)
-        .addAction("stroke", "#FFF0A6", 0.4, 0.8)
+        .addAction("stroke", "#FFF0A6", 0.4, 0)
     ),
 
 new PetalConfig("Holy Light", 22.5 * 0.25, 6.5, 17)
@@ -444,51 +444,69 @@ new PetalConfig("Holy Light", 22.5 * 0.25, 6.5, 17)
 
 new PetalConfig("Devil's Horn", 22.5 * 2.5, 3, 40)
     .setMulti([1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2], 0, true)
-    .setSize(2.666)
+    .setSize(1.5)
     .setDescription("A wicked horn with devastating damage.")
     .setDrawing(new Drawing()
-        // Main horn
+        // Main horn — 20% scale
         .addAction("beginPath")
-        .addAction("moveTo", -9, 10)
-        .addAction("bezierCurveTo", -13, -2, -5, -13, 13, -17)
-        .addAction("bezierCurveTo", 5, -7, 4, 3, 9, 10)
+        .addAction("moveTo", -1.8, 2)
+        .addAction("bezierCurveTo", -2.6, -0.4, -1, -2.6, 2.6, -3.4)
+        .addAction("bezierCurveTo", 1, -1.4, 0.8, 0.6, 1.8, 2)
         .addAction("closePath")
-        .addAction("paint", "#9239C9", 1.5, 0.25)
+        .addAction("paint", "#9239C9", 0.3, 0.25)
 
         // Horn stripes
         .addAction("beginPath")
-        .addAction("moveTo", -8, 3)
-        .addAction("lineTo", 7, -2)
-        .addAction("moveTo", -5, -5)
-        .addAction("lineTo", 10, -10)
-        .addAction("moveTo", -1, -12)
-        .addAction("lineTo", 12, -15)
-        .addAction("stroke", "#48146F", 3, 0.2)
+        .addAction("moveTo", -1.6, 0.6)
+        .addAction("lineTo", 1.4, -0.4)
+        .addAction("moveTo", -1, -1)
+        .addAction("lineTo", 2, -2)
+        .addAction("moveTo", -0.2, -2.4)
+        .addAction("lineTo", 2.4, -3)
+        .addAction("stroke", "#48146F", 0.6, 0.2)
     ),
 
 new PetalConfig("Demon Shard", 22.5 * 1, 10, 10)
     .setSize(1.15)
-    .setHealBack([.2, .25, .3, .35, .4, .45, .5, .55, .6, .65, .7, .75])
+    .setHealBack([ .05, .1, .15, .2, .25, .3, .35, .4, .45, .5, .55, .6, .65, .7, .75, .8, ,85, .9, .95, 1, 1.1, 1.2, 1.3, 1.4, 1.5])
     .setDescription("A cursed shard that steals life from anything it strikes.")
     .setDrawing(new Drawing()
-        // Outer shard
+        // Outer lopsided pentagon
         .addAction("beginPath")
-        .addAction("moveTo", -10, -7)
-        .addAction("lineTo", 5, -11)
-        .addAction("lineTo", 11, 7)
-        .addAction("lineTo", -5, 11)
+        .addAction("moveTo", -1.8, -0.8)
+        .addAction("lineTo", -0.3, -2.0)
+        .addAction("lineTo", 1.9, -1.1)
+        .addAction("lineTo", 1.5, 1.5)
+        .addAction("lineTo", -1.4, 1.8)
         .addAction("closePath")
-        .addAction("paint", "#92345F", 1.5, 0.25)
+        .addAction("paint", "#7b193d", 0.3, 0.25)
 
-        // Inner highlight
+        // Dark green upper facet
         .addAction("beginPath")
-        .addAction("moveTo", -7, -5)
-        .addAction("lineTo", 4, -8)
-        .addAction("lineTo", 7, 1)
+        .addAction("moveTo", -0.3, -2.0)
+        .addAction("lineTo", 1.9, -1.1)
+        .addAction("lineTo", 0.4, -0.5)
+        .addAction("lineTo", -0.8, -0.7)
         .addAction("closePath")
-        .addAction("fill", "#970C46")
+        .addAction("fill", "#17452D")
+
+        // Dark green lower facet
+        .addAction("beginPath")
+        .addAction("moveTo", -0.8, -0.7)
+        .addAction("lineTo", 0.4, -0.5)
+        .addAction("lineTo", 1.5, 1.5)
+        .addAction("lineTo", -1.4, 1.8)
+        .addAction("closePath")
+        .addAction("fill", "#245236")
+
+        // Crimson highlight
+        .addAction("beginPath")
+        .addAction("moveTo", -1.8, -0.8)
+        .addAction("lineTo", -0.3, -2.0)
+        .addAction("lineTo", -0.8, -0.7)
+        .addAction("closePath")
+        .addAction("fill", "#D92C4B")
     ),
-
 new PetalConfig("Halo", 22.5 * 2, 5, 5)
     .setHealing(15)
     .setHuddles(1)
@@ -1132,6 +1150,20 @@ new MobConfig("Holy Soldier Ant", 20, 5, 15, 3.25)
             .addAction("ellipse", -0.667, 0.45, 0.85, 0.3, 0.35)
             .addAction("paint", "#FFD34E", 0.12, 0.12)
 
+            // Upper mandible
+.addAction("beginPath")
+.addAction("moveTo", 0, -0.7)
+.addAction("quadraticCurveTo", 1.25, -0.5, 1.5, -0.4)
+.addAction("closePath")
+.addAction("stroke", "#382923", 0.5, 0)
+
+// Lower mandible
+.addAction("beginPath")
+.addAction("moveTo", 0, 0.7)
+.addAction("quadraticCurveTo", 1.25, 0.5, 1.5, 0.4)
+.addAction("closePath")
+.addAction("stroke", "#382923", 0.5, 0)
+
             // HEAD
             .addAction("beginPath")
             .addAction("circle", 0, 0, 1)
@@ -1155,6 +1187,20 @@ new MobConfig("Holy Worker Ant", 15, 5, 15, 3.25)
             .addAction("circle", -1.1, 0, 0.667)
             .addAction("paint", "#FFF0CC", 0.4, 0.4)
 
+            // Upper mandible
+.addAction("beginPath")
+.addAction("moveTo", 0, -0.7)
+.addAction("quadraticCurveTo", 1.25, -0.5, 1.5, -0.4)
+.addAction("closePath")
+.addAction("stroke", "#382923", 0.5, 0)
+
+// Lower mandible
+.addAction("beginPath")
+.addAction("moveTo", 0, 0.7)
+.addAction("quadraticCurveTo", 1.25, 0.5, 1.5, 0.4)
+.addAction("closePath")
+.addAction("stroke", "#382923", 0.5, 0)
+
             // HEAD
             .addAction("beginPath")
             .addAction("circle", 0, 0, 1)
@@ -1172,6 +1218,20 @@ new MobConfig("Holy Baby Ant", 10, 5, 10, 2)
     .addDrop(petalIDOf("Holy Light"))
     .setDrawing(
         new Drawing()
+
+        // Upper mandible
+.addAction("beginPath")
+.addAction("moveTo", 0, -0.7)
+.addAction("quadraticCurveTo", 1.25, -0.5, 1.5, -0.4)
+.addAction("closePath")
+.addAction("stroke", "#382923", 0.5, 0)
+
+// Lower mandible
+.addAction("beginPath")
+.addAction("moveTo", 0, 0.7)
+.addAction("quadraticCurveTo", 1.25, 0.5, 1.5, 0.4)
+.addAction("closePath")
+.addAction("stroke", "#382923", 0.5, 0)
 
             .addAction("beginPath")
             .addAction("circle", 0, 0, 1)
@@ -1210,6 +1270,20 @@ new MobConfig("Holy Queen Ant", 150, 5, 20, 3.5)
             .addAction("beginPath")
             .addAction("ellipse", -0.667, 0.45, 0.85, 0.3, 0.35)
             .addAction("paint", "#FFD34E", 0.12, 0.12)
+
+            // Upper mandible
+.addAction("beginPath")
+.addAction("moveTo", 0, -0.7)
+.addAction("quadraticCurveTo", 1.25, -0.5, 1.5, -0.4)
+.addAction("closePath")
+.addAction("stroke", "#382923", 0.5, 0)
+
+// Lower mandible
+.addAction("beginPath")
+.addAction("moveTo", 0, 0.7)
+.addAction("quadraticCurveTo", 1.25, 0.5, 1.5, 0.4)
+.addAction("closePath")
+.addAction("stroke", "#382923", 0.5, 0)
 
             // HEAD
             .addAction("beginPath")
