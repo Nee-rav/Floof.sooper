@@ -71,7 +71,11 @@ function applyBiome(int) {
             [mobIDOf("Holy Worker Ant")]: 6,
             [mobIDOf("Holy Baby Ant")]: 6,
             [mobIDOf("Angel")]: 3,
-            [mobIDOf("Hellbound")]: 3
+            [mobIDOf("Hellbound")]: 3,
+            [mobIDOf("Golden Beetle")]: .5,
+            [mobIDOf("Golden Bush")]: 2,
+            [mobIDof("Divine Crystal")]: 2,
+            [mobIDof("Divine Orb")]: 1
         }),
         [BIOME_TYPES.OCEAN]: createTable({
             [mobIDOf("Jellyfish")]: 5,
