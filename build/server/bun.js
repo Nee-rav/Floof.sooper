@@ -4196,7 +4196,7 @@ let ANALYTICS_DATA = await generateAnalytics();
                                     if (e.some(t => t < 0)) throw new Error("Invalid mob table for " + s.hg[t].name);
                                     a.A.mobTable = e
                                 }
-                            })(t[4]), j.isSandbox && "maze" === t[1] && (t[1] = "ffa", console.warn("Maze is not supported in sandbox")), t[1]) {
+                            })(t[4]), t[1]) {
                             case "maze":
                                 a.A.isTDM = !0, a.A.width = a.A.height = 12288, a.A.gamemode = s.LX.MAZE, a.A.mobsExpire = !0, a.A.teamCount = 0, a.A.announceRarity = 10, await G(a.A.biome);
                                 break;
