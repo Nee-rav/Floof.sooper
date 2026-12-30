@@ -74,8 +74,8 @@ function applyBiome(int) {
             [mobIDOf("Hellbound")]: 3,
             [mobIDOf("Golden Beetle")]: .5,
             [mobIDOf("Golden Bush")]: 2,
-            [mobIDof("Divine Crystal")]: 2,
-            [mobIDof("Divine Orb")]: 1
+            [mobIDOf("Divine Crystal")]: 2,
+            [mobIDOf("Divine Orb")]: 1
         }),
         [BIOME_TYPES.OCEAN]: createTable({
             [mobIDOf("Jellyfish")]: 5,

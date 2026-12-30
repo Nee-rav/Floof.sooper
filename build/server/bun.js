@@ -4119,8 +4119,8 @@ let ANALYTICS_DATA = await generateAnalytics();
                                         [o.hs("Hellbound")]: 3,
                                         [o.hs("Golden Beetle")]: .5,
                                         [o.hs("Golden Bush")]: 2,
-                                        [mobIDof("Divine Crystal")]: 2,
-                                        [mobIDof("Divine Orb")]: 1
+                                        [o.hs("Divine Crystal")]: 2,
+                                        [o.hs("Divine Orb")]: 1
                                     }),
                                     [s.VC.OCEAN]: q({
                                         [o.hs("Jellyfish")]: 5,
