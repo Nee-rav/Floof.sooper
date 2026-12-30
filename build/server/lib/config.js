@@ -459,21 +459,21 @@ new PetalConfig("Devil's Horn", 22.5 * 2.5, 3, 40)
     .setDescription("A wicked, curved horn from the depths of hell.")
     .setDrawing(new Drawing()
 
-    .addAction("beginPath")
+      .addAction("beginPath")
     .addAction("moveTo", 0, 0)
 
-    // Upper curved edge
-    .addAction("bezierCurveTo", 1, -0.02, 2, -0.12, 3, -0.375)
+    // Upper curved edge: bends upwards
+    .addAction("bezierCurveTo", 0.2, -2.8, 3.6, -3.1, 3, -1)
 
-    // Short, straight base (25% of each curve)
-    .addAction("lineTo", 3, 0.375)
+    // Straight base: length 2
+    .addAction("lineTo", 3, 1)
 
-    // Lower curved edge
-    .addAction("bezierCurveTo", 2, 0.12, 1, 0.02, 0, 0)
+    // Lower curved edge: also bends upwards
+    .addAction("bezierCurveTo", 3.8, -2.2, 0.4, -1.5, 0, 0)
 
     .addAction("closePath")
     .addAction("fill", "#8736B5")
-    .addAction("stroke", "#2f0347", 0.225, 0)
+    .addAction("stroke", "#45145F", 0.225, 0)
     ),
 
 new PetalConfig("Demon Shard", 22.5 * 1, 10, 10)
@@ -482,77 +482,77 @@ new PetalConfig("Demon Shard", 22.5 * 1, 10, 10)
     .setDrawing(new Drawing()
         // Outer lopsided pentagon
          .addAction("beginPath")
-    .addAction("moveTo", -0.4, -3.6)
-    .addAction("lineTo", 2.4, -2.2)
-    .addAction("lineTo", 3.4, 0.6)
-    .addAction("lineTo", 1, 3.4)
-    .addAction("lineTo", -2.4, 2.4)
-    .addAction("lineTo", -3.4, -0.6)
-    .addAction("closePath")
-    .addAction("fill", "#9B285C")
+.addAction("moveTo", -0.2, -1.8)
+.addAction("lineTo", 1.2, -1.1)
+.addAction("lineTo", 1.7, 0.3)
+.addAction("lineTo", 0.5, 1.7)
+.addAction("lineTo", -1.2, 1.2)
+.addAction("lineTo", -1.7, -0.3)
+.addAction("closePath")
+.addAction("fill", "#9B285C")
 
-    // Upper-left facet
-    .addAction("beginPath")
-    .addAction("moveTo", -0.4, -3.6)
-    .addAction("lineTo", -1.6, -1)
-    .addAction("lineTo", 0.6, 0)
-    .addAction("lineTo", 1, -1.8)
-    .addAction("closePath")
-    .addAction("fill", "#A83265")
+// Upper-left facet
+.addAction("beginPath")
+.addAction("moveTo", -0.2, -1.8)
+.addAction("lineTo", -0.8, -0.5)
+.addAction("lineTo", 0.3, 0)
+.addAction("lineTo", 0.5, -0.9)
+.addAction("closePath")
+.addAction("fill", "#A83265")
 
-    // Upper-right facet
-    .addAction("beginPath")
-    .addAction("moveTo", -0.4, -3.6)
-    .addAction("lineTo", 2.4, -2.2)
-    .addAction("lineTo", 1, -1.8)
-    .addAction("lineTo", 0.6, 0)
-    .addAction("closePath")
-    .addAction("fill", "#A12B60")
+// Upper-right facet
+.addAction("beginPath")
+.addAction("moveTo", -0.2, -1.8)
+.addAction("lineTo", 1.2, -1.1)
+.addAction("lineTo", 0.5, -0.9)
+.addAction("lineTo", 0.3, 0)
+.addAction("closePath")
+.addAction("fill", "#A12B60")
 
-    // Right facet
-    .addAction("beginPath")
-    .addAction("moveTo", 2.4, -2.2)
-    .addAction("lineTo", 3.4, 0.6)
-    .addAction("lineTo", 0.6, 0)
-    .addAction("lineTo", 1, -1.8)
-    .addAction("closePath")
-    .addAction("fill", "#942454")
+// Right facet
+.addAction("beginPath")
+.addAction("moveTo", 1.2, -1.1)
+.addAction("lineTo", 1.7, 0.3)
+.addAction("lineTo", 0.3, 0)
+.addAction("lineTo", 0.5, -0.9)
+.addAction("closePath")
+.addAction("fill", "#942454")
 
-    // Lower-right facet
-    .addAction("beginPath")
-    .addAction("moveTo", 3.4, 0.6)
-    .addAction("lineTo", 1, 3.4)
-    .addAction("lineTo", 0.6, 0)
-    .addAction("closePath")
-    .addAction("fill", "#A32B60")
+// Lower-right facet
+.addAction("beginPath")
+.addAction("moveTo", 1.7, 0.3)
+.addAction("lineTo", 0.5, 1.7)
+.addAction("lineTo", 0.3, 0)
+.addAction("closePath")
+.addAction("fill", "#A32B60")
 
-    // Lower-left facet
-    .addAction("beginPath")
-    .addAction("moveTo", 1, 3.4)
-    .addAction("lineTo", -2.4, 2.4)
-    .addAction("lineTo", -1.6, -1)
-    .addAction("lineTo", 0.6, 0)
-    .addAction("closePath")
-    .addAction("fill", "#9E2A5D")
+// Lower-left facet
+.addAction("beginPath")
+.addAction("moveTo", 0.5, 1.7)
+.addAction("lineTo", -1.2, 1.2)
+.addAction("lineTo", -0.8, -0.5)
+.addAction("lineTo", 0.3, 0)
+.addAction("closePath")
+.addAction("fill", "#9E2A5D")
 
-    // Left facet
-    .addAction("beginPath")
-    .addAction("moveTo", -2.4, 2.4)
-    .addAction("lineTo", -3.4, -0.6)
-    .addAction("lineTo", -1.6, -1)
-    .addAction("closePath")
-    .addAction("fill", "#962656")
+// Left facet
+.addAction("beginPath")
+.addAction("moveTo", -1.2, 1.2)
+.addAction("lineTo", -1.7, -0.3)
+.addAction("lineTo", -0.8, -0.5)
+.addAction("closePath")
+.addAction("fill", "#962656")
 
-    // Outer outline
-    .addAction("beginPath")
-    .addAction("moveTo", -0.4, -3.6)
-    .addAction("lineTo", 2.4, -2.2)
-    .addAction("lineTo", 3.4, 0.6)
-    .addAction("lineTo", 1, 3.4)
-    .addAction("lineTo", -2.4, 2.4)
-    .addAction("lineTo", -3.4, -0.6)
-    .addAction("closePath")
-    .addAction("stroke", "#48132F", 0.4, 0)
+// Outer outline
+.addAction("beginPath")
+.addAction("moveTo", -0.2, -1.8)
+.addAction("lineTo", 1.2, -1.1)
+.addAction("lineTo", 1.7, 0.3)
+.addAction("lineTo", 0.5, 1.7)
+.addAction("lineTo", -1.2, 1.2)
+.addAction("lineTo", -1.7, -0.3)
+.addAction("closePath")
+.addAction("stroke", "#48132F", 0.2, 0)
     ),
 new PetalConfig("Halo", 22.5 * 2, 5, 5)
     .setHealing(15)
@@ -717,31 +717,45 @@ new PetalConfig("Golden Berry", 22.5 * 1, 1, 1)
     .setDescription("The jaws of a beetle. stacks damage with itself.")
     .setDrawing(new Drawing()
     // Left mandible
-     .addAction("beginPath")
-    .addAction("moveTo", -0.8, 1.6)
-    .addAction("bezierCurveTo", -2.6, 1, -3.8, -1.6, -3.2, -3.4)
-    .addAction("bezierCurveTo", -2.8, -4.2, -1.8, -3.8, -1.4, -3)
-    .addAction("bezierCurveTo", -2.4, -2.8, -2.6, -1.8, -1.8, -1)
-    .addAction("bezierCurveTo", -1.2, -0.4, -1, 0.6, -0.8, 1.6)
-    .addAction("closePath")
-    .addAction("fill", "#F5B800")
-    .addAction("stroke", "#593313", 0.4, 0)
+      .addAction("beginPath")
+    .addAction("moveTo", -2.79, -3.6)
 
-    // Right mandible
-    .addAction("beginPath")
-    .addAction("moveTo", 0.8, 1.6)
-    .addAction("bezierCurveTo", 2.6, 1, 3.8, -1.6, 3.2, -3.4)
-    .addAction("bezierCurveTo", 2.8, -4.2, 1.8, -3.8, 1.4, -3)
-    .addAction("bezierCurveTo", 2.4, -2.8, 2.6, -1.8, 1.8, -1)
-    .addAction("bezierCurveTo", 1.2, -0.4, 1, 0.6, 0.8, 1.6)
-    .addAction("closePath")
-    .addAction("fill", "#F5B800")
-    .addAction("stroke", "#593313", 0.4, 0)
+    // Upper inner edge
+    .addAction("quadraticCurveTo", -2.55, -2.75, -1.65, -2.28)
 
-    // Central base
-    .addAction("circle", 0, 1.4, 1.2)
-    .addAction("fill", "#FFD43B")
-    .addAction("stroke", "#593313", 0.4, 0)
+    // First inward-facing tooth
+    .addAction("lineTo", -2.31, -1.2)
+    .addAction("lineTo", -0.57, -1.5)
+
+    // First notch
+    .addAction("quadraticCurveTo", -0.36, -1.35, -0.33, -1.14)
+    .addAction("quadraticCurveTo", -0.8, -0.9, -1.17, -0.54)
+
+    // Second notch
+    .addAction("quadraticCurveTo", -1.25, -0.35, -1.17, -0.18)
+    .addAction("quadraticCurveTo", -0.65, -0.15, 0.15, -0.06)
+
+    // Inner curve
+    .addAction("quadraticCurveTo", 0.75, 0.15, 0.93, 0.72)
+    .addAction("quadraticCurveTo", 1.05, 1.2, 0.75, 1.86)
+
+    // Lower inner edge
+    .addAction("quadraticCurveTo", 0.3, 2.55, -0.15, 3.06)
+    .addAction("quadraticCurveTo", -0.3, 3.3, -0.21, 3.54)
+
+    // Rounded lower end
+    .addAction("quadraticCurveTo", 0.45, 3.75, 1.29, 3.6)
+    .addAction("quadraticCurveTo", 2.1, 3.45, 2.85, 2.58)
+    .addAction("quadraticCurveTo", 3.0, 1.95, 2.85, 1.32)
+
+    // Long outer curve
+    .addAction("quadraticCurveTo", 2.75, -0.1, 1.83, -1.26)
+    .addAction("quadraticCurveTo", 0.7, -2.8, -1.65, -3.42)
+    .addAction("quadraticCurveTo", -2.35, -3.55, -2.79, -3.6)
+
+    .addAction("closePath")
+    .addAction("fill", "#E5AD27")
+    .addAction("stroke", "#80520B", 0.2, 0)
     ),
 ];
 
