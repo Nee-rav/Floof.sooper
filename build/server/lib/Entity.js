@@ -212,6 +212,15 @@ export class PetalSlot {
     update(nSpots, i, orbitRatio) {
         let orbit = this.player.size + 52.5 * (this.config.huddles ? .65 : orbitRatio);
 
+        let reloadSpeedMultiplier = 1;
+
+            for (const slot of this.player.petalSlots) {
+            if (slot?.config?.name === "Golden Leaf") {
+            const reduction = slot.config.tiers[slot.rarity].reloadReduction;
+            reloadSpeedMultiplier *= 1 / (1 - reduction / 100);
+            }
+    }
+
         if (this.config.wingMovement === true && this.player.attack) {
             orbit += (1 + Math.sin(performance.now() / 125 + this.index)) * (this.player.size * 4);
         }
@@ -507,8 +516,9 @@ export class PetalSlot {
                     }
                 }
 
-                this.cooldowns[j]++;
-                if (this.cooldowns[j] >= this.config.cooldown) {
+                this.cooldowns[j] += reloadSpeedMultiplier;
+
+                    if (this.cooldowns[j] >= this.config.cooldown) {
                     this.petals[j] = new Petal(this.player, this.index, j);
                     this.petals[j].define(this.config, this.rarity);
                     this.cooldowns[j] = 0;
@@ -846,6 +856,22 @@ export class Entity {
                     thisDamageDone += this.damage;
                     otherDamageDone += other.damage;
 
+                    if (this.type === ENTITY_TYPES.PETAL && this.config?.name === "Golden Mandible") {
+    const count = this.parent.petalSlots.filter(
+        slot => slot.config?.name === "Golden Mandible"
+    ).length;
+
+    thisDamageDone *= 1 + (0.5 * count);
+}
+
+if (other.type === ENTITY_TYPES.PETAL && other.config?.name === "Golden Mandible") {
+    const count = other.parent.petalSlots.filter(
+        slot => slot.config?.name === "Golden Mandible"
+    ).length;
+
+    otherDamageDone *= 1 + (0.5 * count);
+}
+
                     thisDamageDone = thisDamageDone - other.armor
                     otherDamageDone = otherDamageDone - this.armor
 
@@ -957,12 +983,12 @@ export class Entity {
                     if (this.type === ENTITY_TYPES.PLAYER || this.type === ENTITY_TYPES.MOB) {
                         if (this.parent && this.config?.name === "Leech") {
                             let existing = this.parent.damagedBy[other.parent.id] || [0, other.parent.type, other.parent.type === ENTITY_TYPES.PLAYER ? other.parent.name : other.parent.index, other.parent.type === ENTITY_TYPES.PLAYER && other.parent.client ? other.parent.client.id : null];
-                            existing[0] += other.damage;
+                            existing[0] += otherDamageDone;
 
                             this.parent.damagedBy[other.parent.id] = existing;
                         } else {
                             let existing = this.damagedBy[other.parent.id] || [0, other.parent.type, other.parent.type === ENTITY_TYPES.PLAYER ? other.parent.name : other.parent.index, other.parent.type === ENTITY_TYPES.PLAYER && other.parent.client ? other.parent.client.id : null];
-                            existing[0] += other.damage;
+                            existing[0] += otherDamageDone;
 
                             this.damagedBy[other.parent.id] = existing;
                         }
@@ -971,12 +997,12 @@ export class Entity {
                     if (other.type === ENTITY_TYPES.PLAYER || other.type === ENTITY_TYPES.MOB) {
                         if (other.parent && other.config?.name === "Leech") {
                             let existing = other.parent.damagedBy[this.parent.id] || [0, this.parent.type, this.parent.type === ENTITY_TYPES.PLAYER ? this.parent.name : this.parent.index, this.parent.type === ENTITY_TYPES.PLAYER && this.parent.client ? this.parent.client.id : null];
-                            existing[0] += this.damage;
+                            existing[0] += thisDamageDone;
 
                             other.parent.damagedBy[this.parent.id] = existing;
                         } else {
                             let existing = other.damagedBy[this.parent.id] || [0, this.parent.type, this.parent.type === ENTITY_TYPES.PLAYER ? this.parent.name : this.parent.index, this.parent.type === ENTITY_TYPES.PLAYER && this.parent.client ? this.parent.client.id : null];
-                            existing[0] += this.damage;
+                            existing[0] += thisDamageDone;
 
                             other.damagedBy[this.parent.id] = existing;
                         }
