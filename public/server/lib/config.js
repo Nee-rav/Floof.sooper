@@ -399,10 +399,10 @@ export const petalConfigs = [
     ),
 
 
-new PetalConfig("Flying Curse", 22.5 * 1.5, 28.125, 25)
+new PetalConfig("Holy Wing", 22.5 * 1.5, 10, 15)
     .setSize(1.3)
     .setWingMovement(true)
-    .setDescription("A cursed wing that returns like a boomerang.")
+    .setDescription("The wing of the heavenly guard.")
     .setDrawing(new Drawing()
         .addAction("rotate", 45)
         .addAction("beginPath")
@@ -458,36 +458,58 @@ new PetalConfig("Holy Light", 22.5 * 0.25, 6.5, 17)
 new PetalConfig("Devil's Horn", 22.5 * 2.5, 3, 40)
     .setMulti([1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2], 0, true)
     .setSize(1.5)
-    .setDescription("A wicked hellish horn with a razor-sharp tip.")
+    .setDescription("A wicked, curved horn from the depths of hell.")
     .setDrawing(new Drawing()
-        // Main claw
+
+        // Main horn silhouette
         .addAction("beginPath")
-        .addAction("moveTo", -2, 1.8)
-        .addAction("bezierCurveTo", -2.5, 0.5, -1.8, -1.2, -0.5, -1.5)
-        .addAction("bezierCurveTo", 0.5, -1.7, 1.2, -2.8, 0.8, -3.4)
-        .addAction("bezierCurveTo", 2.5, -2.8, 2.4, -0.5, 1, 0.5)
-        .addAction("bezierCurveTo", 0.2, 1.2, -0.5, 1.8, -2, 1.8)
+        .addAction("moveTo", -1.7, 1.25)
+        .addAction("bezierCurveTo", -1.9, 0.55, -1.2, 0.35, -0.55, 0.1)
+        .addAction("bezierCurveTo", 0.35, -0.2, 0.55, -0.85, 0.2, -2.0)
+        .addAction("bezierCurveTo", 1.35, -1.65, 1.8, -0.3, 1.25, 0.9)
+        .addAction("bezierCurveTo", 0.8, 1.8, -0.3, 2.0, -1.1, 1.65)
+        .addAction("bezierCurveTo", -1.45, 1.55, -1.65, 1.4, -1.7, 1.25)
         .addAction("closePath")
-        .addAction("fill", "#9239C9")
+        .addAction("fill", "#7925A8")
 
         // Outer outline
         .addAction("beginPath")
-        .addAction("moveTo", -2, 1.8)
-        .addAction("bezierCurveTo", -2.5, 0.5, -1.8, -1.2, -0.5, -1.5)
-        .addAction("bezierCurveTo", 0.5, -1.7, 1.2, -2.8, 0.8, -3.4)
-        .addAction("bezierCurveTo", 2.5, -2.8, 2.4, -0.5, 1, 0.5)
-        .addAction("bezierCurveTo", 0.2, 1.2, -0.5, 1.8, -2, 1.8)
+        .addAction("moveTo", -1.7, 1.25)
+        .addAction("bezierCurveTo", -1.9, 0.55, -1.2, 0.35, -0.55, 0.1)
+        .addAction("bezierCurveTo", 0.35, -0.2, 0.55, -0.85, 0.2, -2.0)
+        .addAction("bezierCurveTo", 1.35, -1.65, 1.8, -0.3, 1.25, 0.9)
+        .addAction("bezierCurveTo", 0.8, 1.8, -0.3, 2.0, -1.1, 1.65)
+        .addAction("bezierCurveTo", -1.45, 1.55, -1.65, 1.4, -1.7, 1.25)
         .addAction("closePath")
-        .addAction("stroke", "#48146F", 0.3, 0)
+        .addAction("stroke", "#351044", 0.18, 0)
 
-        // Crimson inner detail
+        // Upper purple highlight
         .addAction("beginPath")
-        .addAction("moveTo", -1.5, 1)
-        .addAction("quadraticCurveTo", -1.2, -0.5, 0.2, -0.8)
-        .addAction("quadraticCurveTo", 0.8, -1.2, 1.2, -2)
-        .addAction("quadraticCurveTo", 1.1, -0.3, -0.2, 0.8)
+        .addAction("moveTo", -0.35, -0.15)
+        .addAction("bezierCurveTo", 0.5, -0.55, 0.65, -1.15, 0.35, -1.75)
+        .addAction("bezierCurveTo", 1.0, -1.2, 1.2, -0.65, 0.9, -0.15)
+        .addAction("bezierCurveTo", 0.55, 0.1, 0.1, 0.05, -0.35, -0.15)
         .addAction("closePath")
-        .addAction("fill", "#C52D50")
+        .addAction("fill", "#781d8b")
+
+        // Upper crimson band
+        .addAction("beginPath")
+        .addAction("moveTo", 0.15, -0.95)
+        .addAction("bezierCurveTo", 0.65, -0.85, 1.0, -0.55, 1.35, -0.35)
+        .addAction("bezierCurveTo", 1.4, 0.0, 1.25, 0.2, 1.05, 0.35)
+        .addAction("bezierCurveTo", 0.75, 0.05, 0.35, -0.05, -0.05, -0.1)
+        .addAction("bezierCurveTo", 0.25, -0.35, 0.25, -0.65, 0.15, -0.95)
+        .addAction("closePath")
+        .addAction("fill", "#7b0e2b")
+
+        // Lower crimson band
+        .addAction("beginPath")
+        .addAction("moveTo", -1.35, 0.95)
+        .addAction("bezierCurveTo", -0.65, 0.65, -0.05, 0.45, 0.55, 0.65)
+        .addAction("bezierCurveTo", 0.95, 0.8, 1.1, 1.0, 1.0, 1.2)
+        .addAction("bezierCurveTo", 0.3, 1.65, -0.55, 1.65, -1.35, 0.95)
+        .addAction("closePath")
+        .addAction("fill", "#6b0f27")
     ),
 
 new PetalConfig("Demon Shard", 22.5 * 1, 10, 10)
@@ -548,7 +570,174 @@ new PetalConfig("Halo", 22.5 * 2, 5, 5)
         .addAction("closePath")
         .addAction("paint", "#B58A27", 0.15, 0.15)
     ),
+new PetalConfig("Flying Curse", 22.5 * 1.5, 15, 10)
+    .setSize(1.3)
+    .setWingMovement(true)
+    .setPoison(12.5, 5)
+    .setDescription("A cursed wing that returns like a boomerang, poisoning anything it strikes.")
+    .setDrawing(new Drawing()
+    .addAction("beginPath")
+    .addAction("moveTo", -1.2, 0.8)
+    .addAction("quadraticCurveTo", -1.5, -0.8, 0.5, -1.2)
+    .addAction("quadraticCurveTo", 0.8, -0.2, 1.2, 0)
+    .addAction("quadraticCurveTo", 0.5, 0.8, -1.2, 0.8)
+    .addAction("closePath")
+    .addAction("paint", "#8736C8", 0.15, 0)
+),
+new PetalConfig("Golden Leaf", 22.5, 10, 0)
+    .setreloadReduction(1, 0)
+    .setDescription("A golden leaf that reduces the reload time of all equipped petals.")
+    .setDrawing(new Drawing()
+    .addAction("beginPath")
+    .addAction("moveTo", 0, -1)
+    .addAction("quadraticCurveTo", 1.2, -0.8, 1, 0.2)
+    .addAction("quadraticCurveTo", 0.5, 1, 0, 1)
+    .addAction("quadraticCurveTo", -1.2, 0.5, -1, -0.3)
+    .addAction("quadraticCurveTo", -0.7, -0.9, 0, -1)
+    .addAction("closePath")
+    .addAction("fill", "#E8B832")
+    .addAction("stroke", "#9C701B", 0.15, 0)
 
+    // Central vein
+    .addAction("beginPath")
+    .addAction("moveTo", -0.75, 0.45)
+    .addAction("lineTo", 0.75, -0.55)
+    .addAction("stroke", "#9C701B", 0.12, 0)
+),
+new PetalConfig("Golden Berry", 22.5 * 1, 1, 1)
+    .setHuddles(1)
+    .setSpeedMultiplier(1.04)
+    .setSize(1)
+    .setDescription("A little golden berry. Heaven's cocaine.")
+    .setDrawing(new Drawing()
+        // Berry body
+        .addAction("beginPath")
+        .addAction("moveTo", 0, -0.9)
+        .addAction("bezierCurveTo", 0.8, -0.9, 1, -0.2, 0.85, 0.45)
+        .addAction("bezierCurveTo", 0.7, 1.1, -0.7, 1.1, -0.85, 0.45)
+        .addAction("bezierCurveTo", -1, -0.2, -0.8, -0.9, 0, -0.9)
+        .addAction("closePath")
+        .addAction("fill", "#F2C94C")
+        .addAction("stroke", "#A87922", 0.15, 0)
+
+        // Stem
+        .addAction("beginPath")
+        .addAction("moveTo", 0, -0.85)
+        .addAction("lineTo", 0.12, -1.3)
+        .addAction("stroke", "#795126", 0.18, 0)
+
+        // Leaf
+        .addAction("beginPath")
+        .addAction("moveTo", 0.08, -1.15)
+        .addAction("quadraticCurveTo", 0.65, -1.55, 0.85, -1.05)
+        .addAction("quadraticCurveTo", 0.45, -0.9, 0.08, -1.15)
+        .addAction("closePath")
+        .addAction("fill", "#E8C84A")
+        .addAction("stroke", "#A87922", 0.12, 0)
+    ),
+
+    new PetalConfig("Beetle Shell", 22.5 * 2, 5, 5)
+    .setExtraHealth(45)
+    .setSize(1.2)
+    .setDescription("A tough, gold3n beetle shell.")
+    .setDrawing(new Drawing()
+        // Outer shell
+        .addAction("beginPath")
+        .addAction("moveTo", 0, -1)
+        .addAction("bezierCurveTo", 0.8, -1, 1.05, -0.35, 0.95, 0.4)
+        .addAction("bezierCurveTo", 0.85, 1, 0.35, 1.15, 0, 1.15)
+        .addAction("bezierCurveTo", -0.35, 1.15, -0.85, 1, -0.95, 0.4)
+        .addAction("bezierCurveTo", -1.05, -0.35, -0.8, -1, 0, -1)
+        .addAction("closePath")
+        .addAction("fill", "#E5B52F")
+        .addAction("stroke", "#805719", 0.16, 0)
+
+        // Left shell highlight
+        .addAction("beginPath")
+        .addAction("moveTo", -0.08, -0.85)
+        .addAction("bezierCurveTo", -0.65, -0.85, -0.85, -0.2, -0.75, 0.4)
+        .addAction("bezierCurveTo", -0.6, 0.8, -0.3, 0.95, -0.08, 0.95)
+        .addAction("closePath")
+        .addAction("fill", "#F5D66B")
+
+        // Right shell half
+        .addAction("beginPath")
+        .addAction("moveTo", 0.08, -0.85)
+        .addAction("bezierCurveTo", 0.65, -0.85, 0.85, -0.2, 0.75, 0.4)
+        .addAction("bezierCurveTo", 0.6, 0.8, 0.3, 0.95, 0.08, 0.95)
+        .addAction("closePath")
+        .addAction("fill", "#C99520")
+
+        // Central seam
+        .addAction("beginPath")
+        .addAction("moveTo", 0, -0.95)
+        .addAction("lineTo", 0, 1.05)
+        .addAction("stroke", "#805719", 0.12, 0)
+    ),
+    new PetalConfig("Crystal", 22.5 * 5, 1, 50)
+    .setSize(1.2)
+    .setDescription("A fragile crystal with devastating power.")
+    .setDrawing(new Drawing()
+        // Main crystal
+        .addAction("beginPath")
+        .addAction("moveTo", 0, -1.3)
+        .addAction("lineTo", 0.85, -0.55)
+        .addAction("lineTo", 0.75, 0.75)
+        .addAction("lineTo", 0, 1.2)
+        .addAction("lineTo", -0.75, 0.75)
+        .addAction("lineTo", -0.85, -0.55)
+        .addAction("closePath")
+        .addAction("fill", "#A9DDF5")
+        .addAction("stroke", "#527F9B", 0.15, 0)
+
+        // Left facet
+        .addAction("beginPath")
+        .addAction("moveTo", 0, -1.3)
+        .addAction("lineTo", 0, 1.2)
+        .addAction("lineTo", -0.75, 0.75)
+        .addAction("lineTo", -0.85, -0.55)
+        .addAction("closePath")
+        .addAction("fill", "#D9F3FF")
+
+        // Right facet
+        .addAction("beginPath")
+        .addAction("moveTo", 0, -1.3)
+        .addAction("lineTo", 0.85, -0.55)
+        .addAction("lineTo", 0.75, 0.75)
+        .addAction("lineTo", 0, 1.2)
+        .addAction("closePath")
+        .addAction("fill", "#83C5E8")
+    ),
+    new PetalConfig("Golden Mandible", 22.5 * 1, 15, 5)
+    .setDescription("The jaws of a beetle. stacks damage with itself.")
+    .setDrawing(new Drawing()
+    // Left mandible
+    .addAction("beginPath")
+    .addAction("moveTo", -4, 8)
+    .addAction("bezierCurveTo", -13, 5, -19, -8, -16, -17)
+    .addAction("bezierCurveTo", -14, -21, -9, -19, -7, -15)
+    .addAction("bezierCurveTo", -12, -14, -13, -9, -9, -5)
+    .addAction("bezierCurveTo", -6, -2, -5, 3, -4, 8)
+    .addAction("closePath")
+    .addAction("fill", "#F5B800")
+    .addAction("stroke", "#593313", 2, 0)
+
+    // Right mandible
+    .addAction("beginPath")
+    .addAction("moveTo", 4, 8)
+    .addAction("bezierCurveTo", 13, 5, 19, -8, 16, -17)
+    .addAction("bezierCurveTo", 14, -21, 9, -19, 7, -15)
+    .addAction("bezierCurveTo", 12, -14, 13, -9, 9, -5)
+    .addAction("bezierCurveTo", 6, -2, 5, 3, 4, 8)
+    .addAction("closePath")
+    .addAction("fill", "#F5B800")
+    .addAction("stroke", "#593313", 2, 0)
+
+    // Central base
+    .addAction("circle", 0, 7, 6)
+    .addAction("fill", "#FFD43B")
+    .addAction("stroke", "#593313", 2, 0)
+    ),
 ];
 
 export const petalIDOf = name => petalConfigs.findIndex(p => p.name === name);
@@ -1043,9 +1232,9 @@ export const mobConfigs = [
 // ANGEL
 // ==========================================
 
-new MobConfig("Angel", 150, 12, 20, 3)
+new MobConfig("Angel", 75, 12, 20, 3)
     .setNeutral(1)
-    .addDrop(petalIDOf("Flying Curse"))
+    .addDrop(petalIDOf("Holy Wing"))
     .addDrop(petalIDOf("Holy Light"))
     .addDrop(petalIDOf("Halo"))
     .setDrawing(
@@ -1091,7 +1280,7 @@ new MobConfig("Angel", 150, 12, 20, 3)
 // HELLBOUND
 // ==========================================
 
-new MobConfig("Hellbound", 100, 20, 20, 3)
+new MobConfig("Hellbound", 65, 20, 20, 4)
     .setAggressive(1)
     .addDrop(petalIDOf("Flying Curse"))
     .addDrop(petalIDOf("Devil's Horn"))
@@ -1158,7 +1347,7 @@ new MobConfig("Hellbound", 100, 20, 20, 3)
 
 new MobConfig("Holy Soldier Ant", 20, 5, 15, 3.25)
     .setAggressive(1)
-    .addDrop(petalIDOf("Flying Curse"))
+    .addDrop(petalIDOf("Holy Wing"))
     .addDrop(petalIDOf("Jericho Flower"))
     .setDrawing(
         new Drawing()
@@ -1203,7 +1392,7 @@ new MobConfig("Holy Soldier Ant", 20, 5, 15, 3.25)
 // ==========================================
 
 new MobConfig("Holy Worker Ant", 15, 5, 15, 3.25)
-    .setNeutral
+    .setNeutral(1)
     .addDrop(petalIDOf("Jericho Flower"))
     .addDrop(petalIDOf("Holy Corn"))
     .addDrop(petalIDOf("Holy Light"))
@@ -1273,7 +1462,7 @@ new MobConfig("Holy Baby Ant", 10, 5, 10, 2)
 
 new MobConfig("Holy Queen Ant", 150, 5, 20, 3.5)
     .setAggressive(1)
-    .addDrop(petalIDOf("Flying Curse"))
+    .addDrop(petalIDOf("Holy Wing"))
     .addDrop(petalIDOf("Jericho Flower"))
     .addDrop(petalIDOf("Holy Corn"))
     .addDrop(petalIDOf("Holy Light"))
@@ -1347,6 +1536,149 @@ new MobConfig("Holy Ant Hole", 400, 5, 25, 0)
             .addAction("circle", 0, 0, 0.333)
             .addAction("paint", "#D99A16", 0.15, 0.15)
     ),
+
+
+    new MobConfig("Golden Bush", 400, 5, 25, 0)
+    .setPushability(0)
+    .addDrop(petalIDof("Golden Berry"))
+    .addDrop(petalIDof("Magnolia"))
+    .addDrop(petalIDof("Jericho Flower"))
+    .setDrawing(new Drawing()
+        // Outer shrub
+        .addAction("dipPolygon", 7, 1.15, -2, 0)
+        .addAction("paint", "#D9A928", 0.2, 0.2)
+
+        // Inner lighter shrub
+        .addAction("dipPolygon", 7, 0.7, -2, 0)
+        .addAction("fill", "#EAC75C")
+    ),
+
+
+    new MobConfig("Divine Orb", 7, 100, 15, 5)
+    .addDrop(petalIDof("Crystal"))
+    .addDrop(petalIDof("Holy Light"))
+    .setDrawing(new Drawing()
+    .addAction("beginPath")
+    .addAction("arc", 0, 0, 1, 0, 6.2832)
+    .addAction("closePath")
+    .addAction("paint", "#FFF0A6", 0.2, 0.2)
+),
+        new MobConfig("Golden Beetle", 40, 20, 30, 3.25)
+        .addDrop(petalIDof("Yggdrasil"))
+        .addDrop(petalIDof("Yin Yang"))
+        .addDrop(petalIDof("Beetle Shell"))
+        .addDrop(petalIDof("Golden Leaf"))
+        .addDrop(petalIDof("Golden Mandible"))
+        .setDrawing(new Drawing()
+    // Upper pincer
+    .addAction("beginPath")
+    .addAction("moveTo", 0.9, -0.4)
+    .addAction("lineTo", 0.6195, -0.5445)
+    .addAction("quadraticCurveTo", 1.206, -0.774, 1.5885, -0.485)
+    .addAction("quadraticCurveTo", 1.6905, -0.4085, 1.597, -0.3235)
+    .addAction("quadraticCurveTo", 1.2655, -0.4, 0.6875, -0.196)
+    .addAction("closePath")
+    .addAction("fill", "#A87922")
+
+    // Lower pincer
+    .addAction("beginPath")
+    .addAction("moveTo", 0.6195, 0.5445)
+    .addAction("quadraticCurveTo", 1.206, 0.774, 1.5885, 0.485)
+    .addAction("quadraticCurveTo", 1.6905, 0.4085, 1.597, 0.3235)
+    .addAction("quadraticCurveTo", 1.2655, 0.4, 0.6875, 0.196)
+    .addAction("closePath")
+    .addAction("fill", "#A87922")
+
+    // Golden body
+    .addAction("beginPath")
+    .addAction("moveTo", 1, 0)
+    .addAction("bezierCurveTo", 1, 1, -1, 1, -1, 0)
+    .addAction("bezierCurveTo", -1, -1, 1, -1, 1, 0)
+    .addAction("closePath")
+    .addAction("paint", "#F2C94C", 0.15, 0.15)
+
+    // Middle body line
+    .addAction("beginPath")
+    .addAction("moveTo", -0.667, -0.025)
+    .addAction("quadraticCurveTo", 0.1, 0.1, 0.667, -0.025)
+    .addAction("stroke", "#A87922", 0.15, 0)
+
+    // Six spots
+    .addAction("beginPath")
+    .addAction("arc", -0.45, -0.3, 0.15, 0, 6.2832)
+    .addAction("arc", 0, -0.3, 0.15, 0, 6.2832)
+    .addAction("arc", 0.45, -0.3, 0.15, 0, 6.2832)
+    .addAction("arc", -0.45, 0.3, 0.15, 0, 6.2832)
+    .addAction("arc", 0, 0.3, 0.15, 0, 6.2832)
+    .addAction("arc", 0.45, 0.3, 0.15, 0, 6.2832)
+    .addAction("fill", "#A87922")
+),
+new MobConfig("Divine Crystal", 50, 10, 35, 0)
+    .addDrop(petalIDof("Rock"))
+    .addDrop(petalIDof("Crystal"))
+    .setDrawing(new Drawing()
+        // Main crystal body
+        .addAction("beginPath")
+        .addAction("moveTo", 0, -1.5)
+        .addAction("lineTo", 0.85, -0.8)
+        .addAction("lineTo", 1.05, 0.5)
+        .addAction("lineTo", 0.85, 1.4)
+        .addAction("lineTo", -0.85, 1.4)
+        .addAction("lineTo", -1.05, 0.5)
+        .addAction("lineTo", -0.85, -0.8)
+        .addAction("closePath")
+        .addAction("fill", "#F5A900")
+
+        // Left orange facet
+        .addAction("beginPath")
+        .addAction("moveTo", 0, -1.5)
+        .addAction("lineTo", -0.85, -0.8)
+        .addAction("lineTo", -1.05, 0.5)
+        .addAction("lineTo", -0.85, 1.4)
+        .addAction("lineTo", -0.25, 1.4)
+        .addAction("lineTo", -0.25, -0.8)
+        .addAction("closePath")
+        .addAction("fill", "#E88B00")
+
+        // Main bright yellow face
+        .addAction("beginPath")
+        .addAction("moveTo", 0, -1.5)
+        .addAction("lineTo", 0.85, -0.8)
+        .addAction("lineTo", 0.85, 1.4)
+        .addAction("lineTo", -0.25, 1.4)
+        .addAction("lineTo", -0.25, -0.8)
+        .addAction("closePath")
+        .addAction("fill", "#FFD52E")
+
+        // Right light facet
+        .addAction("beginPath")
+        .addAction("moveTo", 0.85, -0.8)
+        .addAction("lineTo", 1.05, 0.5)
+        .addAction("lineTo", 0.85, 1.4)
+        .addAction("lineTo", 0.55, 1.4)
+        .addAction("lineTo", 0.55, -0.8)
+        .addAction("closePath")
+        .addAction("fill", "#FFE66B")
+
+        // Pointed top highlight
+        .addAction("beginPath")
+        .addAction("moveTo", 0, -1.5)
+        .addAction("lineTo", 0.55, -0.95)
+        .addAction("lineTo", 0.35, -0.55)
+        .addAction("lineTo", -0.45, -0.55)
+        .addAction("lineTo", -0.55, -0.95)
+        .addAction("closePath")
+        .addAction("fill", "#FFF18A")
+
+        // Inner front facet
+        .addAction("beginPath")
+        .addAction("moveTo", -0.45, -0.65)
+        .addAction("lineTo", 0.45, -0.65)
+        .addAction("lineTo", 0.45, 0.95)
+        .addAction("lineTo", -0.45, 0.95)
+        .addAction("closePath")
+        .addAction("fill", "#F5C923")
+    )
 ];
 
 // Flu: Wing, Faster, Third Eye

@@ -246,6 +246,7 @@ export class PetalTier {
         this.speedMultiplier = 1;
         this.extraSize = 0;
         this.extraRange = 0;
+        this.reloadReduction = 0;
 
         /** @type {{damage: number, duration: number}|null} */
         this.poison = null;
@@ -286,9 +287,9 @@ export class PetalTier {
 }
 
 export class MobTier {
-    static HEALTH_SCALE = 22;
-    static DAMAGE_SCALE = 6;
-    static SIZE_SCALE = 1.201;
+    static HEALTH_SCALE = 24.5;
+    static DAMAGE_SCALE = 20;
+    static SIZE_SCALE = 1.025;
 
     constructor(tier, health, damage, size) {
         this.health = health * Math.pow(MobTier.HEALTH_SCALE, tier);
@@ -448,6 +449,12 @@ export class PetalConfig {
         }
 
         return this;
+    }
+    setReloadReduction(t, e = 0) {
+    for (let i = 0; i < this.tiers.length; i++) {
+        this.tiers[i].reloadReduction = t + (e * i);
+    }
+    return this;
     }
 
     setConstantHeal(constantHeal, healsInDefense = false, healWhenUnder = 1) {
