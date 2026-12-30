@@ -193,7 +193,7 @@ export function formatLargeNumber(number, type = 0) {
 const threshold = .6375;
 
 export function getDropRarity(mobRarity, highestPlayerRarity) {
-    const maxRarity = Math.min(11, Math.min(mobRarity, highestPlayerRarity + 1));
+    const maxRarity = Math.min(25, Math.min(mobRarity, highestPlayerRarity + 1));
     const minRarity = Math.max(0, maxRarity - 2);
 
     if (minRarity > maxRarity) {
