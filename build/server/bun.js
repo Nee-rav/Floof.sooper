@@ -4308,14 +4308,14 @@ let ANALYTICS_DATA = await generateAnalytics();
                 let n = {
                         MAX_MEMBERS: 6,
                         MAX_LEVEL_DIFFERENCE: 30,
-                        LOOT_PERCENT_PER_MEMBER: .06,
-                        MAX_LOOT_ENTRIES: 3,
-                        REQUIRE_CONTRIBUTION: !0,
+                        LOOT_PERCENT_PER_MEMBER: .05,
+                        MAX_LOOT_ENTRIES: 5,
+                        REQUIRE_CONTRIBUTION: !1,
                         COLOR: "#b95adb",
                         CODE_LENGTH: 5,
                         COMMAND_COOLDOWN_MS: 500
                     },
-                    r = "#ff5555",
+                    r = "#000000",
                     h = "#ffaa00",
                     l = ["squad_code", "squad", "new_squad", "leave_squad", "join_squad", "find_public_squad", "set_squad_public", "set_squad_private", "kick_squad"];
                 class d {
