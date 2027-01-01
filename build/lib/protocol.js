@@ -1216,7 +1216,7 @@ export const BIOME_BACKGROUNDS = {
     [BIOME_TYPES.DESERT]: {
         name: "Desert",
         color: "#ECDCB8",
-        tile: "tiles/heavenly_tile.svg"
+        tile: "tiles/desert.svg"
     },
     [BIOME_TYPES.OCEAN]: {
         name: "Ocean",

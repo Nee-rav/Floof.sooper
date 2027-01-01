@@ -927,7 +927,7 @@ let ANALYTICS_DATA = await generateAnalytics();
                         [f.DESERT]: {
                             name: "Desert",
                             color: "#ECDCB8",
-                            tile: "tiles/heavenly_tile.svg"
+                            tile: "tiles/desert.svg"
                         },
                         [f.OCEAN]: {
                             name: "Ocean",
