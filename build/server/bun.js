@@ -80,7 +80,7 @@ let ANALYTICS_DATA = await generateAnalytics();
                 i.d(e, {
                     AU: () => v,
                     DQ: () => u,
-                    E4: () => x,
+                    E4: () => T,
                     F6: () => c,
                     Gf: () => function(t, e, i) {
                         t = [t.length, ...t.flatMap(t => [t.name, t.color])];
@@ -90,9 +90,9 @@ let ANALYTICS_DATA = await generateAnalytics();
                                 let t = (t => {
                                     let e = [t.id, t.name, t.cooldown, 0],
                                         i = e.length - 1;
-                                    return 0 !== t.tiers[0].extraHealth && (e[i] |= 1), 0 !== t.tiers[0].constantHeal && (e[i] |= 2), t.tiers.some(t => 1 < t.count) && (e[i] |= 4), 0 !== t.tiers[0].damageReduction && (e[i] |= 8), 1 !== t.tiers[0].speedMultiplier && (e[i] |= 16), 0 !== t.tiers[0].extraSize && (e[i] |= 32), 0 !== t.tiers[0].healing && (e[i] |= 64), 0 < t.tiers[0].extraRadians && (e[i] |= 128), t.tiers[0].poison && (e[i] |= 1024), 0 < t.tiers[0].extraRange && (e[i] |= 2048), t.tiers[0].spawnable && (e[i] |= 8192), (0 < t.tiers[0].extraVision || t.tiers[0].extraVision < 0) && (e[i] |= 16384), t.tiers[0].pentagramAbility && (e[i] |= 32768), t.tiers[0].lightning && (e[i] |= 65536), 0 < t.tiers[0].extraPickupRange && (e[i] |= 131072), 0 < t.healSpit?.heal && (e[i] |= 262144), null !== t.tiers[0].damageReflection && (e[i] |= 524288), 1 !== t.tiers[0].density && (e[i] |= 1048576), null !== t.tiers[0].deathDefying && (e[i] |= 2097152), t.tiers[0].absorbsDamage && (e[i] |= 4194304), 0 < t.tiers[0].shield && (e[i] |= 8388608), null !== t.tiers[0].boost && (e[i] |= 16777216), (0 < t.tiers[0].healBack || t.tiers[0].healBack < 0) && (e[i] |= 67108864), 0 < t.extraLighting && (e[i] |= 134217728), 0 !== t.tiers[0].armor && (e[i] |= 536870912), null !== t.tiers[0].icon && (e[i] |= 2147483648), e.push(...t.tiers.flatMap((s, n) => {
+                                    return 0 !== t.tiers[0].extraHealth && (e[i] |= 1), 0 !== t.tiers[0].constantHeal && (e[i] |= 2), t.tiers.some(t => 1 < t.count) && (e[i] |= 4), 0 !== t.tiers[0].damageReduction && (e[i] |= 8), 1 !== t.tiers[0].speedMultiplier && (e[i] |= 16), 0 !== t.tiers[0].extraSize && (e[i] |= 32), 0 !== t.tiers[0].healing && (e[i] |= 64), 0 < t.tiers[0].extraRadians && (e[i] |= 128), t.tiers[0].poison && (e[i] |= 1024), 0 < t.tiers[0].extraRange && (e[i] |= 2048), t.tiers[0].spawnable && (e[i] |= 8192), (0 < t.tiers[0].extraVision || t.tiers[0].extraVision < 0) && (e[i] |= 16384), t.tiers[0].pentagramAbility && (e[i] |= 32768), t.tiers[0].lightning && (e[i] |= 65536), 0 < t.tiers[0].extraPickupRange && (e[i] |= 131072), 0 < t.healSpit?.heal && (e[i] |= 262144), null !== t.tiers[0].damageReflection && (e[i] |= 524288), 1 !== t.tiers[0].density && (e[i] |= 1048576), null !== t.tiers[0].revive && (e[i] |= 2097152), t.tiers[0].absorbsDamage && (e[i] |= 4194304), 0 < t.tiers[0].shield && (e[i] |= 8388608), null !== t.tiers[0].boost && (e[i] |= 16777216), (0 < t.tiers[0].healBack || t.tiers[0].healBack < 0) && (e[i] |= 67108864), 0 < t.extraLighting && (e[i] |= 134217728), 0 !== t.tiers[0].armor && (e[i] |= 536870912), null !== t.tiers[0].icon && (e[i] |= 2147483648), e.push(...t.tiers.flatMap((s, n) => {
                                         var o = [s.health, s.damage, s.description];
-                                        return 1 & e[i] && o.push(s.extraHealth), 2 & e[i] && o.push(s.constantHeal), 4 & e[i] && o.push(s.count), 8 & e[i] && o.push(s.damageReduction), 16 & e[i] && o.push(s.speedMultiplier), 32 & e[i] && o.push(s.extraSize), 64 & e[i] && o.push(s.healing), 128 & e[i] && o.push(s.extraRadians), 1024 & e[i] && o.push(s.poison.damage, s.poison.duration / 22.5), 2048 & e[i] && o.push(s.extraRange), 8192 & e[i] && o.push(s.spawnable.index, s.spawnable.rarity, s.spawnable.timer), 16384 & e[i] && o.push(s.extraVision), 32768 & e[i] && o.push(s.pentagramAbility.cooldown, s.pentagramAbility.range, s.pentagramAbility.damage, s.pentagramAbility.poison.damage, s.pentagramAbility.poison.duration, s.pentagramAbility.speedDebuff.multiplier, s.pentagramAbility.speedDebuff.duration), 65536 & e[i] && o.push(s.lightning.bounces, s.lightning.range, s.lightning.damage, s.lightning.charges), 131072 & e[i] && o.push(s.extraPickupRange), 262144 & e[i] && o.push(t.healSpit.heal * Math.pow(a.HEALTH_SCALE, n)), 524288 & e[i] && o.push(s.damageReflection.reflection, s.damageReflection.cap), 1048576 & e[i] && o.push(s.density), 2097152 & e[i] && o.push(s.deathDefying.health, s.deathDefying.duration), 4194304 & e[i] && o.push(s.absorbsDamage.maxDamage, s.absorbsDamage.period / 22.5), 8388608 & e[i] && o.push(s.shield), 16777216 & e[i] && o.push(s.boost.length, s.boost.delay / 22.5), 67108864 & e[i] && o.push(s.healBack), 536870912 & e[i] && o.push(s.armor), 2147483648 & e[i] && o.push(s.icon.size, s.icon.count, s.icon.name, s.icon.rotation), o
+                                        return 1 & e[i] && o.push(s.extraHealth), 2 & e[i] && o.push(s.constantHeal), 4 & e[i] && o.push(s.count), 8 & e[i] && o.push(s.damageReduction), 16 & e[i] && o.push(s.speedMultiplier), 32 & e[i] && o.push(s.extraSize), 64 & e[i] && o.push(s.healing), 128 & e[i] && o.push(s.extraRadians), 1024 & e[i] && o.push(s.poison.damage, s.poison.duration / 22.5), 2048 & e[i] && o.push(s.extraRange), 8192 & e[i] && o.push(s.spawnable.index, s.spawnable.rarity, s.spawnable.timer), 16384 & e[i] && o.push(s.extraVision), 32768 & e[i] && o.push(s.pentagramAbility.cooldown, s.pentagramAbility.range, s.pentagramAbility.damage, s.pentagramAbility.poison.damage, s.pentagramAbility.poison.duration, s.pentagramAbility.speedDebuff.multiplier, s.pentagramAbility.speedDebuff.duration), 65536 & e[i] && o.push(s.lightning.bounces, s.lightning.range, s.lightning.damage, s.lightning.charges), 131072 & e[i] && o.push(s.extraPickupRange), 262144 & e[i] && o.push(t.healSpit.heal * Math.pow(a.HEALTH_SCALE, n)), 524288 & e[i] && o.push(s.damageReflection.reflection, s.damageReflection.cap), 1048576 & e[i] && o.push(s.density), 2097152 & e[i] && o.push(s.revive.health, s.revive.cooldown), 4194304 & e[i] && o.push(s.absorbsDamage.maxDamage, s.absorbsDamage.period / 22.5), 8388608 & e[i] && o.push(s.shield), 16777216 & e[i] && o.push(s.boost.length, s.boost.delay / 22.5), 67108864 & e[i] && o.push(s.healBack), 536870912 & e[i] && o.push(s.armor), 2147483648 & e[i] && o.push(s.icon.size, s.icon.count, s.icon.name, s.icon.rotation), o
                                     })), 0 < t.drawing?.toString().length && (e[i] |= 256, e.push(t.drawing.toString())), t.enemySpeedDebuff && (e[i] |= 512, e.push(t.enemySpeedDebuff.speedMultiplier, t.enemySpeedDebuff.duration)), t.wearable && (e[i] |= 4096), t.healWhenUnder < 1 && (e[i] |= 33554432, e.push(t.healWhenUnder)), 134217728 & e[i] && e.push(t.extraLighting), t.extraDamage && (e[i] |= 268435456, e.push(t.extraDamage.minHp, t.extraDamage.maxHp, t.extraDamage.multiplier)), t.splits && (e[i] |= 1073741824, e.push(t.splits.count)), e.map(t => Number.isFinite(t) ? +t.toFixed(2) : t)
                                 })(i);
                                 e.push(...t)
@@ -116,7 +116,7 @@ let ANALYTICS_DATA = await generateAnalytics();
                     },
                     H1: () => b,
                     LX: () => P,
-                    VC: () => y,
+                    VC: () => f,
                     XE: () => h,
                     ai: () => function(t) {
                         var e = S[t];
@@ -145,7 +145,7 @@ let ANALYTICS_DATA = await generateAnalytics();
                     rx: () => n,
                     so: () => p,
                     w6: () => g,
-                    wv: () => f,
+                    wv: () => y,
                     z: () => a
                 });
                 let s = [{
@@ -381,7 +381,7 @@ let ANALYTICS_DATA = await generateAnalytics();
                     static HEALTH_SCALE = 20;
                     static DAMAGE_SCALE = 20;
                     constructor(t, e, i) {
-                        this.health = e * Math.pow(a.HEALTH_SCALE, t), this.damage = i * Math.pow(a.DAMAGE_SCALE, t), this.extraHealth = 0, this.constantHeal = 0, this.healing = 0, this.count = 1, this.clumps = !1, this.damageReduction = 0, this.damageReflection = null, this.speedMultiplier = 1, this.extraSize = 0, this.extraRange = 0, this.reloadReduction = 0, this.poison = null, this.spawnable = null, this.pentagramAbility = null, this.lightning = null, this.extraVision = 0, this.extraPickupRange = 0, this.density = 1, this.deathDefying = null, this.absorbsDamage = null, this.shield = 0, this.boost = null, this.healBack = 0, this.armor = 0, this.icon = null, this.description = "Not much is known about this mysterious petal."
+                        this.health = e * Math.pow(a.HEALTH_SCALE, t), this.damage = i * Math.pow(a.DAMAGE_SCALE, t), this.extraHealth = 0, this.constantHeal = 0, this.healing = 0, this.count = 1, this.clumps = !1, this.damageReduction = 0, this.damageReflection = null, this.speedMultiplier = 1, this.extraSize = 0, this.extraRange = 0, this.reloadReduction = 0, this.poison = null, this.spawnable = null, this.pentagramAbility = null, this.lightning = null, this.extraVision = 0, this.extraPickupRange = 0, this.density = 1, this.revive = null, this.absorbsDamage = null, this.shield = 0, this.boost = null, this.healBack = 0, this.armor = 0, this.icon = null, this.description = "Not much is known about this mysterious petal."
                     }
                 }
                 class n {
@@ -572,12 +572,12 @@ let ANALYTICS_DATA = await generateAnalytics();
                         for (let e = 0; e < this.tiers.length; e++) this.tiers[e].density = t * Math.pow(1.25, e);
                         return this
                     }
-                    setDeathDefying(t, e) {
-                        for (let i = 0; i < this.tiers.length; i++) this.tiers[i].deathDefying = {
+                    setRevive(t, e) {
+                        for (let i = 0; i < this.tiers.length; i++) this.tiers[i].revive = {
                             health: Math.min(1, t * Math.pow(1.1883, i)),
-                            duration: 1.5 + i * e
+                            cooldown: 22.5 * e[Math.min(i, e.length - 1)]
                         };
-                        return this
+                        return this.revives = !0, this
                     }
                     setPhases(t) {
                         return this.phases = Boolean(t), this
@@ -831,6 +831,7 @@ let ANALYTICS_DATA = await generateAnalytics();
                         TITLE: 13,
                         SQUAD: 14,
                         TRADE: 15,
+                        REVIVE: 16,
                         CUSTOM_GRADIENTS: 111,
                         TERRAIN_SCORES: 113,
                         DROPS_AMOUNT_UPDATE: 250,
@@ -848,7 +849,8 @@ let ANALYTICS_DATA = await generateAnalytics();
                         CHAT_MESSAGE: 6,
                         INVENTORY_CHANGE_LOADOUT: 7,
                         CRAFT_REQUEST: 8,
-                        TRADE_ACTION: 9
+                        TRADE_ACTION: 9,
+                        SUICIDE: 10
                     },
                     c = {
                         TELEPORT: 0,
@@ -892,14 +894,14 @@ let ANALYTICS_DATA = await generateAnalytics();
                         PIPE_PACKET: 1,
                         ANALYTICS_DATA: 3
                     },
-                    f = {
+                    y = {
                         STANDARD: 0,
                         PLAYER: 1,
                         PETAL: 2,
                         MOB: 3,
                         PROJECTILE: 4
                     },
-                    y = {
+                    f = {
                         DEFAULT: 0,
                         GARDEN: 1,
                         DESERT: 2,
@@ -912,53 +914,53 @@ let ANALYTICS_DATA = await generateAnalytics();
                         CRYPT: 9
                     },
                     A = {
-                        [y.DEFAULT]: {
+                        [f.DEFAULT]: {
                             name: "Default",
                             color: "#718083",
                             tile: "tiles/allMobs.svg"
                         },
-                        [y.GARDEN]: {
+                        [f.GARDEN]: {
                             name: "Garden",
                             color: "#1EA660",
                             tile: "tiles/garden.svg"
                         },
-                        [y.DESERT]: {
+                        [f.DESERT]: {
                             name: "Desert",
                             color: "#ECDCB8",
-                            tile: "tiles/desert.svg"
+                            tile: "tiles/heavenly_tile.svg"
                         },
-                        [y.OCEAN]: {
+                        [f.OCEAN]: {
                             name: "Ocean",
                             color: "#6D96BE",
                             tile: "tiles/ocean.svg",
                             alt: "tiles/oceanAlt.svg"
                         },
-                        [y.ANT_HELL]: {
+                        [f.ANT_HELL]: {
                             name: "Ant Hell",
                             color: "#8E603F",
                             tile: "tiles/antHell.svg"
                         },
-                        [y.HELL]: {
+                        [f.HELL]: {
                             name: "Hell",
                             color: "#973332",
                             tile: "tiles/hell.svg"
                         },
-                        [y.SEWERS]: {
+                        [f.SEWERS]: {
                             name: "Sewers",
                             color: "#676733",
                             tile: "tiles/sewer.svg"
                         },
-                        [y.DARK_FOREST]: {
+                        [f.DARK_FOREST]: {
                             name: "Dark Forest",
                             color: "#2C5037",
                             tile: "tiles/forest.svg"
                         },
-                        [y.HALLOWEEN]: {
+                        [f.HALLOWEEN]: {
                             name: "Halloween",
                             color: "#CF5704",
                             tile: "tiles/pumpkin.svg"
                         },
-                        [y.CRYPT]: {
+                        [f.CRYPT]: {
                             name: "Crypt",
                             color: "#000000",
                             tile: "tiles/pumpkin.svg"
@@ -1097,7 +1099,7 @@ let ANALYTICS_DATA = await generateAnalytics();
                     }
                 }
                 let S = {};
-                let x = {
+                let T = {
                     TOP: 1,
                     RIGHT: 2,
                     BOTTOM: 4,
@@ -1121,21 +1123,7 @@ let ANALYTICS_DATA = await generateAnalytics();
                         t -= e;
                         return Math.atan2(Math.sin(t), Math.cos(t))
                     },
-                    Iv: () => g,
-                    TH: () => function(t, e = !1) {
-                        let i = {
-                            y: "ies",
-                            h: "hes",
-                            s: "ses",
-                            x: "xes",
-                            o: "oes"
-                        };
-                        for (let [e, s] of Object.entries(i))
-                            if (t.endsWith(e)) {
-                                t = t.slice(0, -e.length) + s;
-                                break
-                            } return Object.keys(i).some(e => t.endsWith(i[e])) || (t += "s"), t = e ? t.charAt(0).toUpperCase() + t.slice(1) : t
-                    },
+                    Iv: () => c,
                     Tj: () => a,
                     UU: () => function(t) {
                         return Math.pow(t, 2.35) + Math.exp(t / 25)
@@ -1268,7 +1256,7 @@ let ANALYTICS_DATA = await generateAnalytics();
                     halloweenOrange: "#CF5704",
                     holyAntHole: "#FFF0CC"
                 };
-                let g = (() => {
+                let c = (() => {
                     var t = new Date,
                         e = t.getMonth() + 1,
                         t = t.getDate();
@@ -1405,7 +1393,7 @@ let ANALYTICS_DATA = await generateAnalytics();
                                             s.A.router.removeClient(h.PW(t, 1));
                                             break;
                                         case "start":
-                                            s.A.router.begin(t), t[2] && new f
+                                            s.A.router.begin(t), t[2] && new y
                                     }
                                 }, s.A.router.postMessage = t => self.postMessage(t);
                                 break;
@@ -1413,7 +1401,7 @@ let ANALYTICS_DATA = await generateAnalytics();
                                 throw new Error("Node environment not supported");
                             case "bun": {
                                 "true" !== Bun.env.ENV_DONE && (await Bun.write("./.env", ["ENV_DONE=false", "ROUTING_SERVER=https://routing.supercord.dev", "GAME_NAME=dedicated lobby", "MODDED=false", "GAMEMODE=maze", "SECRET=" + Array.from(crypto.getRandomValues(new Uint8Array(24))).map(t => t.toString(16).padStart(2, "0")).join(""), "ADMIN_KEYS=devkey,devkey2", "BIOME=0", "HOST=dedicated.floof.supercord.dev", "PORT=3005", "TLS_DIRECTORY=false"].join("\n")), console.warn("Please fill out the .env file with the correct values. Set ENV_DONE to 'true' when done."), process.exit()), "true" !== Bun.env.MODDED && "false" !== Bun.env.MODDED && (console.error("MODDED must be 'true' or 'false'"), process.exit()), ["ffa", "tdm", "waves", "line", "maze", "mmo"].includes(Bun.env.GAMEMODE) || (console.error("GAMEMODE must be 'ffa', 'tdm', 'waves', 'line', 'maze', or 'mmo'"), process.exit()), /^[0-9a-f]{48}$/i.test(Bun.env.SECRET) || (console.error("SECRET must be a 48 character hex string"), process.exit()), Bun.env.ADMIN_KEYS.split(",").every(t => "string" == typeof t) || (console.error("ADMIN_KEYS must be a comma separated list of strings"), process.exit()), -1 == Bun.env.BIOME && (console.log("BIOME is set to -1, selecting random biome"), Bun.env.BIOME = l.Iv ? a.VC.HALLOWEEN : 8 * Math.random() | 0);
-                                let y = Bun.env.ADMIN_KEYS.split(",").filter(t => 3 < t.length),
+                                let f = Bun.env.ADMIN_KEYS.split(",").filter(t => 3 < t.length),
                                     A = 1,
                                     b = new Map,
                                     w = new Map,
@@ -1439,7 +1427,7 @@ let ANALYTICS_DATA = await generateAnalytics();
                                             perMessageDeflate: !0,
                                             async open(t) {
                                                 t.binaryType = "arraybuffer";
-                                                var e = s.A.router.addClient(t.data.socketID, t.data.userId, y.includes(t.data.searchParams.get("clientKey")));
+                                                var e = s.A.router.addClient(t.data.socketID, t.data.userId, f.includes(t.data.searchParams.get("clientKey")));
                                                 if (e) {
                                                     b.set(t.data.socketID, t);
                                                     var i = (w.get(t.data.ip) ?? 0) + 1;
@@ -1504,14 +1492,14 @@ let ANALYTICS_DATA = await generateAnalytics();
                             s.A.router.postMessage(new Uint8Array([2, ...h._O(JSON.stringify(a.Gf(n.cK, n.GJ, n.ey)))])), u && setTimeout(() => s.A.clients.forEach(t => t.talk(a.de.UPDATE_ASSETS)), 250), u = !0
                         }
                         m();
-                        class f {
+                        class y {
                             static TRANSFERRABLE_TYPES = {
                                 PetalConfig: 0,
                                 MobConfig: 1
                             };
                             static assignTransferrableType(t, e) {
                                 let i;
-                                if (e === f.TRANSFERRABLE_TYPES.PetalConfig) {
+                                if (e === y.TRANSFERRABLE_TYPES.PetalConfig) {
                                     i = Object.assign(new n.lm("", 0, 0, 0), structuredClone(t));
                                     for (let e in t) {
                                         var s = structuredClone(t[e]);
@@ -1643,23 +1631,23 @@ let ANALYTICS_DATA = await generateAnalytics();
                                         }
                                         break;
                                     case "getPetalInfo":
-                                        1 !== r.length ? this.floofModdingResponse(e, !1, "getPetalInfo(index) requires 1 argument!") : this.validateArg(e, "index", r[0], "number", [0, n.GJ.length - 1]) && this.floofModdingResponse(e, !0, "Petal info fetched successfully", n.GJ[r[0]], f.TRANSFERRABLE_TYPES.PetalConfig);
+                                        1 !== r.length ? this.floofModdingResponse(e, !1, "getPetalInfo(index) requires 1 argument!") : this.validateArg(e, "index", r[0], "number", [0, n.GJ.length - 1]) && this.floofModdingResponse(e, !0, "Petal info fetched successfully", n.GJ[r[0]], y.TRANSFERRABLE_TYPES.PetalConfig);
                                         break;
                                     case "createCustomPetal": {
                                         if (1 !== r.length) return void this.floofModdingResponse(e, !1, "createCustomPetal(options) requires 1 argument!");
                                         let t = r[0];
-                                        t.drawing && (t.drawing = a.H1.fromString(t.drawing)), t.id = n.GJ.length, n.GJ.push(f.assignTransferrableType(t, f.TRANSFERRABLE_TYPES.PetalConfig)), m(), this.floofModdingResponse(e, !0, "Custom petal created successfully", t, f.TRANSFERRABLE_TYPES.PetalConfig)
+                                        t.drawing && (t.drawing = a.H1.fromString(t.drawing)), t.id = n.GJ.length, n.GJ.push(y.assignTransferrableType(t, y.TRANSFERRABLE_TYPES.PetalConfig)), m(), this.floofModdingResponse(e, !0, "Custom petal created successfully", t, y.TRANSFERRABLE_TYPES.PetalConfig)
                                     }
                                     break;
                                     case "editPetal": {
                                         if (1 !== r.length) return void this.floofModdingResponse(e, !1, "editPetal(options) requires 1 argument!");
                                         if (null == n.GJ[r[0].id]) return void this.floofModdingResponse(e, !1, "Petal does not exist");
                                         let t = r[0];
-                                        t.drawing && (t.drawing = a.H1.fromString(t.drawing)), n.GJ[t.id] = f.assignTransferrableType(t, f.TRANSFERRABLE_TYPES.PetalConfig), m(), s.A.entities.forEach(e => {
+                                        t.drawing && (t.drawing = a.H1.fromString(t.drawing)), n.GJ[t.id] = y.assignTransferrableType(t, y.TRANSFERRABLE_TYPES.PetalConfig), m(), s.A.entities.forEach(e => {
                                             e.type === a.wv.PLAYER && e.petalSlots.forEach(e => {
                                                 e.config.id === t.id && (e.destroy(), e.define(n.GJ[t.id], e.rarity))
                                             })
-                                        }), this.floofModdingResponse(e, !0, "Petal edited successfully", t, f.TRANSFERRABLE_TYPES.PetalConfig)
+                                        }), this.floofModdingResponse(e, !0, "Petal edited successfully", t, y.TRANSFERRABLE_TYPES.PetalConfig)
                                     }
                                     break;
                                     case "setSlot": {
@@ -1744,7 +1732,7 @@ let ANALYTICS_DATA = await generateAnalytics();
             },
             904(t, e, i) {
                 i.d(e, {
-                    cS: () => y,
+                    cS: () => f,
                     Bw: () => A,
                     ai: () => m,
                     M_: () => E
@@ -1820,7 +1808,7 @@ let ANALYTICS_DATA = await generateAnalytics();
                         this.player = t, this.index = e, this.rarity = 0, this.petals = [], this.cooldowns = [], this.boundMobs = [], this.config = null, this.amount = 1, this.clumps = !1
                     }
                     get displayRatio() {
-                        return 0 === this.amount || this.config.wearable ? 1 : this.petals.every(t => t && 0 < t.health.ratio) ? this.petals.reduce((t, e) => t + e.health.ratio, 0) / this.amount : Math.max(...this.cooldowns) / Math.max(1, this.config.cooldown)
+                        return 0 === this.amount || this.config.wearable ? 1 : this.petals.every(t => t && 0 < t.health.ratio) ? this.petals.reduce((t, e) => t + e.health.ratio, 0) / this.amount : Math.max(...this.cooldowns) / Math.max(1, this.cooldownTime)
                     }
                     define(t, e = 0) {
                         this.config = t, this.amount = this.config.tiers[e].count, this.clumps = this.config.tiers[e].clumps && 1 < this.amount, this.petals = new Array(this.amount).fill(null), this.cooldowns = new Array(this.amount).fill(0), this.boundMobs = new Array(this.amount).fill(null).map(() => []), this.player.health.set(Math.max(1e-10, this.player.health.maxHealth + this.config.tiers[e].extraHealth)), this.player.health.damageReduction += this.config.tiers[e].damageReduction, this.player.size += this.config.tiers[e].extraSize, this.player.speed *= this.config.tiers[e].speedMultiplier, this.rarity = e, 0 < this.config.wearable && (this.player.wearing[this.config.wearable] ??= 0, this.player.wearing[this.config.wearable]++, 0 < this.config.tiers[this.rarity].damageReflection?.reflection) && 1 === this.player.wearing[this.config.wearable] && (this.player.damageReflection.reflection += this.config.tiers[this.rarity].damageReflection.reflection, this.player.damageReflection.cap += this.config.tiers[this.rarity].damageReflection.cap), this.config.tiers[this.rarity].extraVision && (this.player.extraVision += this.config.tiers[this.rarity].extraVision), this.config.tiers[this.rarity].absorbsDamage && this.player.absorbStacks.set(this.index, new g(this.config.tiers[this.rarity].absorbsDamage.maxDamage, this.config.tiers[this.rarity].absorbsDamage.period)), this.config.attractsAggro && (this.player.aggroLevel += this.rarity), this.player.client && (this.player.client.camera.lightingBoost += this.config.extraLighting)
@@ -1841,6 +1829,9 @@ let ANALYTICS_DATA = await generateAnalytics();
                             }), this.player.health.damage(t), this.player.absorbStacks.delete(this.index)
                         }
                         this.config.attractsAggro && (this.player.aggroLevel -= this.rarity), this.player.client && (this.player.client.camera.lightingBoost -= this.config.extraLighting)
+                    }
+                    get cooldownTime() {
+                        return this.config.tiers[this.rarity].revive?.cooldown ?? this.config.cooldown
                     }
                     get radianSlots() {
                         return this.clumps ? 1 : this.amount
@@ -1940,7 +1931,7 @@ let ANALYTICS_DATA = await generateAnalytics();
                                         o = a - l.y;
                                     l.moveStrength = Math.max(1, Math.cbrt(n * n + o * o) / l.speed), l.moveAngle = Math.atan2(o, n)
                                 }
-                                if (this.config.launchable && !l.launched && (l.facing = (e + i) / t * Math.PI * 2 + this.player.petalRotation, l.range -= 3, this.player.defend && 0 == this.config.launchedSpeed || this.player.attack) && l.range <= 0) {
+                                if (this.config.revives && this.seekCorpse(l), this.config.launchable && !l.launched && (l.facing = (e + i) / t * Math.PI * 2 + this.player.petalRotation, l.range -= 3, this.player.defend && 0 == this.config.launchedSpeed || this.player.attack) && l.range <= 0) {
                                     l.launched = !0, l.speed *= this.config.launchedSpeed, l.range = this.config.launchedRange;
                                     let [t, e] = l.findTargetAngleWithinRadianArc(l.facing, 2 * Math.PI / (7.5 - .4 * this.rarity));
                                     l.launchedAt = e, l.moveAngle = t, l.facing = l.moveAngle, l.moveStrength = 1, this.player.petalSlots[l.slotIndex].petals[l.petalIndex] = null, l.slotIndex = -1, l.petalIndex = -1
@@ -1958,16 +1949,25 @@ let ANALYTICS_DATA = await generateAnalytics();
                                         e.size = t.size, e.health = t.health, e.damage = t.damage
                                     })
                                 }
-                            } else 0 < this.boundMobs[i].length && (this.boundMobs[i] = this.boundMobs[i].filter(t => t && !t.health.isDead), 0 < this.boundMobs[i].length) || (this.cooldowns[i] += h, this.cooldowns[i] >= this.config.cooldown && (this.petals[i] = new u(this.player, this.index, i), this.petals[i].define(this.config, this.rarity), this.cooldowns[i] = 0))
+                            } else 0 < this.boundMobs[i].length && (this.boundMobs[i] = this.boundMobs[i].filter(t => t && !t.health.isDead), 0 < this.boundMobs[i].length) || (this.cooldowns[i] += h, this.cooldowns[i] >= this.cooldownTime && (this.petals[i] = new u(this.player, this.index, i), this.petals[i].define(this.config, this.rarity), this.cooldowns[i] = 0))
                         }
                         return this.clumps ? e + 1 : e + this.amount
+                    }
+                    seekCorpse(t) {
+                        let e = null,
+                            i = 200;
+                        for (let t of o.A.corpses.values()) {
+                            var s;
+                            o.A.isTDM && t.team !== this.player.team || (s = Math.hypot(t.x - this.player.x, t.y - this.player.y)) < i && (e = t, i = s)
+                        }
+                        null === e || (t.moveStrength = 0, t.velocity.x = 0, t.velocity.y = 0, t.x += .25 * (e.x - t.x), t.y += .25 * (e.y - t.y), 8 < Math.hypot(e.x - t.x, e.y - t.y)) ? t.reviveTicks = 0 : (t.x = e.x, t.y = e.y, 23 <= ++t.reviveTicks && (o.A.corpses.delete(e.client.id), e.client.revive(e, this.config.tiers[this.rarity].revive.health), t.destroy()))
                     }
                     get gui() {
                         return {
                             index: this.config.id,
                             rarity: this.rarity,
                             alive: this.petals.some(t => 0 < t?.health.ratio),
-                            cooldown: Math.min(...this.cooldowns) / this.config.cooldown
+                            cooldown: Math.min(...this.cooldowns) / this.cooldownTime
                         }
                     }
                 }
@@ -2196,7 +2196,7 @@ let ANALYTICS_DATA = await generateAnalytics();
                 }
                 class u extends p {
                     constructor(t, e, i) {
-                        super(t), this.parent = t, this.slotIndex = e, this.petalIndex = i, this.moveAngle = 0, this.moveDist = 1, this.speed = 6, this.size = 7.5, this.health.set(10), this.type = s.wv.PETAL, this.friction = .7, this.index = 0, this.spinSpeed = .1, this.launched = !1, this.range = 33.75, this.moveStrength = 1, this.launchedAt = null, this.attractsLightning = !1, this.placeDown = !1, this.rarity = 0, this.armor = 0, this.lightning = null, this.burst = !1, this.faceInRelation = !1, this.ignoreWalls = !1
+                        super(t), this.parent = t, this.slotIndex = e, this.petalIndex = i, this.moveAngle = 0, this.moveDist = 1, this.speed = 6, this.size = 7.5, this.health.set(10), this.type = s.wv.PETAL, this.friction = .7, this.index = 0, this.spinSpeed = .1, this.launched = !1, this.range = 33.75, this.moveStrength = 1, this.launchedAt = null, this.attractsLightning = !1, this.placeDown = !1, this.rarity = 0, this.armor = 0, this.lightning = null, this.burst = !1, this.faceInRelation = !1, this.ignoreWalls = !1, this.reviveTicks = 0
                     }
                     define(t, e) {
                         var i = t.tiers[e];
@@ -2267,12 +2267,7 @@ let ANALYTICS_DATA = await generateAnalytics();
                         this.petalSlots[t] && (this.petalSlots[t].destroy(), this.petalSlots[t].define(l, 0))
                     }
                     update() {
-                        if (this.health.isDead)
-                            for (var t of this.petalSlots)
-                                if (0 < t.config.tiers[t.rarity].deathDefying?.duration && t.petals.some(t => t && !t.health.isDead)) {
-                                    this.health.health = Math.min(t.config.tiers[t.rarity].deathDefying.health * this.health.maxHealth, this.health.maxHealth), t.petals.forEach(t => t?.destroy()), this.health.invulnerable || (this.health.invulnerable = !0, setTimeout(() => this.health.invulnerable = !1, 1e3 * t.config.tiers[t.rarity].deathDefying.duration));
-                                    break
-                                } 0 < this.health.shield && this.health.deteriorateShield(), this.velocity.x += Math.cos(this.moveAngle) * this.moveStrength, this.velocity.y += Math.sin(this.moveAngle) * this.moveStrength, this.bindToRoom(), this.facing = this.moveAngle, super.update(), this.health.lastDamaged + 15e3 < Date.now() && (this.health.health = Math.min(this.health.maxHealth, this.health.health + .0025 * this.health.maxHealth))
+                        0 < this.health.shield && this.health.deteriorateShield(), this.velocity.x += Math.cos(this.moveAngle) * this.moveStrength, this.velocity.y += Math.sin(this.moveAngle) * this.moveStrength, this.bindToRoom(), this.facing = this.moveAngle, super.update(), this.health.lastDamaged + 15e3 < Date.now() && (this.health.health = Math.min(this.health.maxHealth, this.health.health + .0025 * this.health.maxHealth))
                     }
                     collide() {
                         super.collide(), this.collideTerrain();
@@ -2287,24 +2282,28 @@ let ANALYTICS_DATA = await generateAnalytics();
                     }
                     destroy() {
                         if (this.petalSlots.forEach(t => t.destroy()), super.destroy(), null !== this.client) {
-                            let t = this.getTopDamagers(10),
-                                e = [],
-                                i = {},
-                                n = this.petalSlots.reduce((t, e) => e.config === l ? t : t + Math.pow(e.rarity + 1, 3), 0);
-                            this.client.addXP(.1 * -Math.random() * this.client.xp), t.forEach(t => {
-                                if (t.type === s.wv.PLAYER && (e.push(t.name), null !== t.clientID)) {
-                                    let e = o.A.clients.get(t.clientID);
-                                    e && e.addXP(n)
-                                }
-                                t.type === s.wv.MOB && (i[t.name] = (i[t.name] || 0) + 1)
+                            !this.health.isDead || this.client instanceof y || o.A.corpses.set(this.client.id, {
+                                id: this.id,
+                                client: this.client,
+                                team: this.team,
+                                x: this.x,
+                                y: this.y,
+                                size: this.size
                             });
-                            var r = [...e, ...Object.entries(i).map(([t, e]) => (1 === e ? "a" : e) + " " + (1 < e ? a.TH(t) : t))];
-                            let h = "You were killed by ";
-                            h += 0 < r.length ? r.slice(0, -1).join(", ") + (1 < r.length ? " and " : "") + r[r.length - 1] : '"the game"', this.client.talk(s.de.DEATH, h), this.client.body = null, o.A.alivePlayers = o.A.alivePlayers.filter(t => t.id !== this.client.id)
+                            let t = this.getTopDamagers(10),
+                                e = this.petalSlots.reduce((t, e) => e.config === l ? t : t + Math.pow(e.rarity + 1, 3), 0),
+                                i = (this.client.addXP(.1 * -Math.random() * this.client.xp), {});
+                            this.getTopDamagers(1 / 0).forEach(t => {
+                                i[t.name] = (i[t.name] || 0) + t.damage
+                            });
+                            var a = Object.keys(i).sort((t, e) => i[e] - i[t])[0] ?? "the game";
+                            t.forEach(t => {
+                                t.type === s.wv.PLAYER && null !== t.clientID && (t = o.A.clients.get(t.clientID)) && t.addXP(e)
+                            }), this.client.talk(s.de.DEATH, a), this.client.body = null, o.A.alivePlayers = o.A.alivePlayers.filter(t => t.id !== this.client.id)
                         }
                     }
                 }
-                class f {
+                class y {
                     constructor(t) {
                         this.id = t, this.body = null, this.camera = {
                             lightingBoost: 1
@@ -2343,13 +2342,13 @@ let ANALYTICS_DATA = await generateAnalytics();
                         return t
                     }
                 }
-                class y extends m {
+                class f extends m {
                     static names = ["Abe", "Abraham", "Adam", "Adrian", "Al", "Alan", "Albert", "Alex", "Alexander", "Alfred", "Allan", "Allen", "Alvin", "Andre", "Andrew", "Andy", "Anthony", "Antonio", "Archie", "Arnold", "Arthur", "Austin", "Barry", "Ben", "Benjamin", "Bernard", "Bill", "Billy", "Bob", "Bobby", "Brad", "Bradley", "Brandon", "Brent", "Brett", "Brian", "Bruce", "Bryan", "Calvin", "Carl", "Cary", "Casey", "Cecil", "Chad", "Charles", "Charlie", "Chester", "Chris", "Christian", "Christopher", "Chuck", "Clarence", "Clifford", "Clint", "Clyde", "Cody", "Colin", "Corey", "Craig", "Curtis", "Dale", "Dan", "Daniel", "Danny", "Darrell", "Darren", "Dave", "David", "Dean", "Dennis", "Derek", "Derrick", "Don", "Donald", "Doug", "Douglas", "Duane", "Dustin", "Dwayne", "Dwight", "Dylan", "Earl", "Ed", "Eddie", "Edgar", "Edward", "Edwin", "Eli", "Eric", "Ernest", "Eugene", "Evan", "Floyd", "Francis", "Frank", "Franklin", "Fred", "Freddie", "Gabriel", "Garry", "Gary", "Gene", "Geoffrey", "George", "Gerald", "Gilbert", "Glen", "Glenn", "Gordon", "Greg", "Gregory", "Guy", "Harold", "Harry", "Harvey", "Henry", "Herbert", "Homer", "Horace", "Howard", "Hugh", "Ian", "Ira", "Isaac", "Jack", "Jacob", "Jake", "James", "Jamie", "Jason", "Jay", "Jeff", "Jeffery", "Jeffrey", "Jeremiah", "Jeremy", "Jerome", "Jerry", "Jesse", "Jim", "Jimmy", "Joe", "Joel", "John", "Johnny", "Jon", "Jonathan", "Jordan", "Jose", "Joseph", "Josh", "Joshua", "Juan", "Julian", "Justin", "Karl", "Keith", "Ken", "Kenneth", "Kenny", "Kent", "Kevin", "Kirk", "Kurt", "Kyle", "Lance", "Larry", "Lawrence", "Lee", "Leo", "Leon", "Leonard", "Leroy", "Leslie", "Lewis", "Lloyd", "Lonnie", "Louis", "Lucas", "Luther", "Marc", "Marcus", "Mario", "Marion", "Mark", "Marshall", "Martin", "Marvin", "Matt", "Matthew", "Maurice", "Max", "Melvin", "Michael", "Micheal", "Mike", "Mitchell", "Nathan", "Nathaniel", "Neil", "Nelson", "Nicholas", "Norman", "Oliver", "Oscar", "Otis", "Patrick", "Paul", "Perry", "Peter", "Phil", "Philip", "Phillip", "Ralph", "Randall", "Randy", "Ray", "Raymond", "Reginald", "Rex", "Richard", "Rick", "Rickey", "Ricky", "Robert", "Rodney", "Roger", "Ron", "Ronald", "Ronnie", "Ross", "Roy", "Russell", "Ryan", "Sam", "Samuel", "Scott", "Sean", "Seth", "Shane", "Shannon", "Shaun", "Shawn", "Sidney", "Stanley", "Stephen", "Steve", "Steven", "Ted", "Terry", "Theodore", "Thomas", "Tim", "Timothy", "Todd", "Tom", "Tommy", "Tony", "Tracy", "Travis", "Troy", "Tyler", "Tyrone", "Vernon", "Victor", "Vincent", "Virgil", "Wade", "Wallace", "Walter", "Warren", "Wayne", "Wesley", "Willard", "William", "Willie", "Zachary", "Zane", "Thot Clapper", "Grim Reaper", "real dev", "fake dev", "the void", "&#*!@$^*&$", "error 404", "ej", "Amara", "Lucifer", "Castiel"];
                     constructor(t = {
                         x: 0,
                         y: 0
                     }, e = 0, i = 5) {
-                        super(t), this.team = -69, this.target = null, this.targetTick = 0, this.randomMovementTick = 0, this.name = ":" + y.names[Math.floor(Math.random() * y.names.length)] + ":", this.client = new f(1024 + this.id), (this.client.body = this).client.addXP(a.UU(i) + 1), this.index = 255;
+                        super(t), this.team = -69, this.target = null, this.targetTick = 0, this.randomMovementTick = 0, this.name = ":" + f.names[Math.floor(Math.random() * f.names.length)] + ":", this.client = new y(1024 + this.id), (this.client.body = this).client.addXP(a.UU(i) + 1), this.index = 255;
                         for (let t = 0; t < this.petalSlots.length; t++) {
                             let i = Math.max(0, e - 2 * Math.random() | 0),
                                 s = n.hf(e);
@@ -2964,7 +2963,7 @@ let ANALYTICS_DATA = await generateAnalytics();
                         t.setUint32(this.id), t.setUint8(s.w6.DIE)
                     }
                 }
-                class f {
+                class y {
                     x = 0;
                     y = 0;
                     fov = 500;
@@ -3031,7 +3030,7 @@ let ANALYTICS_DATA = await generateAnalytics();
                         })
                     }
                 }
-                class y {
+                class f {
                     constructor(t) {
                         this.userId = t.userId, this.username = t.username, this.level = t.level, this.xp = t.xp, this.slots = t.slots, this.secondarySlots = t.secondarySlots, this.body = t.body, this.team = t.team, this.inventory = t.inventory, this.craftAttempts = t.craftAttempts, this.mobsKilled = t.mobsKilled, C.disconnects.set(this.userId, this), this.body && (this.body.client = null), this.timeout = setTimeout(() => {
                             C.disconnects.delete(this.userId), this.body && !this.body.health.isDead && this.body.destroy()
@@ -3040,7 +3039,7 @@ let ANALYTICS_DATA = await generateAnalytics();
                 }
                 let b = "#7eef6d",
                     w = "#ff5555";
-                class x {
+                class T {
                     static requests = new Map;
                     static declined = new Map;
                     static pairKey(t, e) {
@@ -3054,24 +3053,24 @@ let ANALYTICS_DATA = await generateAnalytics();
                     }
                     static handleCommand(t, e) {
                         var s, e = /^\/trade(?:\s+([\s\S]*))?$/i.exec(e);
-                        return !!e && ((s = performance.now()) - t.lastTradeCommand < 500 || (t.lastTradeCommand = s, x.request(t, (e[1] ?? "").trim())), !0)
+                        return !!e && ((s = performance.now()) - t.lastTradeCommand < 500 || (t.lastTradeCommand = s, T.request(t, (e[1] ?? "").trim())), !0)
                     }
                     static request(t, e) {
                         if (!e) return t.systemMessage("Usage: /trade [username]", "#ffaa00");
-                        let i = x.find(e);
+                        let i = T.find(e);
                         if (!i || i === t) return t.systemMessage("Player not found.", w);
                         if (t.trade) return t.systemMessage("You are already in a trade.", w);
                         if (i.trade) return t.systemMessage(i.username + " is busy.", w);
                         e = i.id + ">" + t.id;
-                        if (x.requests.delete(e)) return t.talk(s.de.TRADE, {
+                        if (T.requests.delete(e)) return t.talk(s.de.TRADE, {
                             request: null
-                        }), new x(i, t);
-                        e = (x.declined.get(x.pairKey(t, i)) ?? 0) - Date.now();
+                        }), new T(i, t);
+                        e = (T.declined.get(T.pairKey(t, i)) ?? 0) - Date.now();
                         if (0 < e) return t.systemMessage(`${i.username} declined your trade. Try again in ${Math.ceil(e/6e4)} min.`, w);
                         let r = t.id + ">" + i.id,
                             h = {};
-                        x.requests.set(r, h), setTimeout(() => {
-                            x.requests.get(r) === h && (x.requests.delete(r), a.A.clients.get(i.id) === i) && i.talk(s.de.TRADE, {
+                        T.requests.set(r, h), setTimeout(() => {
+                            T.requests.get(r) === h && (T.requests.delete(r), a.A.clients.get(i.id) === i) && i.talk(s.de.TRADE, {
                                 request: null
                             })
                         }, 3e4), t.systemMessage(`Trade request sent to ${i.username}.`, "#5a9fdb"), i.talk(s.de.TRADE, {
@@ -3079,11 +3078,11 @@ let ANALYTICS_DATA = await generateAnalytics();
                         })
                     }
                     static respond(t, e, i) {
-                        var e = x.find(e),
+                        var e = T.find(e),
                             n = e && e.id + ">" + t.id;
                         return t.talk(s.de.TRADE, {
                             request: null
-                        }), e && x.requests.has(n) ? i ? x.request(t, e.username) : (x.requests.delete(n), x.declined.set(x.pairKey(e, t), Date.now() + 6e5), void e.systemMessage(t.username + " declined your trade request.", w)) : t.systemMessage("That trade request has expired.", w)
+                        }), e && T.requests.has(n) ? i ? T.request(t, e.username) : (T.requests.delete(n), T.declined.set(T.pairKey(e, t), Date.now() + 6e5), void e.systemMessage(t.username + " declined your trade request.", w)) : t.systemMessage("That trade request has expired.", w)
                     }
                     static handleAction(t, e) {
                         let i;
@@ -3092,7 +3091,7 @@ let ANALYTICS_DATA = await generateAnalytics();
                         } catch {
                             return
                         }
-                        if ("accept" === i?.a || "decline" === i?.a) return x.respond(t, String(i.name ?? ""), "accept" === i.a);
+                        if ("accept" === i?.a || "decline" === i?.a) return T.respond(t, String(i.name ?? ""), "accept" === i.a);
                         t.trade?.act(t, i ?? {})
                     }
                     static leave(t) {
@@ -3203,14 +3202,14 @@ let ANALYTICS_DATA = await generateAnalytics();
                         if (!this.sides.every(t => this.covered(t))) return this.sides.forEach(t => {
                             t.ready = !1, t.client.systemMessage("One of the offers is no longer available.", w)
                         }), this.sync();
-                        x.move(t.offer, t.client, e.client), x.move(e.offer, e.client, t.client), this.close(), t.client.systemMessage(`Trade with ${e.client.username} complete.`, b), e.client.systemMessage(`Trade with ${t.client.username} complete.`, b)
+                        T.move(t.offer, t.client, e.client), T.move(e.offer, e.client, t.client), this.close(), t.client.systemMessage(`Trade with ${e.client.username} complete.`, b), e.client.systemMessage(`Trade with ${t.client.username} complete.`, b)
                     }
                 }
                 class C {
                     static clients = new Map;
                     static disconnects = new Map;
                     constructor(t, e, i = 0) {
-                        this.id = t, this.verified = !1, this.username = "unknown", this.userId = e, this.nameColor = ["#FFFFFF", "#D85555"][+i], this.masterPermissions = +i, this.inventory = {}, this.craftAttempts = {}, this.handlingCraft = !1, this.mobsKilled = {}, this.mobsKilledDirty = !0, this.lastMobsKilledSent = 0, this.camera = new f, this.lastSentInventory = {}, this.body = null, a.A.clients.set(t, this), console.log(`Client ${t} connected`), this.team = !1, a.A.isTDM && (this.team = 0) < a.A.teamCount && (this.team = (this.id - 1) % a.A.teamCount + 1), this.slots = new Array(5).fill(null).map(() => ({
+                        this.id = t, this.verified = !1, this.username = "unknown", this.userId = e, this.nameColor = ["#FFFFFF", "#D85555"][+i], this.masterPermissions = +i, this.inventory = {}, this.craftAttempts = {}, this.handlingCraft = !1, this.mobsKilled = {}, this.mobsKilledDirty = !0, this.lastMobsKilledSent = 0, this.camera = new y, this.lastSentInventory = {}, this.body = null, a.A.clients.set(t, this), console.log(`Client ${t} connected`), this.team = !1, a.A.isTDM && (this.team = 0) < a.A.teamCount && (this.team = (this.id - 1) % a.A.teamCount + 1), this.slots = new Array(5).fill(null).map(() => ({
                             id: 0,
                             rarity: 0
                         })), this.slotRatios = new Array(5).fill(0).map(() => 0), this.secondarySlots = new Array(5).fill(null).map(() => null), this.level = 1, this.xp = 1, this.lastChat = 0, this.squad = null, this.lastSquadCommand = 0, this.frownyMessages = 0, this.trade = null, this.lastTradeCommand = 0
@@ -3278,16 +3277,13 @@ let ANALYTICS_DATA = await generateAnalytics();
                                 var e = C.disconnects.get(this.userId);
                                 e && (this.level = e.level, this.xp = e.xp, this.slots = e.slots, this.secondarySlots = e.secondarySlots, this.team = e.team, this.inventory = e.inventory, this.craftAttempts = e.craftAttempts, this.mobsKilled = e.mobsKilled ?? {}, this.mobsKilledDirty = !0, this.addXP(0), e.body && (this.body = e.body, this.body.client = this), clearTimeout(e.timeout), C.disconnects.delete(this.userId), console.log(`Client ${this.id} reconnected as ` + this.username)), a.A.playerCount++, a.A.useCraftingProtocol && this.talk(s.de.CRAFT_INIT);
                                 break;
+                            case s.fh.SUICIDE:
+                                this.verified && this.body && !this.body.health.isDead && (this.body.health.health = 0, this.body.health.lastDamaged = Date.now());
+                                break;
                             case s.fh.SPAWN:
-                                if (this.verified) {
-                                    if (!this.body || this.body.health.isDead) {
-                                        this.body = new n.ai(a.A.getPlayerSpawn(this)), this.body.name = this.username, this.body.nameColor = this.nameColor, (this.body.client = this).body.health.set(this.healthAdjustement), this.body.damage = this.bodyDamageAdjustment, this.addXP(0), this.body.initSlots(this.slots.length);
-                                        for (let t = 0; t < this.slots.length; t++) this.slots[t] && this.body.setSlot(t, this.slots[t].id, this.slots[t].rarity);
-                                        this.body.spawnInvincibility = !0, setTimeout(() => {
-                                            this.body && (this.body.spawnInvincibility = !1)
-                                        }, 2e3), a.A.isTDM && (this.body.team = -this.team), l.A.applyTeam(this), a.A.alivePlayers.push(this)
-                                    }
-                                } else this.kick("Not verified");
+                                this.verified ? this.body && !this.body.health.isDead || (this.spawn(a.A.getPlayerSpawn(this)), this.body.spawnInvincibility = !0, setTimeout(() => {
+                                    this.body && (this.body.spawnInvincibility = !1)
+                                }, 2e3)) : this.kick("Not verified");
                                 break;
                             case s.fh.INPUTS: {
                                 if (!this.verified) return void this.kick("Not verified");
@@ -3509,7 +3505,7 @@ let ANALYTICS_DATA = await generateAnalytics();
                                     if (!this.squad) return this.systemMessage("You are not in any squad.", "#ff5555");
                                     if (!s) return this.systemMessage("Usage: /squad [msg]", "#ffaa00");
                                     e = s, i = !0
-                                } else if (l.A.handleCommand(this, e) || x.handleCommand(this, e)) return;
+                                } else if (l.A.handleCommand(this, e) || T.handleCommand(this, e)) return;
                                 if ("/title" === e || e.startsWith("/title ")) {
                                     if (this.masterPermissions < 2) return this.systemMessage("You are not allowed to run this command.", "#ff5555");
                                     let t = e.slice(6).trim();
@@ -3529,7 +3525,7 @@ let ANALYTICS_DATA = await generateAnalytics();
                             break;
                             case s.fh.TRADE_ACTION:
                                 if (!this.verified) return this.kick("Not verified");
-                                x.handleAction(this, t.getStringUTF8());
+                                T.handleAction(this, t.getStringUTF8());
                                 break;
                             case s.fh.CRAFT_REQUEST:
                                 if (!a.A.useCraftingProtocol) return this.systemMessage("Error: This lobby has crafting disabled!", r.Tj.legendary);
@@ -3601,10 +3597,18 @@ let ANALYTICS_DATA = await generateAnalytics();
                         a.A.router.postMessage(i.build())
                     }
                     onClose() {
-                        x.leave(this), l.A.leave(this, !0), this.verified ? (console.log(`Client ${this.id} (${this.username}) disconnected.`), new y(this), this.body?.destroy()) : console.log(`Client ${this.id} disconnected`), a.A.alivePlayers = a.A.alivePlayers.filter(t => t.id !== this.id), a.A.playerCount = Math.max(0, a.A.playerCount - 1), a.A.clients.delete(this.id)
+                        T.leave(this), l.A.leave(this, !0), this.verified ? (console.log(`Client ${this.id} (${this.username}) disconnected.`), new f(this), this.body?.destroy()) : console.log(`Client ${this.id} disconnected`), a.A.alivePlayers = a.A.alivePlayers.filter(t => t.id !== this.id), a.A.corpses.delete(this.id), a.A.playerCount = Math.max(0, a.A.playerCount - 1), a.A.clients.delete(this.id)
                     }
                     terminate() {
                         a.A.router.postMessage(new Uint8Array([s.jU.CLOSE_CLIENT, this.id]))
+                    }
+                    spawn(t) {
+                        a.A.corpses.delete(this.id), this.body = new n.ai(t), this.body.name = this.username, this.body.nameColor = this.nameColor, (this.body.client = this).body.health.set(this.healthAdjustement), this.body.damage = this.bodyDamageAdjustment, this.addXP(0), this.body.initSlots(this.slots.length);
+                        for (let t = 0; t < this.slots.length; t++) this.slots[t] && this.body.setSlot(t, this.slots[t].id, this.slots[t].rarity);
+                        a.A.isTDM && (this.body.team = -this.team), l.A.applyTeam(this), a.A.alivePlayers.push(this)
+                    }
+                    revive(t, e) {
+                        this.spawn(t), this.body.health.health = this.body.health.maxHealth * e, this.talk(s.de.REVIVE)
                     }
                     syncBodySlot(t) {
                         var e;
@@ -3636,7 +3640,9 @@ let ANALYTICS_DATA = await generateAnalytics();
                             } else t.setUint8(0);
                             t.setUint8(a.A.alivePlayers.length);
                             for (let e of a.A.alivePlayers) t.setUint8(e.team), t.setUint8(e.highestRarity), t.setFloat32(e.xp / 1e4), t.setStringUTF8(e.username);
-                            if (t.setUint8(a.A.playerCount), t.setUint16(this.level), t.setFloat32(this.levelProgress), o.cK.forEach(e => {
+                            t.setUint8(a.A.playerCount), t.setUint8(a.A.corpses.size);
+                            for (let e of a.A.corpses.values()) t.setUint32(e.id), t.setFloat32(e.x), t.setFloat32(e.y), t.setFloat32(e.size), t.setUint8(Math.min(255, Math.max(0, e.team < 0 ? -e.team : 0)));
+                            if (t.setUint16(this.level), t.setFloat32(this.levelProgress), o.cK.forEach(e => {
                                     this.lastSentInventory[e.name] ??= {};
                                     let i = this.inventory[e.name],
                                         s = [];
@@ -4511,7 +4517,7 @@ let ANALYTICS_DATA = await generateAnalytics();
                     }, {
                         multiplier: .5,
                         duration: 5
-                    }).setHuddles(1).setDescription("A tome of ancient spells. It's said to be able to focus the power of a fallen Demon."), new s.lm("Deity", 0, 50, 50).setSize(1.15).setMulti(3, !0).setHealSpit(10, 1e3, 5).setConstantHeal(1e3).setExtraHealth(1e4).setEnemySpeedMultiplier(.1, 10).setDamageReduction(.2).setExtraRadians(.01).setExtraRange(1.05).setExtraVision(5).setPoison(5, 10).setSpeedMultiplier(1.05).setWingMovement(1).setLightning([5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 10], 512, 128).setDescription("A petal that channels the power of all that came before."), new s.lm("Lightning", 22.5, 1e-15, 5).setLightning([3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 9], 256, 7).setDescription("Shockingly shocking!"), new s.lm("Powder", 16.875, 3, 5).setSize(1.65).setSpeedMultiplier(1.03).setHuddles(1).setDescription("This special cocaine will make you go fast!"), new s.lm("Ant Egg", 56.25, 25, 1).setSize(1.1).setMulti(4, !1).setHuddles(1).setDescription("A petal that spawns ants. They'll help you out!"), new s.lm("Yucca", 33.75, 8, 6).setSize(1.2).setConstantHeal(7.5, !0).setDescription("A strange leaf that heals you but only when you're in defensive mode."), new s.lm("Magnet", 45, 9, 6).setSize(1.55).setExtraPickupRange(125).setAttractsLightning(1).setHuddles(1).setDescription("This petal's magnetic field will attract nearby items. Does not stack."), new s.lm("Amulet", 0, 0, 0).setMulti(0, !1).setWearable(s.DQ.AMULET).setDamageReflection(.175, .275).setDescription("What an oddity! It's said to reflect a portion of incoming conventional damage. Does not stack."), new s.lm("Jelly", 23, 9, 7).setDensity(20).setDescription("Super bouncy! Knocks all your enemies around. Very fun to use and cause problems with."), new s.lm("Yggdrasil", 1012.5, 1 / 0, 0).setDeathDefying(.15, 2.5).setHuddles(1).setPhases(1).setDescription("The tree of life. If you were to die with this petal alive, you'd be revived with a portion of your health."), new s.lm("Glass", 45, 1e-15, 2.5).setPhases(1).setDescription("A shard of glass that phases through enemies."), new s.lm("Dandelion", 22.5, 10, 8).setMulti(2, !1).setSize(1.4).setLaunchable(.575, 35).setEnemySpeedMultiplier(.65, 6).setDescription("A paralyzing force."), new s.lm("Sponge", 33.75, 24, 0).setSize(4 / 3).setHuddles(1).setAbsorbsDamage(35, [67.5, 67.5, 67.5, 90, 90, 90, 112.5, 112.5, 112.5, 135, 157.5, 180]).setDescription("It absorbs conventional damage done to your flower. If incoming damage is too great, you will suffer all of the damage the sponge has contained at once."), new s.lm("Pearl", 45, 23, 6.5).setSize(2).setPlaceDown(1).setDescription("A pearl that can be placed on the ground. You can call it back to you at any time."), new s.lm("Shell", 33.75, 13, 6).setSize(1.5).setShield(12.5).setHuddles(1).setDescription("A shell that provides extra protection through a shield."), new s.lm("Bubble", 11.25, 1e-15, 1e-15).setSize(1.3).setBoost([5, 7, 11, 15, 20, 25, 30, 35, 40, 45, 50, 55].map(t => 2 * t | 0), [1, .9, .8, .7, .6, .5, .5, .4, .3, .2, .1, .1].map(t => 22.5 * t | 0)).setDescription("It will boost you when you pop it."), new s.lm("Air", 0, 0, 0).setMulti(0, !1).setWearable(s.DQ.AIR).setExtraSize(3).setDescription("Literally nothing at all, but it puffs you up."), new s.lm("Starfish", 33.75, 9, 11).setSize(1.4).setConstantHeal(9, !1, .7).setDescription("A leg of a starfish. It will heal you quite effectively while you are under 70% health."), new s.lm("Fang", 28.125, 8, 10).setSize(1.15).setHealBack([.2, .25, .3, .35, .4, .45, -.5, .55, .6, .65, .7, .75]).setDescription("The fang of a dangerous Leech. It will heal back the damage it causes."), new s.lm("Goo", 39.375, 10, 10).setSize(1.3).setPoison(2, 5).setEnemySpeedMultiplier(.7, 5).setLaunchable(1, 35).setDescription("This sticky goo isn't good for you..."), new s.lm("Maggot Poo", 22.5, 5, 5.5).setSize(1.3).setDamageReflection(.05).setLaunchable(0, 75).setDescription("A steaming pile of shi- I mean, poo."), new s.lm("Lightbulb", 22.5, 10, 10).setSize(1.4).setAttractsAggro(1).setHuddles(1).setLighting(1).setDescription("Mobs will prioritize your shiny bulb when in use. The priority increases with each rarity, and stacks with itself."), new s.lm("Battery", 50.625, 1e-15, 0).setPhases(1).setSize(1.34).setLightning(4, 256, 5, [2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7], !0).setDescription("A battery that can release electric charges when its parent is hit."), new s.lm("Dust", 16.875, 6, 7.5).setMulti(3, !0).setLaunchable(.7, 55).setDensity(1.5).setDescription("A cloud of dust that can be launched at enemies."), new s.lm("Armor", 0, 0, 0).setMulti(0, !1).setWearable(s.DQ.ARMOR).setExtraHealth(-10).setDamageReduction(.25).setDescription("This petal greatly protects you, but at a cost..."), new s.lm("Wasp Missile.projectile", 2250, 4, 4).setPoison(2, 8).setDescription("[object null object]"), new s.lm("Shrub", 33.75, 15, 6).setSize(1.2).setExtraHealth(15).setPoison(3, 2).setDescription("Extra HP with a bonus: poison!"), new s.lm("projectile.grape", 2250, 1, 4).setPoison(.75, 6).setDescription("[object null object]"), new s.lm("Grapes", 33.75, 15, 10).setSize(1.15).setPoison(7.5, 5).setDescription("With an added bonus: Poison!"), new s.lm("Lantern", 45, 5, 5).setHuddles(1).setDescription("This fragile lantern shines so bright...").setLighting(3), new s.lm("web.player.launched", 2250, 1e5, 0).setSize(30).setEnemySpeedMultiplier(.334, .05).setIgnoreWalls(1).setDescription("[object null object]"), new s.lm("Branch", 67.5, 10, 10).setSize(1.5).setHuddles(1).setMulti(2, !1).setDescription("A fragile branch from the Wilt."), new s.lm("Leech Egg", 45, 25, 1).setSize(1.5).setHuddles(1).setDescription("Summons leeches to help protect you!"), new s.lm("Hornet Egg", 45, 25, 1).setSize(1.5).setMulti(2, !1).setHuddles(1).setDescription("Hey wait a minute... This isn't a Beetle Egg!"), new s.lm("Candy", 22.5, 5, 5).setSize(.9).setMulti(5, !0).setDescription("Ooh, tasty!"), new s.lm("Claw", 45, .25, 8).setExtraDamage(.75, 1, 7.5).setDescription("Sharp against the strong, weak against the weak."), new s.lm("Bullet.projectile", 1e3, 12, 2).setDescription("[object null object]"), new s.lm("Square Egg", 45, 50, 1).setSize(1.2).setHuddles(1).setDescription("This isn't from this world..."), new s.lm("Triangle Egg", 67.5, 100, 2).setSize(1.5).setHuddles(1).setDescription("This isn't from this world..."), new s.lm("Pentagon Egg", 90, 200, 4).setSize(1.8).setHuddles(1).setDescription("This isn't from this world..."), new s.lm("Jericho Flower", 22.5, 11.25, 12).setSize(1.2).setConstantHeal(5.5).setDescription("The rumored leaf of ressurection. A scam, though, as it only heals.").setDrawing((new s.H1).addAction("beginPath").addAction("moveTo", -1.2, 0).addAction("quadraticCurveTo", -1.25, -.45, -.8, -.55).addAction("quadraticCurveTo", -.35, -1.05, .1, -.65).addAction("quadraticCurveTo", .65, -.75, 1.2, 0).addAction("quadraticCurveTo", .65, .75, .1, .65).addAction("quadraticCurveTo", -.35, 1.05, -.8, .55).addAction("quadraticCurveTo", -1.25, .45, -1.2, 0).addAction("closePath").addAction("fill", "#55B94A").addAction("beginPath").addAction("moveTo", -1.2, 0).addAction("quadraticCurveTo", -1.25, -.45, -.8, -.55).addAction("quadraticCurveTo", -.35, -1.05, .1, -.65).addAction("quadraticCurveTo", .65, -.75, 1.2, 0).addAction("quadraticCurveTo", .65, .75, .1, .65).addAction("quadraticCurveTo", -.35, 1.05, -.8, .55).addAction("quadraticCurveTo", -1.25, .45, -1.2, 0).addAction("closePath").addAction("stroke", "#286B25", .12, 0).addAction("beginPath").addAction("moveTo", -1.05, 0).addAction("quadraticCurveTo", 0, .05, .9, 0).addAction("stroke", "#1A7915", .07, 0).addAction("beginPath").addAction("moveTo", -.55, 0).addAction("lineTo", -.75, -.4).addAction("moveTo", -.05, 0).addAction("lineTo", -.15, -.5).addAction("moveTo", .45, 0).addAction("lineTo", .65, -.4).addAction("stroke", "#51D54A", .045, 0).addAction("beginPath").addAction("moveTo", -.55, 0).addAction("lineTo", -.75, .4).addAction("moveTo", -.05, 0).addAction("lineTo", -.15, .5).addAction("moveTo", .45, 0).addAction("lineTo", .65, .4).addAction("stroke", "#51D54A", .045, 0)), new s.lm("Holy Wing", 33.75, 10, 15).setSize(1.6).setWingMovement(!0).setDescription("The wing of the heavenly guard.").setDrawing((new s.H1).addAction("rotate", 45).addAction("beginPath").addAction("arc", 0, 0, 1, -.63, 3.7699).addAction("quadraticCurveTo", 0, .6, .77, -.63).addAction("closePath").addAction("paint", "#FFF1A8", .25, .25)), new s.lm("Holy Corn", 112.5, 225, 4).setSize(1.6).setDescription("corn. tanky, now heavenly.").setDrawing((new s.H1).addAction("beginPath").addAction("moveTo", .85, .85).addAction("quadraticCurveTo", 1.3, 0, .85, -.85).addAction("bezierCurveTo", .55, -1.3, -.05, -.95, -.9, -.55).addAction("quadraticCurveTo", -.1, 0, -.9, .55).addAction("bezierCurveTo", -.05, .95, .55, 1.3, .85, .85).addAction("closePath").addAction("paint", "#FFF0A6", .25, .25)), new s.lm("Holy Rice", 1.125, 1, .5).setSize(6).setDescription("Impeccable recharge time. awesome shield.").setDrawing((new s.H1).addAction("rotate", 45).addAction("beginPath").addAction("moveTo", -.7, .1).addAction("quadraticCurveTo", 0, -.4, .7, .1).addAction("stroke", "#FFF0A6", .4, 0)), new s.lm("Holy Light", 5.625, 6.5, 17).setMulti([1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 7, 7], 0, !0).setDescription("A hollow, holy light that recharges quickly.").setDrawing((new s.H1).addAction("beginPath").addAction("arc", 0, 0, .5, 0, 6.2832).addAction("closePath").addAction("paint", "#FFECA1", .2, .2).addAction("beginPath").addAction("arc", 0, 0, .25, 0, 6.2832).addAction("closePath").addAction("paint", "#B58A27", .15, .15)), new s.lm("Devil's Horn", 56.25, 3, 40).setMulti([1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2], 0, !0).setDescription("A wicked, curved horn from the depths of hell.").setDrawing((new s.H1).addAction("beginPath").addAction("moveTo", 0, 0).addAction("bezierCurveTo", .2, -2.8, 3.6, -3.1, 3, -1).addAction("lineTo", 3, 1).addAction("bezierCurveTo", 3.8, -2.2, .4, -1.5, 0, 0).addAction("closePath").addAction("fill", "#8736B5").addAction("stroke", "#45145F", .225, 0)), new s.lm("Demon Shard", 22.5, 10, 10).setHealBack([.05, .1, .15, .2, .25, .3, .35, .4, .45, .5, .55, .6, .65, .7, .75, .8, , 85, .9, .95, 1, 1.1, 1.2, 1.3, 1.4, 1.5]).setDescription("A cursed shard that steals life from anything it strikes.").setDrawing((new s.H1).addAction("beginPath").addAction("moveTo", -.2, -1.8).addAction("lineTo", 1.2, -1.1).addAction("lineTo", 1.7, .3).addAction("lineTo", .5, 1.7).addAction("lineTo", -1.2, 1.2).addAction("lineTo", -1.7, -.3).addAction("closePath").addAction("fill", "#9B285C").addAction("beginPath").addAction("moveTo", -.2, -1.8).addAction("lineTo", -.8, -.5).addAction("lineTo", .3, 0).addAction("lineTo", .5, -.9).addAction("closePath").addAction("fill", "#A83265").addAction("beginPath").addAction("moveTo", -.2, -1.8).addAction("lineTo", 1.2, -1.1).addAction("lineTo", .5, -.9).addAction("lineTo", .3, 0).addAction("closePath").addAction("fill", "#A12B60").addAction("beginPath").addAction("moveTo", 1.2, -1.1).addAction("lineTo", 1.7, .3).addAction("lineTo", .3, 0).addAction("lineTo", .5, -.9).addAction("closePath").addAction("fill", "#942454").addAction("beginPath").addAction("moveTo", 1.7, .3).addAction("lineTo", .5, 1.7).addAction("lineTo", .3, 0).addAction("closePath").addAction("fill", "#A32B60").addAction("beginPath").addAction("moveTo", .5, 1.7).addAction("lineTo", -1.2, 1.2).addAction("lineTo", -.8, -.5).addAction("lineTo", .3, 0).addAction("closePath").addAction("fill", "#9E2A5D").addAction("beginPath").addAction("moveTo", -1.2, 1.2).addAction("lineTo", -1.7, -.3).addAction("lineTo", -.8, -.5).addAction("closePath").addAction("fill", "#962656").addAction("beginPath").addAction("moveTo", -.2, -1.8).addAction("lineTo", 1.2, -1.1).addAction("lineTo", 1.7, .3).addAction("lineTo", .5, 1.7).addAction("lineTo", -1.2, 1.2).addAction("lineTo", -1.7, -.3).addAction("closePath").addAction("stroke", "#48132F", .2, 0)), new s.lm("Halo", 45, 5, 5).setHealing(15).setHuddles(1).setDescription("The Halo of an Angel. It is said to act as a source of healing.").setDrawing((new s.H1).addAction("beginPath").addAction("arc", 0, 0, .65, 0, 6.2832).addAction("closePath").addAction("paint", "#FFD84D", .2, .2).addAction("beginPath").addAction("arc", 0, 0, .38, 0, 6.2832).addAction("closePath").addAction("paint", "#B58A27", .15, .15)), new s.lm("Flying Curse", 33.75, 15, 10).setSize(1.3).setWingMovement(!0).setPoison(12.5, 5).setDescription("A cursed wing that returns like a boomerang, poisoning anything it strikes.").setDrawing((new s.H1).addAction("rotate", 45).addAction("beginPath").addAction("arc", 0, 0, 1, -.63, 3.7699).addAction("quadraticCurveTo", 0, .6, .77, -.63).addAction("closePath").addAction("paint", "#9d1093", .25, .25)), new s.lm("Golden Leaf", 22.5, 10, 0).setReloadReduction(1, 1).setDescription("A golden leaf that reduces the reload time of all equipped petals.").setDrawing((new s.H1).addAction("beginPath").addAction("moveTo", -.6609, .4525).addAction("quadraticCurveTo", -.2989, .6336, .1536, .5431).addAction("quadraticCurveTo", .5157, .4525, .7872, .2715).addAction("quadraticCurveTo", 1.104, .0453, .8777, -.181).addAction("quadraticCurveTo", .6062, -.4525, .1536, -.5431).addAction("quadraticCurveTo", -.2989, -.6336, -.7062, -.4073).addAction("quadraticCurveTo", -1.2493, .0453, -.6609, .4525).addAction("closePath").addAction("fill", "#edf81e").addAction("stroke", "#bfbf4d", .2, 0).addAction("beginPath").addAction("moveTo", .6, 0).addAction("quadraticCurveTo", 0, .1, -.6, 0).addAction("moveTo", -1, 0).addAction("quadraticCurveTo", -1.3, -.05, -1.35, -.1).addAction("stroke", "#b4b750", .2, 0).addAction("closePath")), new s.lm("Golden Berry", 22.5, 1, 1).setHuddles(1).setSpeedMultiplier(1.04).setSize(1).setDescription("A little golden berry. Heaven's cocaine.").setDrawing((new s.H1).addAction("beginPath").addAction("moveTo", 0, -.9).addAction("bezierCurveTo", .8, -.9, 1, -.2, .85, .45).addAction("bezierCurveTo", .7, 1.1, -.7, 1.1, -.85, .45).addAction("bezierCurveTo", -1, -.2, -.8, -.9, 0, -.9).addAction("closePath").addAction("fill", "#F2C94C").addAction("stroke", "#A87922", .15, 0).addAction("beginPath").addAction("moveTo", 0, -.85).addAction("lineTo", .12, -1.3).addAction("stroke", "#795126", .18, 0).addAction("beginPath").addAction("moveTo", .08, -1.15).addAction("quadraticCurveTo", .65, -1.55, .85, -1.05).addAction("quadraticCurveTo", .45, -.9, .08, -1.15).addAction("closePath").addAction("fill", "#E8C84A").addAction("stroke", "#A87922", .12, 0)), new s.lm("Beetle Shell", 45, 5, 5).setExtraHealth(45).setSize(1.2).setDescription("A tough, gold3n beetle shell.").setDrawing((new s.H1).addAction("beginPath").addAction("moveTo", 0, -1).addAction("bezierCurveTo", .8, -1, 1.05, -.35, .95, .4).addAction("bezierCurveTo", .85, 1, .35, 1.15, 0, 1.15).addAction("bezierCurveTo", -.35, 1.15, -.85, 1, -.95, .4).addAction("bezierCurveTo", -1.05, -.35, -.8, -1, 0, -1).addAction("closePath").addAction("fill", "#E5B52F").addAction("stroke", "#805719", .16, 0).addAction("beginPath").addAction("moveTo", -.08, -.85).addAction("bezierCurveTo", -.65, -.85, -.85, -.2, -.75, .4).addAction("bezierCurveTo", -.6, .8, -.3, .95, -.08, .95).addAction("closePath").addAction("fill", "#F5D66B").addAction("beginPath").addAction("moveTo", .08, -.85).addAction("bezierCurveTo", .65, -.85, .85, -.2, .75, .4).addAction("bezierCurveTo", .6, .8, .3, .95, .08, .95).addAction("closePath").addAction("fill", "#C99520").addAction("beginPath").addAction("moveTo", 0, -.95).addAction("lineTo", 0, 1.05).addAction("stroke", "#805719", .12, 0)), new s.lm("Crystal", 112.5, 1, 50).setSize(1.2).setDescription("A fragile crystal with devastating power.").setDrawing((new s.H1).addAction("beginPath").addAction("moveTo", 0, -1.3).addAction("lineTo", .85, -.55).addAction("lineTo", .75, .75).addAction("lineTo", 0, 1.2).addAction("lineTo", -.75, .75).addAction("lineTo", -.85, -.55).addAction("closePath").addAction("fill", "#A9DDF5").addAction("stroke", "#527F9B", .15, 0).addAction("beginPath").addAction("moveTo", 0, -1.3).addAction("lineTo", 0, 1.2).addAction("lineTo", -.75, .75).addAction("lineTo", -.85, -.55).addAction("closePath").addAction("fill", "#D9F3FF").addAction("beginPath").addAction("moveTo", 0, -1.3).addAction("lineTo", .85, -.55).addAction("lineTo", .75, .75).addAction("lineTo", 0, 1.2).addAction("closePath").addAction("fill", "#83C5E8")), new s.lm("Golden Mandible", 22.5, 15, 5).setDescription("The jaws of a beetle. stacks damage with itself.").setDrawing((new s.H1).addAction("beginPath").addAction("moveTo", -2.79, -3.6).addAction("quadraticCurveTo", -2.55, -2.75, -1.65, -2.28).addAction("lineTo", -2.31, -1.2).addAction("lineTo", -.57, -1.5).addAction("quadraticCurveTo", -.36, -1.35, -.33, -1.14).addAction("quadraticCurveTo", -.8, -.9, -1.17, -.54).addAction("quadraticCurveTo", -1.25, -.35, -1.17, -.18).addAction("quadraticCurveTo", -.65, -.15, .15, -.06).addAction("quadraticCurveTo", .75, .15, .93, .72).addAction("quadraticCurveTo", 1.05, 1.2, .75, 1.86).addAction("quadraticCurveTo", .3, 2.55, -.15, 3.06).addAction("quadraticCurveTo", -.3, 3.3, -.21, 3.54).addAction("quadraticCurveTo", .45, 3.75, 1.29, 3.6).addAction("quadraticCurveTo", 2.1, 3.45, 2.85, 2.58).addAction("quadraticCurveTo", 3, 1.95, 2.85, 1.32).addAction("quadraticCurveTo", 2.75, -.1, 1.83, -1.26).addAction("quadraticCurveTo", .7, -2.8, -1.65, -3.42).addAction("quadraticCurveTo", -2.35, -3.55, -2.79, -3.6).addAction("closePath").addAction("fill", "#E5AD27").addAction("stroke", "#80520B", .2, 0))],
+                    }).setHuddles(1).setDescription("A tome of ancient spells. It's said to be able to focus the power of a fallen Demon."), new s.lm("Deity", 0, 50, 50).setSize(1.15).setMulti(3, !0).setHealSpit(10, 1e3, 5).setConstantHeal(1e3).setExtraHealth(1e4).setEnemySpeedMultiplier(.1, 10).setDamageReduction(.2).setExtraRadians(.01).setExtraRange(1.05).setExtraVision(5).setPoison(5, 10).setSpeedMultiplier(1.05).setWingMovement(1).setLightning([5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 10], 512, 128).setDescription("A petal that channels the power of all that came before."), new s.lm("Lightning", 22.5, 1e-15, 5).setLightning([3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 9], 256, 7).setDescription("Shockingly shocking!"), new s.lm("Powder", 16.875, 3, 5).setSize(1.65).setSpeedMultiplier(1.03).setHuddles(1).setDescription("This special cocaine will make you go fast!"), new s.lm("Ant Egg", 56.25, 25, 1).setSize(1.1).setMulti(4, !1).setHuddles(1).setDescription("A petal that spawns ants. They'll help you out!"), new s.lm("Yucca", 33.75, 8, 6).setSize(1.2).setConstantHeal(7.5, !0).setDescription("A strange leaf that heals you but only when you're in defensive mode."), new s.lm("Magnet", 45, 9, 6).setSize(1.55).setExtraPickupRange(125).setAttractsLightning(1).setHuddles(1).setDescription("This petal's magnetic field will attract nearby items. Does not stack."), new s.lm("Amulet", 0, 0, 0).setMulti(0, !1).setWearable(s.DQ.AMULET).setDamageReflection(.175, .275).setDescription("What an oddity! It's said to reflect a portion of incoming conventional damage. Does not stack."), new s.lm("Jelly", 23, 9, 7).setDensity(20).setDescription("Super bouncy! Knocks all your enemies around. Very fun to use and cause problems with."), new s.lm("Yggdrasil", 1012.5, 10, 0).setRevive(.15, [125, 120, 115, 110, 105, 100, 95, 90, 85, 80, 75, 70, 65, 60, 55, 50, 45, 40, 35, 30, 25, 20, 15, 10, 7, 5]).setHuddles(1).setDescription("Rumored to bring pla- no. it revives players. A dead, drying leaf. Ironic."), new s.lm("Glass", 45, 1e-15, 2.5).setPhases(1).setDescription("A shard of glass that phases through enemies."), new s.lm("Dandelion", 22.5, 10, 8).setMulti(2, !1).setSize(1.4).setLaunchable(.575, 35).setEnemySpeedMultiplier(.65, 6).setDescription("A paralyzing force."), new s.lm("Sponge", 33.75, 24, 0).setSize(4 / 3).setHuddles(1).setAbsorbsDamage(35, [67.5, 67.5, 67.5, 90, 90, 90, 112.5, 112.5, 112.5, 135, 157.5, 180]).setDescription("It absorbs conventional damage done to your flower. If incoming damage is too great, you will suffer all of the damage the sponge has contained at once."), new s.lm("Pearl", 45, 23, 6.5).setSize(2).setPlaceDown(1).setDescription("A pearl that can be placed on the ground. You can call it back to you at any time."), new s.lm("Shell", 33.75, 13, 6).setSize(1.5).setShield(12.5).setHuddles(1).setDescription("A shell that provides extra protection through a shield."), new s.lm("Bubble", 11.25, 1e-15, 1e-15).setSize(1.3).setBoost([5, 7, 11, 15, 20, 25, 30, 35, 40, 45, 50, 55].map(t => 2 * t | 0), [1, .9, .8, .7, .6, .5, .5, .4, .3, .2, .1, .1].map(t => 22.5 * t | 0)).setDescription("It will boost you when you pop it."), new s.lm("Air", 0, 0, 0).setMulti(0, !1).setWearable(s.DQ.AIR).setExtraSize(3).setDescription("Literally nothing at all, but it puffs you up."), new s.lm("Starfish", 33.75, 9, 11).setSize(1.4).setConstantHeal(9, !1, .7).setDescription("A leg of a starfish. It will heal you quite effectively while you are under 70% health."), new s.lm("Fang", 28.125, 8, 10).setSize(1.15).setHealBack([.2, .25, .3, .35, .4, .45, -.5, .55, .6, .65, .7, .75]).setDescription("The fang of a dangerous Leech. It will heal back the damage it causes."), new s.lm("Goo", 39.375, 10, 10).setSize(1.3).setPoison(2, 5).setEnemySpeedMultiplier(.7, 5).setLaunchable(1, 35).setDescription("This sticky goo isn't good for you..."), new s.lm("Maggot Poo", 22.5, 5, 5.5).setSize(1.3).setDamageReflection(.05).setLaunchable(0, 75).setDescription("A steaming pile of shi- I mean, poo."), new s.lm("Lightbulb", 22.5, 10, 10).setSize(1.4).setAttractsAggro(1).setHuddles(1).setLighting(1).setDescription("Mobs will prioritize your shiny bulb when in use. The priority increases with each rarity, and stacks with itself."), new s.lm("Battery", 50.625, 1e-15, 0).setPhases(1).setSize(1.34).setLightning(4, 256, 5, [2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7], !0).setDescription("A battery that can release electric charges when its parent is hit."), new s.lm("Dust", 16.875, 6, 7.5).setMulti(3, !0).setLaunchable(.7, 55).setDensity(1.5).setDescription("A cloud of dust that can be launched at enemies."), new s.lm("Armor", 0, 0, 0).setMulti(0, !1).setWearable(s.DQ.ARMOR).setExtraHealth(-10).setDamageReduction(.25).setDescription("This petal greatly protects you, but at a cost..."), new s.lm("Wasp Missile.projectile", 2250, 4, 4).setPoison(2, 8).setDescription("[object null object]"), new s.lm("Shrub", 33.75, 15, 6).setSize(1.2).setExtraHealth(15).setPoison(3, 2).setDescription("Extra HP with a bonus: poison!"), new s.lm("projectile.grape", 2250, 1, 4).setPoison(.75, 6).setDescription("[object null object]"), new s.lm("Grapes", 33.75, 15, 10).setSize(1.15).setPoison(7.5, 5).setDescription("With an added bonus: Poison!"), new s.lm("Lantern", 45, 5, 5).setHuddles(1).setDescription("This fragile lantern shines so bright...").setLighting(3), new s.lm("web.player.launched", 2250, 1e5, 0).setSize(30).setEnemySpeedMultiplier(.334, .05).setIgnoreWalls(1).setDescription("[object null object]"), new s.lm("Branch", 67.5, 10, 10).setSize(1.5).setHuddles(1).setMulti(2, !1).setDescription("A fragile branch from the Wilt."), new s.lm("Leech Egg", 45, 25, 1).setSize(1.5).setHuddles(1).setDescription("Summons leeches to help protect you!"), new s.lm("Hornet Egg", 45, 25, 1).setSize(1.5).setMulti(2, !1).setHuddles(1).setDescription("Hey wait a minute... This isn't a Beetle Egg!"), new s.lm("Candy", 22.5, 5, 5).setSize(.9).setMulti(5, !0).setDescription("Ooh, tasty!"), new s.lm("Claw", 45, .25, 8).setExtraDamage(.75, 1, 7.5).setDescription("Sharp against the strong, weak against the weak."), new s.lm("Bullet.projectile", 1e3, 12, 2).setDescription("[object null object]"), new s.lm("Square Egg", 45, 50, 1).setSize(1.2).setHuddles(1).setDescription("This isn't from this world..."), new s.lm("Triangle Egg", 67.5, 100, 2).setSize(1.5).setHuddles(1).setDescription("This isn't from this world..."), new s.lm("Pentagon Egg", 90, 200, 4).setSize(1.8).setHuddles(1).setDescription("This isn't from this world..."), new s.lm("Jericho Flower", 22.5, 11.25, 12).setSize(1.2).setConstantHeal(5.5).setDescription("The rumored leaf of ressurection. A scam, though, as it only heals.").setDrawing((new s.H1).addAction("beginPath").addAction("moveTo", -1.2, 0).addAction("quadraticCurveTo", -1.25, -.45, -.8, -.55).addAction("quadraticCurveTo", -.35, -1.05, .1, -.65).addAction("quadraticCurveTo", .65, -.75, 1.2, 0).addAction("quadraticCurveTo", .65, .75, .1, .65).addAction("quadraticCurveTo", -.35, 1.05, -.8, .55).addAction("quadraticCurveTo", -1.25, .45, -1.2, 0).addAction("closePath").addAction("fill", "#55B94A").addAction("beginPath").addAction("moveTo", -1.2, 0).addAction("quadraticCurveTo", -1.25, -.45, -.8, -.55).addAction("quadraticCurveTo", -.35, -1.05, .1, -.65).addAction("quadraticCurveTo", .65, -.75, 1.2, 0).addAction("quadraticCurveTo", .65, .75, .1, .65).addAction("quadraticCurveTo", -.35, 1.05, -.8, .55).addAction("quadraticCurveTo", -1.25, .45, -1.2, 0).addAction("closePath").addAction("stroke", "#286B25", .12, 0).addAction("beginPath").addAction("moveTo", -1.05, 0).addAction("quadraticCurveTo", 0, .05, .9, 0).addAction("stroke", "#1A7915", .07, 0).addAction("beginPath").addAction("moveTo", -.55, 0).addAction("lineTo", -.75, -.4).addAction("moveTo", -.05, 0).addAction("lineTo", -.15, -.5).addAction("moveTo", .45, 0).addAction("lineTo", .65, -.4).addAction("stroke", "#51D54A", .045, 0).addAction("beginPath").addAction("moveTo", -.55, 0).addAction("lineTo", -.75, .4).addAction("moveTo", -.05, 0).addAction("lineTo", -.15, .5).addAction("moveTo", .45, 0).addAction("lineTo", .65, .4).addAction("stroke", "#51D54A", .045, 0)), new s.lm("Holy Wing", 33.75, 10, 15).setSize(1.6).setWingMovement(!0).setDescription("The wing of the heavenly guard.").setDrawing((new s.H1).addAction("rotate", 45).addAction("beginPath").addAction("arc", 0, 0, 1, -.63, 3.7699).addAction("quadraticCurveTo", 0, .6, .77, -.63).addAction("closePath").addAction("paint", "#FFF1A8", .25, .25)), new s.lm("Holy Corn", 112.5, 225, 4).setSize(1.6).setDescription("corn. tanky, now heavenly.").setDrawing((new s.H1).addAction("beginPath").addAction("moveTo", .85, .85).addAction("quadraticCurveTo", 1.3, 0, .85, -.85).addAction("bezierCurveTo", .55, -1.3, -.05, -.95, -.9, -.55).addAction("quadraticCurveTo", -.1, 0, -.9, .55).addAction("bezierCurveTo", -.05, .95, .55, 1.3, .85, .85).addAction("closePath").addAction("paint", "#FFF0A6", .25, .25)), new s.lm("Holy Rice", 1.125, 1, .5).setSize(6).setDescription("Impeccable recharge time. awesome shield.").setDrawing((new s.H1).addAction("rotate", 45).addAction("beginPath").addAction("moveTo", -.7, .1).addAction("quadraticCurveTo", 0, -.4, .7, .1).addAction("stroke", "#FFF0A6", .4, 0)), new s.lm("Holy Light", 5.625, 6.5, 17).setMulti([1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 7, 7], 0, !0).setDescription("A hollow, holy light that recharges quickly.").setDrawing((new s.H1).addAction("beginPath").addAction("arc", 0, 0, .5, 0, 6.2832).addAction("closePath").addAction("paint", "#FFECA1", .2, .2).addAction("beginPath").addAction("arc", 0, 0, .25, 0, 6.2832).addAction("closePath").addAction("paint", "#B58A27", .15, .15)), new s.lm("Devil's Horn", 56.25, 3, 40).setMulti([1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2], 0, !0).setDescription("A wicked, curved horn from the depths of hell.").setDrawing((new s.H1).addAction("beginPath").addAction("moveTo", 0, 0).addAction("bezierCurveTo", .2, -2.8, 3.6, -3.1, 3, -1).addAction("lineTo", 3, 1).addAction("bezierCurveTo", 3.8, -2.2, .4, -1.5, 0, 0).addAction("closePath").addAction("fill", "#8736B5").addAction("stroke", "#45145F", .225, 0)), new s.lm("Demon Shard", 22.5, 10, 10).setHealBack([.05, .1, .15, .2, .25, .3, .35, .4, .45, .5, .55, .6, .65, .7, .75, .8, , 85, .9, .95, 1, 1.1, 1.2, 1.3, 1.4, 1.5]).setDescription("A cursed shard that steals life from anything it strikes.").setDrawing((new s.H1).addAction("beginPath").addAction("moveTo", -.2, -1.8).addAction("lineTo", 1.2, -1.1).addAction("lineTo", 1.7, .3).addAction("lineTo", .5, 1.7).addAction("lineTo", -1.2, 1.2).addAction("lineTo", -1.7, -.3).addAction("closePath").addAction("fill", "#9B285C").addAction("beginPath").addAction("moveTo", -.2, -1.8).addAction("lineTo", -.8, -.5).addAction("lineTo", .3, 0).addAction("lineTo", .5, -.9).addAction("closePath").addAction("fill", "#A83265").addAction("beginPath").addAction("moveTo", -.2, -1.8).addAction("lineTo", 1.2, -1.1).addAction("lineTo", .5, -.9).addAction("lineTo", .3, 0).addAction("closePath").addAction("fill", "#A12B60").addAction("beginPath").addAction("moveTo", 1.2, -1.1).addAction("lineTo", 1.7, .3).addAction("lineTo", .3, 0).addAction("lineTo", .5, -.9).addAction("closePath").addAction("fill", "#942454").addAction("beginPath").addAction("moveTo", 1.7, .3).addAction("lineTo", .5, 1.7).addAction("lineTo", .3, 0).addAction("closePath").addAction("fill", "#A32B60").addAction("beginPath").addAction("moveTo", .5, 1.7).addAction("lineTo", -1.2, 1.2).addAction("lineTo", -.8, -.5).addAction("lineTo", .3, 0).addAction("closePath").addAction("fill", "#9E2A5D").addAction("beginPath").addAction("moveTo", -1.2, 1.2).addAction("lineTo", -1.7, -.3).addAction("lineTo", -.8, -.5).addAction("closePath").addAction("fill", "#962656").addAction("beginPath").addAction("moveTo", -.2, -1.8).addAction("lineTo", 1.2, -1.1).addAction("lineTo", 1.7, .3).addAction("lineTo", .5, 1.7).addAction("lineTo", -1.2, 1.2).addAction("lineTo", -1.7, -.3).addAction("closePath").addAction("stroke", "#48132F", .2, 0)), new s.lm("Halo", 45, 5, 5).setHealing(15).setHuddles(1).setDescription("The Halo of an Angel. It is said to act as a source of healing.").setDrawing((new s.H1).addAction("beginPath").addAction("arc", 0, 0, .65, 0, 6.2832).addAction("closePath").addAction("paint", "#FFD84D", .2, .2).addAction("beginPath").addAction("arc", 0, 0, .38, 0, 6.2832).addAction("closePath").addAction("paint", "#B58A27", .15, .15)), new s.lm("Flying Curse", 33.75, 15, 10).setSize(1.3).setWingMovement(!0).setPoison(12.5, 5).setDescription("A cursed wing that returns like a boomerang, poisoning anything it strikes.").setDrawing((new s.H1).addAction("rotate", 45).addAction("beginPath").addAction("arc", 0, 0, 1, -.63, 3.7699).addAction("quadraticCurveTo", 0, .6, .77, -.63).addAction("closePath").addAction("paint", "#9d1093", .25, .25)), new s.lm("Golden Leaf", 22.5, 10, 0).setReloadReduction(1, 1).setDescription("A golden leaf that reduces the reload time of all equipped petals.").setDrawing((new s.H1).addAction("beginPath").addAction("moveTo", -.6609, .4525).addAction("quadraticCurveTo", -.2989, .6336, .1536, .5431).addAction("quadraticCurveTo", .5157, .4525, .7872, .2715).addAction("quadraticCurveTo", 1.104, .0453, .8777, -.181).addAction("quadraticCurveTo", .6062, -.4525, .1536, -.5431).addAction("quadraticCurveTo", -.2989, -.6336, -.7062, -.4073).addAction("quadraticCurveTo", -1.2493, .0453, -.6609, .4525).addAction("closePath").addAction("fill", "#edf81e").addAction("stroke", "#bfbf4d", .2, 0).addAction("beginPath").addAction("moveTo", .6, 0).addAction("quadraticCurveTo", 0, .1, -.6, 0).addAction("moveTo", -1, 0).addAction("quadraticCurveTo", -1.3, -.05, -1.35, -.1).addAction("stroke", "#b4b750", .2, 0).addAction("closePath")), new s.lm("Golden Berry", 22.5, 1, 1).setHuddles(1).setSpeedMultiplier(1.04).setSize(1).setDescription("A little golden berry. Heaven's cocaine.").setDrawing((new s.H1).addAction("beginPath").addAction("moveTo", 0, -.9).addAction("bezierCurveTo", .8, -.9, 1, -.2, .85, .45).addAction("bezierCurveTo", .7, 1.1, -.7, 1.1, -.85, .45).addAction("bezierCurveTo", -1, -.2, -.8, -.9, 0, -.9).addAction("closePath").addAction("fill", "#F2C94C").addAction("stroke", "#A87922", .15, 0).addAction("beginPath").addAction("moveTo", 0, -.85).addAction("lineTo", .12, -1.3).addAction("stroke", "#795126", .18, 0).addAction("beginPath").addAction("moveTo", .08, -1.15).addAction("quadraticCurveTo", .65, -1.55, .85, -1.05).addAction("quadraticCurveTo", .45, -.9, .08, -1.15).addAction("closePath").addAction("fill", "#E8C84A").addAction("stroke", "#A87922", .12, 0)), new s.lm("Beetle Shell", 45, 5, 5).setExtraHealth(45).setSize(1.2).setDescription("A tough, gold3n beetle shell.").setDrawing((new s.H1).addAction("beginPath").addAction("moveTo", 0, -1).addAction("bezierCurveTo", .8, -1, 1.05, -.35, .95, .4).addAction("bezierCurveTo", .85, 1, .35, 1.15, 0, 1.15).addAction("bezierCurveTo", -.35, 1.15, -.85, 1, -.95, .4).addAction("bezierCurveTo", -1.05, -.35, -.8, -1, 0, -1).addAction("closePath").addAction("fill", "#E5B52F").addAction("stroke", "#805719", .16, 0).addAction("beginPath").addAction("moveTo", -.08, -.85).addAction("bezierCurveTo", -.65, -.85, -.85, -.2, -.75, .4).addAction("bezierCurveTo", -.6, .8, -.3, .95, -.08, .95).addAction("closePath").addAction("fill", "#F5D66B").addAction("beginPath").addAction("moveTo", .08, -.85).addAction("bezierCurveTo", .65, -.85, .85, -.2, .75, .4).addAction("bezierCurveTo", .6, .8, .3, .95, .08, .95).addAction("closePath").addAction("fill", "#C99520").addAction("beginPath").addAction("moveTo", 0, -.95).addAction("lineTo", 0, 1.05).addAction("stroke", "#805719", .12, 0)), new s.lm("Crystal", 112.5, 1, 50).setSize(1.2).setDescription("A fragile crystal with devastating power.").setDrawing((new s.H1).addAction("beginPath").addAction("moveTo", 0, -1.3).addAction("lineTo", .85, -.55).addAction("lineTo", .75, .75).addAction("lineTo", 0, 1.2).addAction("lineTo", -.75, .75).addAction("lineTo", -.85, -.55).addAction("closePath").addAction("fill", "#A9DDF5").addAction("stroke", "#527F9B", .15, 0).addAction("beginPath").addAction("moveTo", 0, -1.3).addAction("lineTo", 0, 1.2).addAction("lineTo", -.75, .75).addAction("lineTo", -.85, -.55).addAction("closePath").addAction("fill", "#D9F3FF").addAction("beginPath").addAction("moveTo", 0, -1.3).addAction("lineTo", .85, -.55).addAction("lineTo", .75, .75).addAction("lineTo", 0, 1.2).addAction("closePath").addAction("fill", "#83C5E8")), new s.lm("Golden Mandible", 22.5, 15, 5).setDescription("The jaws of a beetle. stacks damage with itself.").setDrawing((new s.H1).addAction("beginPath").addAction("moveTo", -2.79, -3.6).addAction("quadraticCurveTo", -2.55, -2.75, -1.65, -2.28).addAction("lineTo", -2.31, -1.2).addAction("lineTo", -.57, -1.5).addAction("quadraticCurveTo", -.36, -1.35, -.33, -1.14).addAction("quadraticCurveTo", -.8, -.9, -1.17, -.54).addAction("quadraticCurveTo", -1.25, -.35, -1.17, -.18).addAction("quadraticCurveTo", -.65, -.15, .15, -.06).addAction("quadraticCurveTo", .75, .15, .93, .72).addAction("quadraticCurveTo", 1.05, 1.2, .75, 1.86).addAction("quadraticCurveTo", .3, 2.55, -.15, 3.06).addAction("quadraticCurveTo", -.3, 3.3, -.21, 3.54).addAction("quadraticCurveTo", .45, 3.75, 1.29, 3.6).addAction("quadraticCurveTo", 2.1, 3.45, 2.85, 2.58).addAction("quadraticCurveTo", 3, 1.95, 2.85, 1.32).addAction("quadraticCurveTo", 2.75, -.1, 1.83, -1.26).addAction("quadraticCurveTo", .7, -2.8, -1.65, -3.42).addAction("quadraticCurveTo", -2.35, -3.55, -2.79, -3.6).addAction("closePath").addAction("fill", "#E5AD27").addAction("stroke", "#80520B", .2, 0))],
                     o = t => n.findIndex(e => e.name === t),
                     r = (n[o("Web")].setShootOut(o("web.player.launched")), n[o("Peas")].setSplits(o("Pea.projectile"), 4), n[o("Grapes")].setSplits(o("projectile.grape"), 4), [new s.XE("Ladybug", 25, 10, 25, 2.5).addDrop(o("Light")).addDrop(o("Rose"), .6), new s.XE("Rock", 75, 5, 27.5, 0).addDrop(o("Rock")).addDrop(o("Heavy"), .5, 2), new s.XE("Bee", 15, 25, 25, 4).setMoveInSines(1).setNeutral(1).addDrop(o("Stinger"), .7).addDrop(o("Pollen")).addDrop(o("Honey"), .4), new s.XE("Spider", 20, 10, 20, 4).setAggressive(1).setPoison(5, 3).setProjectile({
                         petalIndex: o("Web") + 1,
@@ -4943,6 +4949,7 @@ let ANALYTICS_DATA = await generateAnalytics();
                     mapCellLookup: null,
                     entities: new Map,
                     drops: new Map,
+                    corpses: new Map,
                     clients: new Map,
                     pentagrams: new Map,
                     lightning: new Map,
